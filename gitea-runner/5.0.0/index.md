@@ -1,6 +1,6 @@
 ---
 title: Gitea Runner 5.0.0 更新总结
-description: Gitea Runner 5.0.0 的中文更新总结、原始 Changelog 与简体中文翻译。
+description: Gitea Runner 5.0.0 的中文更新总结、原始 Changelog、简体中文翻译与官方发布博客译文。
 ---
 
 <ReleaseCard
@@ -37,6 +37,6 @@ Gitea Runner 5.0.0 扩展了 `builtin:checkout` 的能力，新增双向 TLS、�
 
 ## Bugfix / Security
 
-- 修复较新 Gitea 版本下一次性 Runner 每次重启都会失败的问题，以及基于 Ubuntu 的镜像中 Action 无法连接 Kubernetes 作业 Pod 的问题。
+- 修复较新 Gitea 版本下一次性 Runner 每次重启都会失败的问题，以及基于 Ubuntu 的镜像中 Action 文件未能正确复制并解压到 Kubernetes 作业 Pod 目标位置的问题。
 - 矩阵的 `include`、`exclude` 匹配不再区分大小写，与 GitHub 保持一致。
-- 将 `runner.insecure` 应用于可复用工作流下载和作业总结上传，并将 Docker 守护进程的 `mtu` 应用于作业网络。
+- 将 `runner.insecure` 应用于可复用工作流下载和作业摘要上传，并将 Docker 守护进程的 `mtu` 应用于作业网络。

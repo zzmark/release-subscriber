@@ -20,7 +20,6 @@ Gitea Runner 4.1.0 新增 Kubernetes 作业后端，扩展指标导出和日志�
 
 - 新增 Kubernetes 后端，用于运行 Gitea Actions 作业。
 - Prometheus 指标支持通过 OpenTelemetry 导出；任务启动日志包含任务、作业和运行标识符。
-- 文档推荐容器作业使用 Docker-in-Docker。
 
 ## Bugfix / Security
 

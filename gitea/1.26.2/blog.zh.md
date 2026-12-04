@@ -7,27 +7,26 @@ description: Gitea 1.26.2 正式发布博客的完整简体中文翻译。
 
 作者：bircni、lunny · 博客发布日期（UTC）：2026-05-20
 
-> 本文为 [Gitea 官方发布博客](https://blog.gitea.com/release-of-1.26.2/) 的非官方简体中文翻译，由 ChatGPT 翻译，保留原文结构、代码与链接。原文及源代码来自 [Gitea Blog](https://gitea.com/gitea/blog/src/branch/main/content/post/gitea/release-of-1.26.2.md)，按 [Apache-2.0](../../licenses/gitea-blog-apache-2.0.md) 许可使用。本译文的修改为中文翻译；原作者署名如上。文中的历史版本更新日志属于博客原文，博客日期与 GitHub Release 日期分别保留。
+> 本文为 [Gitea 官方发布博客](https://blog.gitea.com/release-of-1.26.2/) 的非官方简体中文翻译，保留原文结构、代码与链接。原文及源代码来自 [Gitea Blog](https://gitea.com/gitea/blog/src/branch/main/content/post/gitea/release-of-1.26.2.md)，按 [Apache-2.0](../../licenses/gitea-blog-apache-2.0.md) 许可使用。本译文的修改为中文翻译；原作者署名如上。文中的历史版本更新日志属于博客原文，博客日期与 GitHub Release 日期分别保留。
 
 我们很高兴地宣布 **Gitea 1.26.2** 正式发布！此版本包含多项安全修复，以及重要问题修复和稳定性改进，强烈建议所有用户升级。
 
-  * CVE-2026-27783：修复读取权限 ([#37769](https://github.com/go-gitea/gitea/pull/37769)) ([#37781](https://github.com/go-gitea/gitea/pull/37781)). 感谢 @hoangperry 报告问题，感谢 @lunny 提供修复。
-  * 消除产物签名载荷的歧义 (#37707) 感谢 @lunny 提供修复。
-  * CVE-2026-25714：统一 API 查询和仓库访问检查中的仅公开令牌筛选 (#37118) 感谢 Medoedus 报告问题。 感谢 @lunny 提供修复。
-  * CVE-2026-20706：补充缺失的令牌权限范围检查 (#37735) 感谢 geoo115 报告问题。 感谢 @lunny 提供修复。
+  * CVE-2026-27783：修复读取权限 ([#37769](https://github.com/go-gitea/gitea/pull/37769)) ([#37781](https://github.com/go-gitea/gitea/pull/37781))。感谢 @hoangperry 报告问题，感谢 @lunny 提供修复。
+  * 消除制品签名载荷的歧义 (#37707) 感谢 @lunny 提供修复。
+  * CVE-2026-25714：统一 API 查询和仓库访问检查中的仅公开令牌筛选 (#37118) 感谢 Medoedus 报告问题。感谢 @lunny 提供修复。
+  * CVE-2026-20706：补充缺失的令牌权限范围检查 (#37735) 感谢 geoo115 报告问题。感谢 @lunny 提供修复。
   * 将 OAuth 令牌交换绑定到原始客户端请求 (#37704) 感谢 @lunny 提供修复。
   * 加强 PKCE 验证和刷新令牌重放保护 (#37706) 感谢 @lunny 提供修复。
-  * 下载原始文件、媒体和附件时强制检查令牌权限范围 (#37698) 感谢 [@kamil-sawicki
-](https://github.com/kamil-sawicki) 报告问题，感谢 @lunny 提供修复。
+  * 下载原始文件、媒体和附件时强制检查令牌权限范围 (#37698) 感谢 [@kamil-sawicki](https://github.com/kamil-sawicki) 报告问题，感谢 @lunny 提供修复。
   * 请求时强制检查 Wiki Git 写入和 LFS 令牌访问 (#37695) 感谢 @lunny 提供修复。
-  * 加密 API 中的 AWS 凭据 (#37679) 感谢 @Exgene 报告并修复问题.
-  * CVE-2026-27771：为私有和内部软件包增加标记，修复 Composer 软件包源权限检查 (#37610) 感谢 [NoScope](https://noscope.com) 报告问题。 感谢 @lunny 提供修复。
-  * CVE-2026-28744：修复 Git Smart HTTP 请求权限范围问题 (#37583) 感谢 ohxorud-dev 报告问题。 感谢 @lunny 提供修复。
-  * CVE-2026-28699：修复基本认证问题 (#37503) 感谢 Wesley Colquitt / ByteShyftStudios LLC / [@Alardiians](https://github.com/Alardiians) 报告问题。 感谢 @lunny 提供修复。
-  * CVE-2026-26231：修复允许维护者编辑的权限检查 (#37479) (#37484) 感谢 Arvin Shivram of Brutecat Security 报告问题。 感谢 @lunny 提供修复。
+  * 加密 API 中的 AWS 凭据 (#37679) 感谢 @Exgene 报告并修复问题。
+  * CVE-2026-27771：为私有和内部软件包增加标记，修复 Composer 软件包源权限检查 (#37610) 感谢 [NoScope](https://noscope.com) 报告问题。感谢 @lunny 提供修复。
+  * CVE-2026-28744：修复 Git Smart HTTP 请求权限范围问题 (#37583) 感谢 ohxorud-dev 报告问题。感谢 @lunny 提供修复。
+  * CVE-2026-28699：修复基本认证问题 (#37503) 感谢 Wesley Colquitt / ByteShyftStudios LLC / [@Alardiians](https://github.com/Alardiians) 报告问题。感谢 @lunny 提供修复。
+  * CVE-2026-26231：修复允许维护者编辑的权限检查 (#37479) (#37484) 感谢 Arvin Shivram of Brutecat Security 报告问题。感谢 @lunny 提供修复。
   * 修复 URL 清理，处理不带协议的凭据 (#37440) (#37471) 感谢 @bircni 提供修复。
   * 将 go-git/go-git/v5 升级到 5.19.0 (#37608)
-  * 将 Mermaid 依赖更新到 v11.15.0 [security]，增加端到端测试
+  * 将 Mermaid 依赖更新到 v11.15.0 [安全]，增加端到端测试
 
 此版本包含 [54 个已合并 PR](https://github.com/go-gitea/gitea/pulls?q=is%3Apr+milestone%3A1.26.2+is%3Amerged)，感谢社区作出的贡献。
 
@@ -44,15 +43,13 @@ description: Gitea 1.26.2 正式发布博客的完整简体中文翻译。
 正在寻找简单顺畅的 Git 仓库管理方案？
 欢迎了解 [Gitea Cloud](https://cloud.gitea.com)，这个全托管、可扩展的平台可以简化开发工作流。
 
-<!--more-->
-
 ## 更新日志 {#changelog}
 
 ## [1.26.2](https://github.com/go-gitea/gitea/releases/tag/v1.26.2) - 2026-05-20
 
-* 安全
+* 安全修复
   * Actions
-    * 消除产物签名载荷歧义 ([#37795](https://github.com/go-gitea/gitea/pull/37795))
+    * 消除制品签名载荷歧义 ([#37795](https://github.com/go-gitea/gitea/pull/37795))
   * 访问
     * 请求时强制检查 Wiki Git 写入和 LFS 令牌访问 ([#37714](https://github.com/go-gitea/gitea/pull/37714))
   * API
@@ -64,7 +61,7 @@ description: Gitea 1.26.2 正式发布博客的完整简体中文翻译。
   * 分支
     * 修复更新分支保护的顺序 ([#37513](https://github.com/go-gitea/gitea/pull/37513))
   * 依赖
-    * 将 Mermaid 依赖更新到 v11.15.0 [security] ([#37665](https://github.com/go-gitea/gitea/pull/37665))
+    * 将 Mermaid 依赖更新到 v11.15.0 [安全] ([#37665](https://github.com/go-gitea/gitea/pull/37665))
     * 将 go-git/go-git/v5 升级到 5.19.0 ([#37609](https://github.com/go-gitea/gitea/pull/37609))
   * Git
     * 修复 Smart HTTP 请求权限范围问题 ([#37605](https://github.com/go-gitea/gitea/pull/37605))

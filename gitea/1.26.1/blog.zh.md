@@ -7,7 +7,7 @@ description: Gitea 1.26.1 正式发布博客的完整简体中文翻译。
 
 作者：bircni · 博客发布日期（UTC）：2026-04-21
 
-> 本文为 [Gitea 官方发布博客](https://blog.gitea.com/release-of-1.26.1/) 的非官方简体中文翻译，由 ChatGPT 翻译，保留原文结构、代码与链接。原文及源代码来自 [Gitea Blog](https://gitea.com/gitea/blog/src/branch/main/content/post/gitea/release-of-1.26.1.md)，按 [Apache-2.0](../../licenses/gitea-blog-apache-2.0.md) 许可使用。本译文的修改为中文翻译；原作者署名如上。文中的历史版本更新日志属于博客原文，博客日期与 GitHub Release 日期分别保留。
+> 本文为 [Gitea 官方发布博客](https://blog.gitea.com/release-of-1.26.1/) 的非官方简体中文翻译，保留原文结构、代码与链接。原文及源代码来自 [Gitea Blog](https://gitea.com/gitea/blog/src/branch/main/content/post/gitea/release-of-1.26.1.md)，按 [Apache-2.0](../../licenses/gitea-blog-apache-2.0.md) 许可使用。本译文的修改为中文翻译；原作者署名如上。文中的历史版本更新日志属于博客原文，博客日期与 GitHub Release 日期分别保留。
 
 我们很高兴地宣布 **Gitea 1.26.1** 正式发布！此版本修复了 1.26.0 以来的多个重要问题，提升整体稳定性，强烈建议所有用户升级。
 
@@ -25,8 +25,6 @@ description: Gitea 1.26.1 正式发布博客的完整简体中文翻译。
 
 正在寻找简单顺畅的 Git 仓库管理方案？
 欢迎了解 [Gitea Cloud](https://cloud.gitea.com)，这个全托管、可扩展的平台可以简化开发工作流。
-
-<!--more-->
 
 ## 更新日志 {#changelog}
 

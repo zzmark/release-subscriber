@@ -7,7 +7,7 @@ description: Gitea Runner 4.0.0 官方发布博客的完整简体中文翻译。
 
 作者：bircni · 博客发布日期：2026-09-24
 
-> 本文为 [Gitea 官方发布博客](https://blog.gitea.com/release-of-runner-4.0.0/) 的非官方简体中文翻译，由 ChatGPT 翻译，保留原文结构、代码与链接。原文及源代码来自 [Gitea Blog](https://gitea.com/gitea/blog/src/branch/main/content/post/runner/release-of-runner-4.0.0.md)，按 [Apache-2.0](../../licenses/gitea-blog-apache-2.0.md) 许可使用。本译文的修改为中文翻译；原作者署名如上。文中的历史版本更新日志属于博客原文，博客日期与 Gitea Release 日期分别保留。
+> 本文为 [Gitea 官方发布博客](https://blog.gitea.com/release-of-runner-4.0.0/) 的非官方简体中文翻译，保留原文结构、代码与链接。原文及源代码来自 [Gitea Blog](https://gitea.com/gitea/blog/src/branch/main/content/post/runner/release-of-runner-4.0.0.md)，按 [Apache-2.0](../../licenses/gitea-blog-apache-2.0.md) 许可使用。本译文的修改为中文翻译；原作者署名如上。文中的历史版本更新日志属于博客原文，博客日期与 Gitea Release 日期分别保留。
 
 ![Gitea Runner 4.0.0 发布博客封面](https://blog.gitea.com/img/runner-4.0.0-cover.svg)
 
@@ -15,13 +15,11 @@ description: Gitea Runner 4.0.0 官方发布博客的完整简体中文翻译。
 
 这是 Runner 端的更新，在通信协议层面仍与现有 Gitea 版本兼容；此次主版本号升级源于两项破坏性变更，并未引入新的服务端依赖。
 
-<!--more-->
-
 ## 4.0.0 亮点
 
 ### 内置 Action —— `builtin:checkout`
 
-Runner 现在自带用 Go 编写的原生 Action，通过 `uses: builtin:<name>` 选择。作业无需下载 Action，镜像中也无需安装 Node ([#871](https://gitea.com/gitea/runner/pulls/871)):
+Runner 现在自带用 Go 编写的原生 Action，通过 `uses: builtin:<name>` 选择。作业无需下载 Action，镜像中也无需安装 Node ([#871](https://gitea.com/gitea/runner/pulls/871))：
 
 ```yaml
 jobs:
@@ -38,7 +36,7 @@ jobs:
 
 ### 共享的 S3 兼容缓存
 
-Runner 可以将 Action 缓存存储在兼容 S3 的存储桶中，例如 AWS S3、MinIO、RustFS 等，无需单独部署 `cache-server` ([#1244](https://gitea.com/gitea/runner/pulls/1244)):
+Runner 可以将 Action 缓存存储在兼容 S3 的存储桶中，例如 AWS S3、MinIO、RustFS 等，无需单独部署 `cache-server` ([#1244](https://gitea.com/gitea/runner/pulls/1244))：
 
 ```yaml
 cache:
@@ -55,7 +53,7 @@ cache:
 
 ### OpenTelemetry 追踪
 
-运维人员可以将每个作业的 Trace 发送到 OTLP 收集器。每个作业对应一个 Trace，每个步骤对应一个 Span，通过标准 `OTEL_*` 环境变量配置，在设置端点之前默认关闭 ([#1206](https://gitea.com/gitea/runner/pulls/1206)):
+运维人员可以将每个作业的 Trace 发送到 OTLP 收集器。每个作业对应一个 Trace，每个步骤对应一个 Span，通过标准 `OTEL_*` 环境变量配置，在设置端点之前默认关闭 ([#1206](https://gitea.com/gitea/runner/pulls/1206))：
 
 ```sh
 OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
@@ -65,7 +63,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
 
 ### `self:` Action 引用
 
-`uses: self:{owner}/{repo}[/{path}]@{ref}` 会在 Runner 所属的 Gitea 实例上解析，因此 Action 可以引用同一实例上的其他仓库，无需写死主机名 ([#1233](https://gitea.com/gitea/runner/pulls/1233)):
+`uses: self:{owner}/{repo}[/{path}]@{ref}` 会在 Runner 所属的 Gitea 实例上解析，因此 Action 可以引用同一实例上的其他仓库，无需写死主机名 ([#1233](https://gitea.com/gitea/runner/pulls/1233))：
 
 ```yaml
 - uses: self:org/shared-actions/setup@v1
@@ -81,10 +79,10 @@ OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
 
 ## 破坏性变更
 
-**1. 缓存请求经由 Runner 转发 ([#1229](https://gitea.com/gitea/runner/pulls/1229)).**
+**1. 缓存请求经由 Runner 转发 ([#1229](https://gitea.com/gitea/runner/pulls/1229))**
 作业不再直接访问 `cache.external_server` 或内置缓存服务器，而是将缓存请求发送给 Runner，由 Runner 转发。只有 Runner 需要能够访问 `cache.external_server`，该缓存服务器也不再需要访问 Gitea。如果作业可以访问外部缓存，却无法访问其 Runner（使用远程 `DOCKER_HOST` 时较为常见），请将 `cache.host` 和 `cache.port` 设置为这些作业可以访问的地址。如果 Runner 容器运行在作业使用的 Docker 守护进程上，它会自动加入每个作业网络，因此作业无需设置 `cache.host` 即可访问其缓存。使用 `container.network: bridge` 的作业无法访问 `bridge` 之外的 Runner；应将 `container.network` 留空，或指定用户自定义网络。内置缓存一直要求作业能够访问 Runner，现在两种模式的要求一致。
 
-**2. `valid_volumes` 改用 doublestar 匹配 ([#1214](https://gitea.com/gitea/runner/pulls/1214)).**
+**2. `valid_volumes` 改用 doublestar 匹配 ([#1214](https://gitea.com/gitea/runner/pulls/1214))**
 `valid_volumes` 模式现在使用 doublestar，替代 gobwas/glob；后者编译时未配置分隔符，导致 `*` 可以跨越斜杠。现在 `*` 仅匹配单个路径段，宿主机路径使用操作系统的分隔符，同时修复了 Windows 模式中反斜杠被当作转义符的问题。原先依赖 `*` 匹配嵌套路径的宿主机路径模式需要改用 `**`，例如用 `/data/**` 替代 `/data/*`。命名卷与单独使用的 `**` 不受影响。
 
 ## 升级说明
@@ -93,7 +91,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
 - 如果作业使用远程 Docker 守护进程或 `container.network: bridge`，请在部署前检查缓存的网络可达性（破坏性变更 1）。
 - 检查 `valid_volumes` 中用 `*` 匹配嵌套宿主机路径的条目，必要时改为 `**`（破坏性变更 2）。
 - 可选：配置 `cache.s3`，无需 `cache-server` 即可在 Runner 之间共享缓存；在没有 Node 的镜像上试用 `builtin:checkout`；或设置 `OTEL_EXPORTER_OTLP_ENDPOINT`，将作业 Trace 发送到收集器。
-- 全面部署之前，请在预发布环境测试产物上传和下载、缓存恢复，以及使用日常网络模式的作业。
+- 全面部署之前，请在预发布环境测试制品上传和下载、缓存恢复，以及使用日常网络模式的作业。
 
 ## 下载
 
@@ -137,14 +135,14 @@ OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
 
 * 问题修复
   * 将工作区挂载在仓库目录的上一级，修复 pnpm 的 `EXDEV` / `EBUSY` 错误 ([#1224](https://gitea.com/gitea/runner/pulls/1224))
-  * 作业无法访问缓存服务器时，直接向 Gitea 上传产物 ([#1225](https://gitea.com/gitea/runner/pulls/1225))
+  * 作业无法访问缓存服务器时，直接向 Gitea 上传制品 ([#1225](https://gitea.com/gitea/runner/pulls/1225))
   * 加快作业的初始化、清理及缓存请求 ([#1218](https://gitea.com/gitea/runner/pulls/1218), [#1222](https://gitea.com/gitea/runner/pulls/1222))
 
 ### [3.4.2](https://gitea.com/gitea/runner/releases/tag/v3.4.2) - 2026-09-09
 
 * 问题修复
   * 修复 IPv6 URL、缓存服务器 SIGTERM 处理和任务准入的原子性 ([#1217](https://gitea.com/gitea/runner/pulls/1217))
-  * 消除产物上传对缓存服务器能够访问 Gitea 的依赖 ([#1216](https://gitea.com/gitea/runner/pulls/1216))
+  * 消除制品上传对缓存服务器能够访问 Gitea 的依赖 ([#1216](https://gitea.com/gitea/runner/pulls/1216))
 
 ### [3.4.1](https://gitea.com/gitea/runner/releases/tag/v3.4.1) - 2026-09-08
 
@@ -176,7 +174,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
 
 * 问题修复
   * 非特权模式下保留 Runner 自身的 `container.options` ([#1151](https://gitea.com/gitea/runner/pulls/1151))
-  * 在密钥离开作业的所有输出路径上进行脱敏 ([#1188](https://gitea.com/gitea/runner/pulls/1188))
+  * 在密钥离开作业的所有输出路径上进行遮蔽 ([#1188](https://gitea.com/gitea/runner/pulls/1188))
   * 防止步骤自身的 `with:` 值进入其 `inputs` 上下文 ([#1192](https://gitea.com/gitea/runner/pulls/1192))
   * 正确应用服务容器声明的卷 ([#1186](https://gitea.com/gitea/runner/pulls/1186))
   * 刷新日志时一并报告步骤日志范围 ([#1189](https://gitea.com/gitea/runner/pulls/1189))

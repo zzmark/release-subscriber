@@ -4,11 +4,11 @@
 
 配置 `cache.external_server` 后，作业会向 Runner 发送缓存请求，由 Runner 转发。对于使用远程 `DOCKER_HOST` 等无法访问 Runner 的作业，需要把 `cache.host` 和 `cache.port` 设为作业可访问的地址。
 
-使用 `container.network: bridge` 的作业无法访问 `bridge` 网络之外的 Runner 容器，因此缓存和构件上传会失败。请将 `container.network` 留空，或使用用户自定义网络。
+使用 `container.network: bridge` 的作业无法访问 `bridge` 网络之外的 Runner 容器，因此缓存和制品上传会失败。请将 `container.network` 留空，或使用用户自定义网络。
 
 ### `valid_volumes` 中的 `*` 不再跨 `/` 匹配 (https://gitea.com/gitea/runner/pulls/1214)
 
-依赖 `*` 匹配多级路径的主机路径模式需要改用 `**`，例如将 `/data/*` 改成 `/data/**`。
+依赖 `*` 匹配多级路径的宿主机路径模式需要改用 `**`，例如将 `/data/*` 改成 `/data/**`。
 
 ## 新功能
 
@@ -32,4 +32,4 @@
 - 修复 `valid_volumes` 模式中的 Windows 路径处理 (https://gitea.com/gitea/runner/pulls/1214)
 - 消除 dind 镜像中 `docker-init` 的子进程回收警告 (https://gitea.com/gitea/runner/pulls/1241)
 
-**完整变更记录**：https://gitea.com/gitea/runner/compare/v3.5.0...v4.0.0
+**完整变更日志**：https://gitea.com/gitea/runner/compare/v3.5.0...v4.0.0

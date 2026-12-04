@@ -7,7 +7,7 @@ description: Gitea 28.0.0 正式发布博客的完整简体中文翻译。
 
 作者：bircni、TheFox0x7 · 博客发布日期（UTC）：2026-09-30
 
-> 本文为 [Gitea 官方发布博客](https://blog.gitea.com/release-of-28.0.0/) 的非官方简体中文翻译，由 ChatGPT 翻译，保留原文结构、代码与链接。原文及源代码来自 [Gitea Blog](https://gitea.com/gitea/blog/src/branch/main/content/post/gitea/release-of-28.0.0.md)，按 [Apache-2.0](../../licenses/gitea-blog-apache-2.0.md) 许可使用。本译文的修改为中文翻译；原作者署名如上。文中的历史版本更新日志属于博客原文，博客日期与 GitHub Release 日期分别保留。
+> 本文为 [Gitea 官方发布博客](https://blog.gitea.com/release-of-28.0.0/) 的非官方简体中文翻译，保留原文结构、代码与链接。原文及源代码来自 [Gitea Blog](https://gitea.com/gitea/blog/src/branch/main/content/post/gitea/release-of-28.0.0.md)，按 [Apache-2.0](../../licenses/gitea-blog-apache-2.0.md) 许可使用。本译文的修改为中文翻译；原作者署名如上。文中的历史版本更新日志属于博客原文，博客日期与 GitHub Release 日期分别保留。
 
 我们很高兴宣布 Gitea 最新版本 **v28.0.0** 正式发布。
 
@@ -17,32 +17,30 @@ Gitea 从版本号中移除了历史遗留的 `1.` 前缀，因此本版为 **28
 
 衷心感谢通过提交代码补丁、报告问题、翻译以及其他方式支持项目的所有参与者。
 
-<!--more-->
-
 ## 安全 {#security}
 
 此版本修复以下安全漏洞，请尽快升级。
 
 - [CVE-2026-104632](https://github.com/go-gitea/gitea/security/advisories/GHSA-pvjf-7jrm-6w9g)：取消并重跑待审批的派生仓库 PR 运行时，即使仍标为需要审批，也会将工作流分配给 Runner，让首次贡献者未经审批在自托管 Runner 上运行代码。现在授权重跑被视为显式批准，并记录批准者。由 [#39399](https://github.com/go-gitea/gitea/pull/39399) 修复。感谢 [@DshtAnger](https://github.com/DshtAnger) 报告问题，感谢 [@bircni](https://github.com/bircni) 和 [@silverwind](https://github.com/silverwind) 提供补丁。
-- [CVE-2026-104626](https://github.com/go-gitea/gitea/security/advisories/GHSA-93pj-3x56-5gc2)：批准派生仓库 PR 运行会恢复等待审批期间已经取消的作业。批准现在不再重启已结束作业。由 [#39399](https://github.com/go-gitea/gitea/pull/39399) 修复。感谢 [@mayank-jangid-moon](https://github.com/mayank-jangid-moon), [@Kushalkhemka](https://github.com/Kushalkhemka), [@skigeek16](https://github.com/skigeek16), [@nithissh7](https://github.com/nithissh7) 和 [@kewmine](https://github.com/kewmine) 与 [@opensec-intelligence](https://github.com/opensec-intelligence) 共同报告问题，感谢 [@bircni](https://github.com/bircni) 和 [@silverwind](https://github.com/silverwind) 提供补丁。
+- [CVE-2026-104626](https://github.com/go-gitea/gitea/security/advisories/GHSA-93pj-3x56-5gc2)：批准派生仓库 PR 运行会恢复等待审批期间已经取消的作业。批准现在不再重启已结束作业。由 [#39399](https://github.com/go-gitea/gitea/pull/39399) 修复。感谢 [@mayank-jangid-moon](https://github.com/mayank-jangid-moon)、[@Kushalkhemka](https://github.com/Kushalkhemka)、[@skigeek16](https://github.com/skigeek16)、[@nithissh7](https://github.com/nithissh7) 和 [@kewmine](https://github.com/kewmine) 与 [@opensec-intelligence](https://github.com/opensec-intelligence) 共同报告问题，感谢 [@bircni](https://github.com/bircni) 和 [@silverwind](https://github.com/silverwind) 提供补丁。
 - [CVE-2026-103059](https://github.com/go-gitea/gitea/security/advisories/GHSA-8pwg-hcgm-54cp)：内置 SSH 服务器通过不区分大小写的 SQL `LIKE` 查询公钥，伪造大小写变体 RSA 密钥可匹配其他用户账户。现在按指纹查询密钥。由 [#39423](https://github.com/go-gitea/gitea/pull/39423) 修复。感谢 [@carlini](https://github.com/carlini) 报告问题，感谢 [@TheFox0x7](https://github.com/TheFox0x7) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
 - [CVE-2026-103667](https://github.com/go-gitea/gitea/security/advisories/GHSA-7cq7-4v93-8wjm)：容器注册表将攻击者控制的媒体类型作为 blob 的 `Content-Type`，使推送的 blob 在 Gitea 源站被渲染为 HTML，形成存储型 XSS。现在 blob 以 `application/octet-stream` 提供，并限制清单内容类型，直接存储下载也适用。由 [#39398](https://github.com/go-gitea/gitea/pull/39398) 修复。感谢 [@parameter-ai-security](https://github.com/parameter-ai-security) 报告问题，感谢 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
-- [CVE-2026-95106](https://github.com/go-gitea/gitea/security/advisories/GHSA-6pv5-8rp7-8c75)：具有重复条目名称的 Git tree 可使 Gitea 显示与检出和 CI 使用的不同文件，向评审隐藏恶意内容。传入推送和传输现在执行 Git 对象一致性检查并拒绝此类对象。由 [#39472](https://github.com/go-gitea/gitea/pull/39472) 修复。感谢 [@izzysec](https://github.com/izzysec) 报告问题，感谢 [@TheFox0x7](https://github.com/TheFox0x7), [@lunny](https://github.com/lunny) 和 [@silverwind](https://github.com/silverwind) 提供补丁。
-- [CVE-2026-70357](https://github.com/go-gitea/gitea/security/advisories/GHSA-p3pc-g8m5-hrrr)：仓库迁移对远程主机名验证与 Git 连接分开执行，两者之间 DNS 重绑定可访问内部主机。Git 网络操作现在经由内部代理，在连接时应用出站策略。由 [#39426](https://github.com/go-gitea/gitea/pull/39426) 修复。感谢 [@tikket1](https://github.com/tikket1), [@SAJ0x00IN](https://github.com/SAJ0x00IN), [@rajivraj](https://github.com/rajivraj) 和 [@ahmdobeidat](https://github.com/ahmdobeidat) 报告问题，[@vuductruong12](https://github.com/vuductruong12) 发现问题，[@lilmingwa13](https://github.com/lilmingwa13) 提供分析，感谢 [@TheFox0x7](https://github.com/TheFox0x7), [@silverwind](https://github.com/silverwind), [@bircni](https://github.com/bircni) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
-- [CVE-2026-101027](https://github.com/go-gitea/gitea/security/advisories/GHSA-fqjr-23c8-gg9m)：匹配 `ALLOWED_DOMAINS` 的主机名会跳过 IP 检查，可通过 DNS 重绑定实施 SSRF。出站策略现在检查目标地址。由 [#39426](https://github.com/go-gitea/gitea/pull/39426) 修复。感谢 [@Razzlemouse](https://github.com/Razzlemouse) 报告问题，感谢 [@TheFox0x7](https://github.com/TheFox0x7), [@silverwind](https://github.com/silverwind), [@bircni](https://github.com/bircni) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
-- [CVE-2026-101029](https://github.com/go-gitea/gitea/security/advisories/GHSA-6g2h-xpg3-rm48)：仓库迁移和拉取镜像可通过多答案 DNS 绕过出站允许名单，读写内部主机。由 [#39010](https://github.com/go-gitea/gitea/pull/39010) 和 [#39426](https://github.com/go-gitea/gitea/pull/39426) 修复。感谢 [@cipher-creator](https://github.com/cipher-creator) 报告问题，感谢 [@TheFox0x7](https://github.com/TheFox0x7), [@silverwind](https://github.com/silverwind), [@bircni](https://github.com/bircni) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
-- [CVE-2026-89430](https://github.com/go-gitea/gitea/security/advisories/GHSA-hcgw-r9gf-8mph)：推送镜像仅在保存远程地址时检查主机策略，之后可连接内部 Git 主机并强制推送。镜像地址现在重新验证，并在连接时再次检查。由 [#39010](https://github.com/go-gitea/gitea/pull/39010) 和 [#39426](https://github.com/go-gitea/gitea/pull/39426) 修复。感谢 [@thesmartshadow](https://github.com/thesmartshadow), [@manus-use](https://github.com/manus-use) 和 [@cy3erm](https://github.com/cy3erm) 报告问题，感谢 [@TheFox0x7](https://github.com/TheFox0x7), [@silverwind](https://github.com/silverwind), [@bircni](https://github.com/bircni) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
+- [CVE-2026-95106](https://github.com/go-gitea/gitea/security/advisories/GHSA-6pv5-8rp7-8c75)：具有重复条目名称的 Git tree 可使 Gitea 显示与检出和 CI 使用的不同文件，向评审隐藏恶意内容。传入推送和传输现在执行 Git 对象一致性检查并拒绝此类对象。由 [#39472](https://github.com/go-gitea/gitea/pull/39472) 修复。感谢 [@izzysec](https://github.com/izzysec) 报告问题，感谢 [@TheFox0x7](https://github.com/TheFox0x7)、[@lunny](https://github.com/lunny) 和 [@silverwind](https://github.com/silverwind) 提供补丁。
+- [CVE-2026-70357](https://github.com/go-gitea/gitea/security/advisories/GHSA-p3pc-g8m5-hrrr)：仓库迁移对远程主机名验证与 Git 连接分开执行，两者之间 DNS 重绑定可访问内部主机。Git 网络操作现在经由内部代理，在连接时应用出站策略。由 [#39426](https://github.com/go-gitea/gitea/pull/39426) 修复。感谢 [@tikket1](https://github.com/tikket1)、[@SAJ0x00IN](https://github.com/SAJ0x00IN)、[@rajivraj](https://github.com/rajivraj) 和 [@ahmdobeidat](https://github.com/ahmdobeidat) 报告问题，[@vuductruong12](https://github.com/vuductruong12) 发现问题，[@lilmingwa13](https://github.com/lilmingwa13) 提供分析，感谢 [@TheFox0x7](https://github.com/TheFox0x7)、[@silverwind](https://github.com/silverwind)、[@bircni](https://github.com/bircni) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
+- [CVE-2026-101027](https://github.com/go-gitea/gitea/security/advisories/GHSA-fqjr-23c8-gg9m)：匹配 `ALLOWED_DOMAINS` 的主机名会跳过 IP 检查，可通过 DNS 重绑定实施 SSRF。出站策略现在检查目标地址。由 [#39426](https://github.com/go-gitea/gitea/pull/39426) 修复。感谢 [@Razzlemouse](https://github.com/Razzlemouse) 报告问题，感谢 [@TheFox0x7](https://github.com/TheFox0x7)、[@silverwind](https://github.com/silverwind)、[@bircni](https://github.com/bircni) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
+- [CVE-2026-101029](https://github.com/go-gitea/gitea/security/advisories/GHSA-6g2h-xpg3-rm48)：仓库迁移和拉取镜像可通过多答案 DNS 绕过出站允许名单，读写内部主机。由 [#39010](https://github.com/go-gitea/gitea/pull/39010) 和 [#39426](https://github.com/go-gitea/gitea/pull/39426) 修复。感谢 [@cipher-creator](https://github.com/cipher-creator) 报告问题，感谢 [@TheFox0x7](https://github.com/TheFox0x7)、[@silverwind](https://github.com/silverwind)、[@bircni](https://github.com/bircni) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
+- [CVE-2026-89430](https://github.com/go-gitea/gitea/security/advisories/GHSA-hcgw-r9gf-8mph)：推送镜像仅在保存远程地址时检查主机策略，之后可连接内部 Git 主机并强制推送。镜像地址现在重新验证，并在连接时再次检查。由 [#39010](https://github.com/go-gitea/gitea/pull/39010) 和 [#39426](https://github.com/go-gitea/gitea/pull/39426) 修复。感谢 [@thesmartshadow](https://github.com/thesmartshadow)、[@manus-use](https://github.com/manus-use) 和 [@cy3erm](https://github.com/cy3erm) 报告问题，感谢 [@TheFox0x7](https://github.com/TheFox0x7)、[@silverwind](https://github.com/silverwind)、[@bircni](https://github.com/bircni) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
 - [CVE-2026-103670](https://github.com/go-gitea/gitea/security/advisories/GHSA-4j4g-m7mr-hp5j)：未经批准的派生仓库 PR 运行可取消共享工作流级 `concurrency` 组的可信执行中运行。并发影响现在延后到批准后才生效。由 [#39399](https://github.com/go-gitea/gitea/pull/39399) 修复。感谢 [@Pedromdsn](https://github.com/Pedromdsn) 报告问题，感谢 [@bircni](https://github.com/bircni) 和 [@silverwind](https://github.com/silverwind) 提供补丁。
 - [CVE-2026-94205](https://github.com/go-gitea/gitea/security/advisories/GHSA-xh39-mxw9-34pp)：派生仓库 PR 工作流审批仅检查触发事件的用户，维护者触发事件时会未经批准运行不可信派生仓库工作流。现在同时检查事件操作者和 PR 作者。由 [#39399](https://github.com/go-gitea/gitea/pull/39399) 修复。感谢 [@Michael-JRead](https://github.com/Michael-JRead) 报告问题，感谢 [@bircni](https://github.com/bircni) 和 [@silverwind](https://github.com/silverwind) 提供补丁。
 - [CVE-2026-96399](https://github.com/go-gitea/gitea/security/advisories/GHSA-mw6q-qj47-9g5q)：包含交替捕获组的外部 Issue 跟踪器模式，在渲染引用时产生无效切片索引，导致实例崩溃。由 [#39354](https://github.com/go-gitea/gitea/pull/39354) 修复。感谢 [@davue](https://github.com/davue) 报告问题，感谢 [@breken-ai](https://github.com/breken-ai) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
 - [CVE-2026-96404](https://github.com/go-gitea/gitea/security/advisories/GHSA-9h7g-h754-c8x2)：对现有数据库重新运行安装程序时，未验证密码即为已有管理员账户签发会话，单用户数据库还跳过重装确认。由 [#39400](https://github.com/go-gitea/gitea/pull/39400) 修复。感谢 [@vuductruong12](https://github.com/vuductruong12) 发现问题，[@lilmingwa13](https://github.com/lilmingwa13) 提供分析，感谢 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
-- [CVE-2026-96589](https://github.com/go-gitea/gitea/security/advisories/GHSA-xfqq-h54g-92f8)：拒绝或取消仓库转移后仍保留接收者临时读取权限。现在移除转移授予的权限，同时保留原有协作者关系。由 [#39042](https://github.com/go-gitea/gitea/pull/39042) 修复。感谢 [@tomchuoi](https://github.com/tomchuoi) 和 [@sondt99](https://github.com/sondt99) 报告问题，[@Mon3mRT](https://github.com/Mon3mRT) 和 [@Black1hp](https://github.com/Black1hp) 发现问题，感谢 [@bircni](https://github.com/bircni), [@silverwind](https://github.com/silverwind) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
-- [CVE-2026-96400](https://github.com/go-gitea/gitea/security/advisories/GHSA-54w9-6cc5-9wj9)：非空 `[migrations] ALLOWED_DOMAINS` 即使设置 `ALLOW_LOCALNETWORKS = false` 也允许保留及链路本地地址；默认配置不受影响。由 [#39426](https://github.com/go-gitea/gitea/pull/39426) 修复。感谢 [@ihopenre-eng](https://github.com/ihopenre-eng) 报告问题，感谢 [@TheFox0x7](https://github.com/TheFox0x7), [@silverwind](https://github.com/silverwind), [@bircni](https://github.com/bircni) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
-- [CVE-2026-104636](https://github.com/go-gitea/gitea/security/advisories/GHSA-g4hw-fg4c-89mq)：推送镜像、Wiki 远程检查和迁移 PR 头获取中的 Git HTTP 重定向绕过出站主机策略。由 [#39426](https://github.com/go-gitea/gitea/pull/39426) 修复。感谢 [@ihopenre-eng](https://github.com/ihopenre-eng) 和 [@ElectQ](https://github.com/ElectQ) 报告问题，感谢 [@TheFox0x7](https://github.com/TheFox0x7), [@silverwind](https://github.com/silverwind), [@bircni](https://github.com/bircni) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
-- [CVE-2026-79960](https://github.com/go-gitea/gitea/security/advisories/GHSA-7769-9pr9-m24h)：部署密钥推送时以仓库所有者身份运行钩子，绕过受保护标签和推送选项权限检查。部署凭据现在拥有独立身份和权限。由 [#37306](https://github.com/go-gitea/gitea/pull/37306) 修复。感谢 [@1K0CT](https://github.com/1K0CT) 报告问题，感谢 [@ToastyTheBot](https://github.com/ToastyTheBot), [@silverwind](https://github.com/silverwind), [@bircni](https://github.com/bircni) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
+- [CVE-2026-96589](https://github.com/go-gitea/gitea/security/advisories/GHSA-xfqq-h54g-92f8)：拒绝或取消仓库转移后仍保留接收者临时读取权限。现在移除转移授予的权限，同时保留原有协作者关系。由 [#39042](https://github.com/go-gitea/gitea/pull/39042) 修复。感谢 [@tomchuoi](https://github.com/tomchuoi) 和 [@sondt99](https://github.com/sondt99) 报告问题，[@Mon3mRT](https://github.com/Mon3mRT) 和 [@Black1hp](https://github.com/Black1hp) 发现问题，感谢 [@bircni](https://github.com/bircni)、[@silverwind](https://github.com/silverwind) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
+- [CVE-2026-96400](https://github.com/go-gitea/gitea/security/advisories/GHSA-54w9-6cc5-9wj9)：非空 `[migrations] ALLOWED_DOMAINS` 即使设置 `ALLOW_LOCALNETWORKS = false` 也允许保留及链路本地地址；默认配置不受影响。由 [#39426](https://github.com/go-gitea/gitea/pull/39426) 修复。感谢 [@ihopenre-eng](https://github.com/ihopenre-eng) 报告问题，感谢 [@TheFox0x7](https://github.com/TheFox0x7)、[@silverwind](https://github.com/silverwind)、[@bircni](https://github.com/bircni) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
+- [CVE-2026-104636](https://github.com/go-gitea/gitea/security/advisories/GHSA-g4hw-fg4c-89mq)：推送镜像、Wiki 远程检查和迁移 PR 头获取中的 Git HTTP 重定向绕过出站主机策略。由 [#39426](https://github.com/go-gitea/gitea/pull/39426) 修复。感谢 [@ihopenre-eng](https://github.com/ihopenre-eng) 和 [@ElectQ](https://github.com/ElectQ) 报告问题，感谢 [@TheFox0x7](https://github.com/TheFox0x7)、[@silverwind](https://github.com/silverwind)、[@bircni](https://github.com/bircni) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
+- [CVE-2026-79960](https://github.com/go-gitea/gitea/security/advisories/GHSA-7769-9pr9-m24h)：部署密钥推送时以仓库所有者身份运行钩子，绕过受保护标签和推送选项权限检查。部署凭据现在拥有独立身份和权限。由 [#37306](https://github.com/go-gitea/gitea/pull/37306) 修复。感谢 [@1K0CT](https://github.com/1K0CT) 报告问题，感谢 [@ToastyTheBot](https://github.com/ToastyTheBot)、[@silverwind](https://github.com/silverwind)、[@bircni](https://github.com/bircni) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
 - [CVE-2026-103504](https://github.com/go-gitea/gitea/security/advisories/GHSA-x8c3-3rp8-2j46)：通过 API 降低团队权限后，原有单元级权限仍保留，使成员继续访问。由 [#38938](https://github.com/go-gitea/gitea/pull/38938) 修复。感谢 [@1K0CT](https://github.com/1K0CT) 报告问题，感谢 [@bircni](https://github.com/bircni) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
-- [CVE-2026-96580](https://github.com/go-gitea/gitea/security/advisories/GHSA-p3rv-cr5f-9gjh)：未批准派生仓库 PR 工作流中的巨大静态 `strategy.matrix` 在创建运行时完全展开，可耗尽服务端内存。现在展开前拒绝超过 256 种组合的矩阵。由 [#39295](https://github.com/go-gitea/gitea/pull/39295) 修复。感谢 [@smoke-wolf](https://github.com/smoke-wolf) 报告问题，[@Kushalkhemka](https://github.com/Kushalkhemka), [@mayank-jangid-moon](https://github.com/mayank-jangid-moon) 和 [@skigeek16](https://github.com/skigeek16) 与 [@opensec-intelligence](https://github.com/opensec-intelligence) 共同发现问题，感谢 [@silverwind](https://github.com/silverwind) 和 [@bircni](https://github.com/bircni) 提供补丁。
-- [CVE-2026-95112](https://github.com/go-gitea/gitea/security/advisories/GHSA-467c-4w7p-8427)：Issue 引用解析反复扫描全部前置文本查找操作关键词，恶意内容可导致平方级处理时间。由 [#39396](https://github.com/go-gitea/gitea/pull/39396) 修复。感谢 [@AdamKorcz](https://github.com/AdamKorcz) 报告问题，感谢 [@n0liu](https://github.com/n0liu), [@silverwind](https://github.com/silverwind) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
+- [CVE-2026-96580](https://github.com/go-gitea/gitea/security/advisories/GHSA-p3rv-cr5f-9gjh)：未批准派生仓库 PR 工作流中的巨大静态 `strategy.matrix` 在创建运行时完全展开，可耗尽服务端内存。现在展开前拒绝超过 256 种组合的矩阵。由 [#39295](https://github.com/go-gitea/gitea/pull/39295) 修复。感谢 [@smoke-wolf](https://github.com/smoke-wolf) 报告问题，[@Kushalkhemka](https://github.com/Kushalkhemka)、[@mayank-jangid-moon](https://github.com/mayank-jangid-moon) 和 [@skigeek16](https://github.com/skigeek16) 与 [@opensec-intelligence](https://github.com/opensec-intelligence) 共同发现问题，感谢 [@silverwind](https://github.com/silverwind) 和 [@bircni](https://github.com/bircni) 提供补丁。
+- [CVE-2026-95112](https://github.com/go-gitea/gitea/security/advisories/GHSA-467c-4w7p-8427)：Issue 引用解析反复扫描全部前置文本查找操作关键词，恶意内容可导致平方级处理时间。由 [#39396](https://github.com/go-gitea/gitea/pull/39396) 修复。感谢 [@AdamKorcz](https://github.com/AdamKorcz) 报告问题，感谢 [@n0liu](https://github.com/n0liu)、[@silverwind](https://github.com/silverwind) 和 [@wxiaoguang](https://github.com/wxiaoguang) 提供补丁。
 
 感谢负责任披露这些问题的所有安全研究人员。
 
@@ -168,7 +166,7 @@ CONN_STR = redis://127.0.0.1:6379/0
 
 感谢 **[@ToastyTheBot](https://github.com/ToastyTheBot)** 和 **[@gomitrah](https://github.com/gomitrah)** 贡献这些功能。
 
-### :rocket: 在拉取请求差异中搜索和筛选文件 ([#37068](https://github.com/go-gitea/gitea/pull/37068))
+### :rocket: 在 PR 差异中搜索和筛选文件 ([#37068](https://github.com/go-gitea/gitea/pull/37068))
 
 差异文件树新增搜索框和文件扩展名筛选器。两者均筛选文件树和差异，扩展名筛选条件保留在 URL 中，可分享筛选后的视图。
 
@@ -184,7 +182,7 @@ CONN_STR = redis://127.0.0.1:6379/0
 
 ### :rocket: 选择接收哪些仓库通知 ([#37571](https://github.com/go-gitea/gitea/pull/37571))
 
-关注按钮现在是菜单，包含 **Participating and mentions（参与和提及）**、**All activity（所有活动）**、**Ignore（忽略）** 和 **Custom（自定义）**。**自定义**可选择工单、拉取请求和发布的通知。这些选项同时适用于界面和邮件通知。
+关注按钮现在是菜单，包含 **Participating and mentions（参与和提及）**、**All activity（所有活动）**、**Ignore（忽略）** 和 **Custom（自定义）**。**自定义**可选择 Issue、PR 和发布的通知。这些选项同时适用于界面和邮件通知。
 
 感谢 **[@schonwetter](https://github.com/schonwetter)** 贡献此功能。
 
@@ -200,15 +198,15 @@ CONN_STR = redis://127.0.0.1:6379/0
 
 感谢 **[@paarth-k2002](https://github.com/paarth-k2002)** 贡献此功能。
 
-### :rocket: 通过关闭引用关闭拉取请求 ([#39393](https://github.com/go-gitea/gitea/pull/39393))
+### :rocket: 通过关闭引用关闭 PR ([#39393](https://github.com/go-gitea/gitea/pull/39393))
 
-`Fixes: #123` 等关闭引用现在也可关闭拉取请求，而不仅是工单。
+`Fixes: #123` 等关闭引用现在也可关闭 PR，而不仅是 Issue。
 
 感谢 **[@silverwind](https://github.com/silverwind)** 贡献此改进。
 
-### :rocket: 同时使用内部和外部工单跟踪器 ([#39354](https://github.com/go-gitea/gitea/pull/39354))
+### :rocket: 同时使用内部和外部 Issue 跟踪器 ([#39354](https://github.com/go-gitea/gitea/pull/39354))
 
-仓库现在可以将 Gitea 内置工单与外部跟踪器同时使用，外部引用可采用字母数字或正则表达式格式，如 `JIRA-123`。请将外部跟踪器 URL 留空，否则“工单”标签页仍会重定向至外部跟踪器。
+仓库现在可以将 Gitea 内置 Issue 与外部跟踪器同时使用，外部引用可采用字母数字或正则表达式格式，如 `JIRA-123`。请将外部跟踪器 URL 留空，否则“Issue”标签页仍会重定向至外部跟踪器。
 
 感谢 **[@breken-ai](https://github.com/breken-ai)** 贡献此改进。
 
@@ -234,7 +232,7 @@ Actions 运行列表现在自动刷新，但浏览器标签页处于后台时除
 
 感谢 **[@SudhanshuMatrix](https://github.com/SudhanshuMatrix)** 贡献此功能。
 
-### :rocket: 在浏览器中预览构建制品 ([#36754](https://github.com/go-gitea/gitea/pull/36754))
+### :rocket: 在浏览器中预览制品 ([#36754](https://github.com/go-gitea/gitea/pull/36754))
 
 Actions 运行视图现在可以浏览制品，预览文本、图片、PDF 和测试报告等生成的 HTML。预览要求登录并拥有运行的读取权限。HTML 预览在沙箱框架中执行。仍可下载 ZIP。
 
@@ -278,7 +276,7 @@ npm 注册表支持 `npm deprecate`、更丰富的版本元数据和单版本 AP
   - 重构：“安装”页面 ([#39400](https://github.com/go-gitea/gitea/pull/39400))
   - 维护：将最低 Git 版本提高至 2.25 ([#39131](https://github.com/go-gitea/gitea/pull/39131))
 
-- 安全
+- 安全修复
   - 推送时拒绝无效和重复 Git 对象 ([#39472](https://github.com/go-gitea/gitea/pull/39472))
   - 通过内部代理执行 Git 网络操作，更新出站设置 ([#39426](https://github.com/go-gitea/gitea/pull/39426))
   - 按指纹识别提交的 SSH 公钥 ([#39423](https://github.com/go-gitea/gitea/pull/39423))
@@ -310,7 +308,7 @@ npm 注册表支持 `npm deprecate`、更丰富的版本元数据和单版本 AP
   - 增加部署令牌 ([#37306](https://github.com/go-gitea/gitea/pull/37306))
   - 为差异侧边栏增加搜索和扩展名筛选 ([#37068](https://github.com/go-gitea/gitea/pull/37068))
   - 界面通知从 SSE 改为 WebSocket ([#36965](https://github.com/go-gitea/gitea/pull/36965))
-  - 在 Actions 运行视图增加产物预览 ([#36754](https://github.com/go-gitea/gitea/pull/36754))
+  - 在 Actions 运行视图增加制品预览 ([#36754](https://github.com/go-gitea/gitea/pull/36754))
   - 支持上传 Helm 来源证明文件 ([#36695](https://github.com/go-gitea/gitea/pull/36695))
   - 在 Gitea Actions 工作流中支持动态矩阵求值 ([#36564](https://github.com/go-gitea/gitea/pull/36564))
   - 为 Gitea Actions 增加 max-parallel 支持 ([#36357](https://github.com/go-gitea/gitea/pull/36357))
@@ -358,7 +356,7 @@ npm 注册表支持 `npm deprecate`、更丰富的版本元数据和单版本 AP
   - 调整提示样式并修复细节 ([#38524](https://github.com/go-gitea/gitea/pull/38524))
   - 改进邮件模板 ([#38396](https://github.com/go-gitea/gitea/pull/38396))
   - MS Teams 评审请求通知增加评审者名称 ([#38289](https://github.com/go-gitea/gitea/pull/38289))
-  - 增强：扩展 `<video>` 标签允许的属性 ([#38279](https://github.com/go-gitea/gitea/pull/38279))
+  - 扩展 `<video>` 标签允许的属性 ([#38279](https://github.com/go-gitea/gitea/pull/38279))
   - 扩展 npm 版本元数据，支持 npm deprecate ([#37890](https://github.com/go-gitea/gitea/pull/37890))
 
 - 性能
@@ -402,21 +400,21 @@ npm 注册表支持 `npm deprecate`、更丰富的版本元数据和单版本 AP
   - cmd.Cancel 时回收整个进程组 ([#39143](https://github.com/go-gitea/gitea/pull/39143))
   - 识别 Linguist 语言别名 ([#39135](https://github.com/go-gitea/gitea/pull/39135))
   - 保留仓库转移接收者的协作者关系 ([#39042](https://github.com/go-gitea/gitea/pull/39042))
-  - 数据库分页读取始终要求 "order" 选项 ([#39017](https://github.com/go-gitea/gitea/pull/39017))
+  - 数据库分页读取始终要求“order”选项 ([#39017](https://github.com/go-gitea/gitea/pull/39017))
   - 使本地队列 PopItem 可以接收通知 ([#39011](https://github.com/go-gitea/gitea/pull/39011))
   - 按标准错误分类 Git 失败，限制迁移失败详情 ([#39010](https://github.com/go-gitea/gitea/pull/39010))
   - 允许重新请求未计数的评审批准 ([#38988](https://github.com/go-gitea/gitea/pull/38988))
   - 允许更大的定时工作流 ([#38985](https://github.com/go-gitea/gitea/pull/38985))
   - 按仓库解析 Actions 提交状态权限 ([#38977](https://github.com/go-gitea/gitea/pull/38977))
-  - 将 golang.org/x/image 更新到 v0.45.0 [security] ([#38930](https://github.com/go-gitea/gitea/pull/38930))
-  - 将 golang.org/x/mod 更新到 v0.40.0 [security] ([#38914](https://github.com/go-gitea/gitea/pull/38914))
+  - 将 golang.org/x/image 更新到 v0.45.0 [安全] ([#38930](https://github.com/go-gitea/gitea/pull/38930))
+  - 将 golang.org/x/mod 更新到 v0.40.0 [安全] ([#38914](https://github.com/go-gitea/gitea/pull/38914))
   - 去重 Issue 交叉引用时间线条目 ([#38881](https://github.com/go-gitea/gitea/pull/38881))
   - 为 HTTP 服务器设置 `ReadHeaderTimeout` ([#38878](https://github.com/go-gitea/gitea/pull/38878))
   - 避免每次 bundle 下载都生成整个仓库大小的临时文件 ([#38863](https://github.com/go-gitea/gitea/pull/38863))
   - 确保 LFS 锁列表分页使用全序 ([#38850](https://github.com/go-gitea/gitea/pull/38850))
   - 使用 SHA-256 并内联联合头像查询 ([#38843](https://github.com/go-gitea/gitea/pull/38843))
   - 渲染恰好达到上限的差异和零上限评论 ([#38838](https://github.com/go-gitea/gitea/pull/38838))
-  - 将 Mermaid 依赖更新到 v11.16.1 [security] ([#38813](https://github.com/go-gitea/gitea/pull/38813))
+  - 将 Mermaid 依赖更新到 v11.16.1 [安全] ([#38813](https://github.com/go-gitea/gitea/pull/38813))
   - 修复 pub/GPG/测试细节 ([#38809](https://github.com/go-gitea/gitea/pull/38809))
   - 修复 Git 差异 blob 摘录 ([#38808](https://github.com/go-gitea/gitea/pull/38808))
   - 重复清理规则显示错误 #37820 ([#38786](https://github.com/go-gitea/gitea/pull/38786))
@@ -429,11 +427,11 @@ npm 注册表支持 `npm deprecate`、更丰富的版本元数据和单版本 AP
   - 修复动态矩阵展开的正确性问题 ([#38690](https://github.com/go-gitea/gitea/pull/38690))
   - 反向代理登录时记录最后登录时间 ([#38672](https://github.com/go-gitea/gitea/pull/38672))
   - contents API 接受完整限定引用 ([#38650](https://github.com/go-gitea/gitea/pull/38650))
-  - 将 github.com/getkin/kin-openapi 更新到 v0.144.0 [security] ([#38623](https://github.com/go-gitea/gitea/pull/38623))
-  - 将 js-yaml 依赖更新到 v5.2.2 [security] ([#38622](https://github.com/go-gitea/gitea/pull/38622))
+  - 将 github.com/getkin/kin-openapi 更新到 v0.144.0 [安全] ([#38623](https://github.com/go-gitea/gitea/pull/38623))
+  - 将 js-yaml 依赖更新到 v5.2.2 [安全] ([#38622](https://github.com/go-gitea/gitea/pull/38622))
   - 取消被新请求取代的 Issue 建议请求 ([#38620](https://github.com/go-gitea/gitea/pull/38620))
   - 批量操作失败时显示错误提示，而非重新加载页面 ([#38593](https://github.com/go-gitea/gitea/pull/38593))
-  - 将 google.golang.org/grpc 更新到 v1.82.1 [security] ([#38567](https://github.com/go-gitea/gitea/pull/38567))
+  - 将 google.golang.org/grpc 更新到 v1.82.1 [安全] ([#38567](https://github.com/go-gitea/gitea/pull/38567))
   - 将 github.com/google/go-github/v88 更新到 v89 ([#38433](https://github.com/go-gitea/gitea/pull/38433))
   - 更新 Go 依赖 ([#38429](https://github.com/go-gitea/gitea/pull/38429))
   - 更新 Go 依赖 ([#38346](https://github.com/go-gitea/gitea/pull/38346))

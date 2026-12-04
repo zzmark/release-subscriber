@@ -7,7 +7,7 @@ description: Gitea 1.26.0 正式发布博客的完整简体中文翻译。
 
 作者：lunny、bircni · 博客发布日期（UTC）：2026-04-18
 
-> 本文为 [Gitea 官方发布博客](https://blog.gitea.com/release-of-1.26.0/) 的非官方简体中文翻译，由 ChatGPT 翻译，保留原文结构、代码与链接。原文及源代码来自 [Gitea Blog](https://gitea.com/gitea/blog/src/branch/main/content/post/gitea/release-of-1.26.0.md)，按 [Apache-2.0](../../licenses/gitea-blog-apache-2.0.md) 许可使用。本译文的修改为中文翻译；原作者署名如上。文中的历史版本更新日志属于博客原文，博客日期与 GitHub Release 日期分别保留。
+> 本文为 [Gitea 官方发布博客](https://blog.gitea.com/release-of-1.26.0/) 的非官方简体中文翻译，保留原文结构、代码与链接。原文及源代码来自 [Gitea Blog](https://gitea.com/gitea/blog/src/branch/main/content/post/gitea/release-of-1.26.0.md)，按 [Apache-2.0](../../licenses/gitea-blog-apache-2.0.md) 许可使用。本译文的修改为中文翻译；原作者署名如上。文中的历史版本更新日志属于博客原文，博客日期与 GitHub Release 日期分别保留。
 
 我们很高兴地宣布 Gitea **v1.26.0** 正式发布。
 
@@ -25,7 +25,7 @@ Gitea 1.26.0 带来了新功能、性能优化和易用性改进。以下介绍 
 
 - CVE-2026-27780：pre-receive 钩子处理期间 bufio.Scanner 静默截断导致分支保护绕过。由 [#36963](https://github.com/go-gitea/gitea/pull/36963) 修复。感谢 [@yonatan-pl](https://github.com/yonatan-pl) 报告问题，感谢 [@lunny](https://github.com/lunny) 提供补丁。
 
-- 限制 `ListUnadoptedRepositories` 的 `PageSize`，防止无限制 API 响应 ([#36884](https://github.com/go-gitea/gitea/pull/36884)).
+- 限制 `ListUnadoptedRepositories` 的 `PageSize`，防止无限制 API 响应 ([#36884](https://github.com/go-gitea/gitea/pull/36884))。
 
 ## 如何更新
 
@@ -41,9 +41,9 @@ Gitea 1.26.0 带来了新功能、性能优化和易用性改进。以下介绍 
 
 ## 主要破坏性变更 {#major-breaking-changes}
 
-### :warning: 引入 "config edit-ini" 子命令，方便维护 INI 配置文件 ([#35735](https://github.com/go-gitea/gitea/pull/35735))
+### :warning: 引入“config edit-ini”子命令，方便维护 INI 配置文件 ([#35735](https://github.com/go-gitea/gitea/pull/35735))
 
-独立的 environment-to-ini 工具已移除，改为 Gitea 子命令。如果需要仅用部分键重新创建配置文件，可以提供 INI 模板并使用 "--config-keep-keys" 标志。
+独立的 `environment-to-ini` 工具已移除，改为 Gitea 子命令。如果需要仅用部分键重新创建配置文件，可以提供 INI 模板并使用“--config-keep-keys”标志。
 
 ### :warning: 修正枚举、状态码和通知状态的 Swagger 注解 ([#37030](https://github.com/go-gitea/gitea/pull/37030))
 
@@ -149,17 +149,17 @@ Gitea 现在支持对仓库 URL 使用 `git archive --remote`，客户端可以�
 
 感谢 **[@bircni](https://github.com/bircni)** 贡献此功能。
 
-### :rocket: 非 ZIP 格式 Actions 产物 ([#36786](https://github.com/go-gitea/gitea/pull/36786))
+### :rocket: 非 ZIP 格式 Actions 制品 ([#36786](https://github.com/go-gitea/gitea/pull/36786))
 
-在适合的情况下，产物上传和下载可避免 ZIP 包装（需更新 `actions` Runner 组件），方便下游作业或外部工具使用。
+在适合的情况下，制品上传和下载可避免 ZIP 包装（需更新 `actions` Runner 组件），方便下游作业或外部工具使用。
 
 感谢 **[@ChristopherHX](https://github.com/ChristopherHX)** 贡献此功能。
 
-### :rocket: Actions 运行视图中的总结 ([#36883](https://github.com/go-gitea/gitea/pull/36883))
+### :rocket: Actions 运行视图中的摘要 ([#36883](https://github.com/go-gitea/gitea/pull/36883))
 
-运行总结在日志和作业状态旁展示关键结果信息，便于快速查看。
+运行摘要在日志和作业状态旁展示关键结果信息，便于快速查看。
 
-![Actions 工作流运行中的 Markdown 总结](https://blog.gitea.com/demos/36883/1.png)
+![Actions 工作流运行中的 Markdown 摘要](https://blog.gitea.com/demos/36883/1.png)
 
 感谢 **[@bircni](https://github.com/bircni)** 贡献此功能。
 
@@ -200,13 +200,13 @@ Git 支持时，冲突检测可以借助 merge-tree 走更快的路径，加快�
 
 ### :rocket: 从 Webpack 迁移到 Vite ([#37002](https://github.com/go-gitea/gitea/pull/37002))
 
-前端工具链现在使用 Vite 构建，开发反馈更快，生产构建产物更精简。
+前端工具链现在使用 Vite 构建，开发反馈更快，生产构建体积更精简。
 
 感谢 **[@silverwind](https://github.com/silverwind)** 贡献此次迁移。
 
 ### :rocket: 用 CodeMirror 替代 Monaco ([#36764](https://github.com/go-gitea/gitea/pull/36764))
 
-浏览器内编辑改用 CodeMirror，改善与其他界面及构建产物布局的一致性。
+浏览器内编辑改用 CodeMirror，改善与其他界面及静态资源布局的一致性。
 
 ![CodeMirror 编辑器](https://blog.gitea.com/demos/36764/1.png)
 
@@ -238,8 +238,8 @@ Git 支持时，冲突检测可以借助 merge-tree 走更快的路径，加快�
   - 修正枚举、状态码和通知状态的 Swagger 注解 ([#37030](https://github.com/go-gitea/gitea/pull/37030))
   - 移除 GET registration-token API ([#36801](https://github.com/go-gitea/gitea/pull/36801))
   - 支持 Actions `concurrency` 语法 ([#32751](https://github.com/go-gitea/gitea/pull/32751))
-  - 将 PUBLIC_URL_DETECTION 默认值改为 "auto" ([#36955](https://github.com/go-gitea/gitea/pull/36955))
-- 安全
+  - 将 PUBLIC_URL_DETECTION 默认值改为“auto” ([#36955](https://github.com/go-gitea/gitea/pull/36955))
+- 安全修复
   - 限制 `ListUnadoptedRepositories` 的 PageSize ([#36884](https://github.com/go-gitea/gitea/pull/36884))
 - 新功能
   - 支持 Actions `concurrency` 语法 ([#32751](https://github.com/go-gitea/gitea/pull/32751))
@@ -249,17 +249,17 @@ Git 支持时，冲突检测可以借助 merge-tree 走更快的路径，加快�
   - 为仓库文件和代码搜索增加键盘快捷键 ([#36416](https://github.com/go-gitea/gitea/pull/36416))
   - 支持 archive-upload RPC ([#36391](https://github.com/go-gitea/gitea/pull/36391))
   - 支持下载子路径归档 ([#36371](https://github.com/go-gitea/gitea/pull/36371))
-  - 增加工作流依赖关系可视化，并重新设计工作流图样式 [#26062](https://github.com/go-gitea/gitea/pull/26062) [#36248](https://github.com/go-gitea/gitea/pull/36248)；重新设计工作流图样式 [#36912](https://github.com/go-gitea/gitea/pull/36912)
+  - 增加工作流依赖关系可视化 [#26062](https://github.com/go-gitea/gitea/pull/26062) [#36248](https://github.com/go-gitea/gitea/pull/36248) 并重新设计工作流图样式 [#36912](https://github.com/go-gitea/gitea/pull/36912)
   - 自动生成发布说明 ([#35977](https://github.com/go-gitea/gitea/pull/35977))
   - 在仓库文件列表页增加“转到文件”和“删除目录” ([#35911](https://github.com/go-gitea/gitea/pull/35911))
-  - 增加 "config edit-ini" 子命令，方便维护 INI 配置文件 ([#35735](https://github.com/go-gitea/gitea/pull/35735))
+  - 增加“config edit-ini”子命令，方便维护 INI 配置文件 ([#35735](https://github.com/go-gitea/gitea/pull/35735))
   - 在 Actions 中增加重新运行失败作业的按钮 ([#36924](https://github.com/go-gitea/gitea/pull/36924))
   - 支持来自私有仓库的 Action 和可复用工作流 ([#32562](https://github.com/go-gitea/gitea/pull/32562))
-  - 在 Actions 运行视图增加总结 ([#36883](https://github.com/go-gitea/gitea/pull/36883))
+  - 在 Actions 运行视图增加摘要 ([#36883](https://github.com/go-gitea/gitea/pull/36883))
   - 增加用户徽章 ([#36752](https://github.com/go-gitea/gitea/pull/36752))
   - 为 Actions 自动令牌增加可配置权限 ([#36173](https://github.com/go-gitea/gitea/pull/36173))
   - 允许逐个禁用或暂停 Runner ([#36776](https://github.com/go-gitea/gitea/pull/36776))
-  - 支持不压缩为 ZIP 的 Actions 产物（action v7 / nodejs / npm v6.2.0） ([#36786](https://github.com/go-gitea/gitea/pull/36786))
+  - 支持不压缩为 ZIP 的 Actions 制品（action v7 / nodejs / npm v6.2.0） ([#36786](https://github.com/go-gitea/gitea/pull/36786))
 - 性能
   - WorkflowDispatch API 可选择返回 runid ([#36706](https://github.com/go-gitea/gitea/pull/36706))
   - 为 SVG 图标增加渲染缓存 ([#36863](https://github.com/go-gitea/gitea/pull/36863))
@@ -276,7 +276,7 @@ Git 支持时，冲突检测可以借助 merge-tree 走更快的路径，加快�
   - 增加代码编辑器设置下拉菜单 ([#36534](https://github.com/go-gitea/gitea/pull/36534))
   - 为 Mermaid 增加 `elk` 布局支持 ([#36486](https://github.com/go-gitea/gitea/pull/36486))
   - 增加解决/取消解决评审评论的 API 端点 ([#36441](https://github.com/go-gitea/gitea/pull/36441))
-  - 允许配置默认 PR 基础分支（修复 [#36412](https://github.com/go-gitea/gitea/pull/36412)） ([#36425](https://github.com/go-gitea/gitea/pull/36425))
+  - 允许配置默认 PR 基础分支 (修复 [#36412](https://github.com/go-gitea/gitea/pull/36412)) ([#36425](https://github.com/go-gitea/gitea/pull/36425))
   - 支持 RPM Errata（updateinfo.xml） ([#37125](https://github.com/go-gitea/gitea/pull/37125))
   - 将仓库设为私有时要求用户额外确认 ([#36959](https://github.com/go-gitea/gitea/pull/36959))
   - 增加 `actions.WORKFLOW_DIRS` 设置 ([#36619](https://github.com/go-gitea/gitea/pull/36619))
@@ -295,10 +295,10 @@ Git 支持时，冲突检测可以借助 merge-tree 走更快的路径，加快�
   - 重写复选框样式，移除 `input` 边框悬停效果 ([#36870](https://github.com/go-gitea/gitea/pull/36870))
   - 重构 ServeDirectURL 的存储 content-type 处理 ([#36804](https://github.com/go-gitea/gitea/pull/36804))
   - 改用“启用 Gravatar”，不再使用“禁用”表述 ([#36771](https://github.com/go-gitea/gitea/pull/36771))
-  - 匹配 Git 错误 "Not a valid object name" 时忽略大小写 ([#36728](https://github.com/go-gitea/gitea/pull/36728))
+  - 匹配 Git 错误“Not a valid object name”时忽略大小写 ([#36728](https://github.com/go-gitea/gitea/pull/36728))
   - 在标记文本评论菜单中增加“复制源文” ([#36726](https://github.com/go-gitea/gitea/pull/36726))
   - 使用 CSS 实现图片透明度网格 ([#36711](https://github.com/go-gitea/gitea/pull/36711))
-  - 为未命名的 Action 步骤增加 "Run" 前缀 ([#36624](https://github.com/go-gitea/gitea/pull/36624))
+  - 为未命名的 Action 步骤增加“Run”前缀 ([#36624](https://github.com/go-gitea/gitea/pull/36624))
   - 在 `localStorage` 中持久保存 Actions 日志时间显示设置 ([#36623](https://github.com/go-gitea/gitea/pull/36623))
   - 多提交 PR 使用首个提交的标题，并修复标题字段自动聚焦 ([#36606](https://github.com/go-gitea/gitea/pull/36606))
   - 使用小写改进 BuildCaseInsensitiveLike ([#36598](https://github.com/go-gitea/gitea/pull/36598))
@@ -402,7 +402,7 @@ Git 支持时，冲突检测可以借助 merge-tree 走更快的路径，加快�
   - 保留模板仓库中互斥标签的排序 ([#36931](https://github.com/go-gitea/gitea/pull/36931))
   - 容器注册表支持 Apple Container（基本认证） ([#36920](https://github.com/go-gitea/gitea/pull/36920))
   - 修复强制推送后 PR 中显示错误推送提交的问题 ([#36914](https://github.com/go-gitea/gitea/pull/36914))
-  - 为项目的 div 增加 "list-header-filters" 类 ([#36889](https://github.com/go-gitea/gitea/pull/36889))
+  - 为项目的 div 增加“list-header-filters”类 ([#36889](https://github.com/go-gitea/gitea/pull/36889))
   - 修复 dbfs 错误处理 ([#36844](https://github.com/go-gitea/gitea/pull/36844))
   - 修复已查看的更改被还原后，已查看文件计数错误的问题 ([#36819](https://github.com/go-gitea/gitea/pull/36819))
   - 重构头像包，支持默认头像回退 ([#36788](https://github.com/go-gitea/gitea/pull/36788))
@@ -550,7 +550,7 @@ Git 支持时，冲突检测可以借助 merge-tree 走更快的路径，加快�
   - 移除 Fomantic 表单模块 ([#36222](https://github.com/go-gitea/gitea/pull/36222))
   - 将 setup-node 升级到 v6，重新启用缓存 ([#36207](https://github.com/go-gitea/gitea/pull/36207))
   - 将 crowdin/github-action 从 1 升级到 2 ([#36204](https://github.com/go-gitea/gitea/pull/36204))
-  - 还原“将 Alpine 升级到 3.23”的更改 ([#36185](https://github.com/go-gitea/gitea/pull/36185))" ([#36202](https://github.com/go-gitea/gitea/pull/36202))
+  - 还原“将 Alpine 升级到 3.23 ([#36185](https://github.com/go-gitea/gitea/pull/36185))” ([#36202](https://github.com/go-gitea/gitea/pull/36202))
   - 将 Chroma 更新到 v2.21.1 ([#36201](https://github.com/go-gitea/gitea/pull/36201))
   - 将 astral-sh/setup-uv 从 6 升级到 7 ([#36198](https://github.com/go-gitea/gitea/pull/36198))
   - 将 docker/build-push-action 从 5 升级到 6 ([#36197](https://github.com/go-gitea/gitea/pull/36197))

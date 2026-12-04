@@ -1,4 +1,4 @@
-## ⚠️ 行为变化
+## ⚠️ 行为变更
 
 ### 工作流不能再设置 `NODE_OPTIONS` (https://gitea.com/gitea/runner/pulls/1194)
 
@@ -16,4 +16,4 @@
 - 阻止 `container.env` 覆盖作业环境变量及写入 `$GITHUB_ENV` 的值 (https://gitea.com/gitea/runner/pulls/1194)
 - 运行 Node Action 时传入 `--preserve-symlinks-main`，避免比较 `process.argv[1]` 与真实路径的 Action 错误地跳过自身 (https://gitea.com/gitea/runner/pulls/1202)
 
-**完整变更记录**：https://gitea.com/gitea/runner/compare/v3.3.1...v3.3.2
+**完整变更日志**：https://gitea.com/gitea/runner/compare/v3.3.1...v3.3.2

@@ -7,7 +7,7 @@ description: Gitea 1.27.0 正式发布博客的完整简体中文翻译。
 
 作者：bircni · 博客发布日期（UTC）：2026-07-12
 
-> 本文为 [Gitea 官方发布博客](https://blog.gitea.com/release-of-1.27.0/) 的非官方简体中文翻译，由 ChatGPT 翻译，保留原文结构、代码与链接。原文及源代码来自 [Gitea Blog](https://gitea.com/gitea/blog/src/branch/main/content/post/gitea/release-of-1.27.0.md)，按 [Apache-2.0](../../licenses/gitea-blog-apache-2.0.md) 许可使用。本译文的修改为中文翻译；原作者署名如上。文中的历史版本更新日志属于博客原文，博客日期与 GitHub Release 日期分别保留。
+> 本文为 [Gitea 官方发布博客](https://blog.gitea.com/release-of-1.27.0/) 的非官方简体中文翻译，保留原文结构、代码与链接。原文及源代码来自 [Gitea Blog](https://gitea.com/gitea/blog/src/branch/main/content/post/gitea/release-of-1.27.0.md)，按 [Apache-2.0](../../licenses/gitea-blog-apache-2.0.md) 许可使用。本译文的修改为中文翻译；原作者署名如上。文中的历史版本更新日志属于博客原文，博客日期与 GitHub Release 日期分别保留。
 
 我们很高兴地宣布 Gitea **v1.27.0** 正式发布。
 
@@ -15,10 +15,8 @@ Gitea 1.27.0 带来了新功能、性能优化和易用性改进。此版本还�
 
 衷心感谢通过提交代码补丁、报告问题、翻译以及其他方式支持项目的所有参与者。
 
-<!--more-->
-
 :::info 将 Gitea 1.27 与 Gitea Runner 2.0.0 搭配使用
-此版本的部分 Actions 功能会与 Runner 协商能力。要使用**作业总结**、过渡性的 **Cancelling** 作业状态以及正确的 **`continue-on-error`** 聚合，请将 Runner 升级到 **[Gitea Runner 2.0.0](https://blog.gitea.com/release-of-runner-2.0.0/)**。Gitea 在通信协议层面仍兼容旧版 Runner；当 Runner 未声明支持时，对应功能会被跳过。下方需要新版 Runner 的亮点均标有 **🔧 需要 Gitea Runner 2.0.0**。
+此版本的部分 Actions 功能会与 Runner 协商能力。要使用**作业摘要**、过渡性的 **Cancelling** 作业状态以及正确的 **`continue-on-error`** 聚合，请将 Runner 升级到 **[Gitea Runner 2.0.0](https://blog.gitea.com/release-of-runner-2.0.0/)**。Gitea 在通信协议层面仍兼容旧版 Runner；当 Runner 未声明支持时，对应功能会被跳过。下方需要新版 Runner 的亮点均标有 **🔧 需要 Gitea Runner 2.0.0**。
 :::
 
 ## 安全 {#security}
@@ -35,7 +33,7 @@ Gitea 1.27.0 带来了新功能、性能优化和易用性改进。此版本还�
 - CVE-2026-55987：对于不签发刷新令牌的认证源，OAuth2 登录可能重新激活被管理员停用的账户。由 [#38406](https://github.com/go-gitea/gitea/pull/38406) 修复。感谢 [@khoadb175](https://github.com/khoadb175) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
 - CVE-2026-57894：仓库迁移在 URL 允许/阻止验证后跟随 Git HTTP 重定向，可导致内部仓库数据外泄。由 [#38320](https://github.com/go-gitea/gitea/pull/38320) 修复。感谢 [@cyberlanc3r](https://github.com/cyberlanc3r) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
 - CVE-2026-58314：仓库迁移中的两项 SSRF 问题。由 [#38406](https://github.com/go-gitea/gitea/pull/38406) 修复。感谢 [@xclow3n](https://github.com/xclow3n) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
-- CVE-2026-59765：迁移资源下载绕过主机匹配器产生 SSRF，可读取内部文件和云元数据。由 [#38406](https://github.com/go-gitea/gitea/pull/38406) 修复。感谢 [@tikket1](https://github.com/tikket1), [@theluckystrike](https://github.com/theluckystrike), [@Letian-aarch64](https://github.com/Letian-aarch64), [@JebeenLee](https://github.com/JebeenLee), [@JLLeitschuh](https://github.com/JLLeitschuh), [@pick](https://github.com/pick) 和 [@noobx123](https://github.com/noobx123) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
+- CVE-2026-59765：迁移资源下载绕过主机匹配器产生 SSRF，可读取内部文件和云元数据。由 [#38406](https://github.com/go-gitea/gitea/pull/38406) 修复。感谢 [@tikket1](https://github.com/tikket1)、[@theluckystrike](https://github.com/theluckystrike)、[@Letian-aarch64](https://github.com/Letian-aarch64)、[@JebeenLee](https://github.com/JebeenLee)、[@JLLeitschuh](https://github.com/JLLeitschuh)、[@pick](https://github.com/pick) 和 [@noobx123](https://github.com/noobx123) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
 - CVE-2026-58416：派生仓库 PR 的 Actions 任务可能通过协作所有者分支读取第三个私有仓库。由 [#38214](https://github.com/go-gitea/gitea/pull/38214) 修复。感谢 [@CassianStarck](https://github.com/CassianStarck) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
 - CVE-2026-58420：迁移恢复中的 `file://` URI 可导致本地文件包含。由 [#38215](https://github.com/go-gitea/gitea/pull/38215) 修复。感谢 [@isa0-gh](https://github.com/isa0-gh) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
 - CVE-2026-58425：OAuth 令牌自省返回了签发给其他客户端的令牌元数据。由 [#38042](https://github.com/go-gitea/gitea/pull/38042) 修复。感谢 [@bl4cksku11](https://github.com/bl4cksku11) 报告问题，感谢 [@lunny](https://github.com/lunny) 提供补丁。
@@ -63,8 +61,8 @@ Gitea 1.27.0 带来了新功能、性能优化和易用性改进。此版本还�
 - CVE-2026-58508：迁移/镜像中的两项 SSRF 问题，涉及 DNS 重绑定和缺少重新验证。由 [#38406](https://github.com/go-gitea/gitea/pull/38406) 修复。感谢 [@AmerMrkaljevic](https://github.com/AmerMrkaljevic) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
 - CVE-2026-58510：仓库关注清理修复未应用于 API `EditRepo` 路径，仓库变为私有后留下过期关注关系。由 [#38406](https://github.com/go-gitea/gitea/pull/38406) 修复。感谢 [@eddieran](https://github.com/eddieran) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
 - CVE-2026-59763：未限制的 Arch 软件包文件元数据可在上传时放大资源消耗。由 [#38406](https://github.com/go-gitea/gitea/pull/38406) 修复。感谢 [@kkkh1](https://github.com/kkkh1) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
-- CVE-2026-23603：OAuth2 头像同步未验证 OIDC `picture` 声明，可导致盲 SSRF。由 [#38406](https://github.com/go-gitea/gitea/pull/38406) 修复。感谢 [@alimezar](https://github.com/alimezar) 报告问题，另收到以下人员的报告：[@cwanglab](https://github.com/cwanglab), [@Vext-Labs](https://github.com/Vext-Labs), [@Medoedus](https://github.com/Medoedus), [@ffulbtech](https://github.com/ffulbtech), [@theluckystrike](https://github.com/theluckystrike), [@prakhar0x01](https://github.com/prakhar0x01), [@AnuragBathani](https://github.com/AnuragBathani) 和 [@khoadb175](https://github.com/khoadb175),，感谢 [@bircni](https://github.com/bircni) 提供补丁。
-- CVE-2026-58417：REST API 暴露私有组织成员关系。由 [#38145](https://github.com/go-gitea/gitea/pull/38145) 修复。感谢 [@maluff](https://github.com/maluff), [@Sai2r](https://github.com/Sai2r) 和 [@mgelde](https://github.com/mgelde) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
+- CVE-2026-23603：OAuth2 头像同步未验证 OIDC `picture` 声明，可导致盲 SSRF。由 [#38406](https://github.com/go-gitea/gitea/pull/38406) 修复。感谢 [@alimezar](https://github.com/alimezar) 报告问题，另收到以下人员的报告：[@cwanglab](https://github.com/cwanglab)、[@Vext-Labs](https://github.com/Vext-Labs)、[@Medoedus](https://github.com/Medoedus)、[@ffulbtech](https://github.com/ffulbtech)、[@theluckystrike](https://github.com/theluckystrike)、[@prakhar0x01](https://github.com/prakhar0x01)、[@AnuragBathani](https://github.com/AnuragBathani) 和 [@khoadb175](https://github.com/khoadb175)，感谢 [@bircni](https://github.com/bircni) 提供补丁。
+- CVE-2026-58417：REST API 暴露私有组织成员关系。由 [#38145](https://github.com/go-gitea/gitea/pull/38145) 修复。感谢 [@maluff](https://github.com/maluff)、[@Sai2r](https://github.com/Sai2r) 和 [@mgelde](https://github.com/mgelde) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
 - CVE-2026-58434：撤销访问权限后仍能访问私有仓库元数据。由 [#38321](https://github.com/go-gitea/gitea/pull/38321) 修复。感谢 [@ybsun0215](https://github.com/ybsun0215) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
 - CVE-2026-58445：删除 Issue 标签 API 存在跨仓库标签 ID 枚举探测。由 [#38406](https://github.com/go-gitea/gitea/pull/38406) 修复。感谢 [@CassianStarck](https://github.com/CassianStarck) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
 - CVE-2026-55984：AddTime API 中的空指针解引用可导致已认证拒绝服务。由 [#38406](https://github.com/go-gitea/gitea/pull/38406) 修复。感谢 [@martijnperdaan52](https://github.com/martijnperdaan52) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
@@ -76,7 +74,7 @@ Gitea 1.27.0 带来了新功能、性能优化和易用性改进。此版本还�
 - 已撤销权限的用户不再能通过用户 `starred`/`times` API 端点读取私有仓库对象或 Issue 标题。由 [#38324](https://github.com/go-gitea/gitea/pull/38324) 修复。感谢 [@sec-reex](https://github.com/sec-reex) 报告问题，感谢 [@bircni](https://github.com/bircni) 提供补丁。
 - 为软件包增加私有/内部标记，并修复 Composer 软件包源权限检查。由 [#37610](https://github.com/go-gitea/gitea/pull/37610) 修复。感谢 [@JoshBolding](https://github.com/JoshBolding) 和 [@sec-reex](https://github.com/sec-reex) 报告问题，感谢 [@lunny](https://github.com/lunny) 提供补丁。
 - 通过 API 保存的 AWS 凭据现在经过加密。由 [#37679](https://github.com/go-gitea/gitea/pull/37679) 修复。感谢 [@Exgene](https://github.com/Exgene) 提供补丁。
-- 将 `github.com/go-git/go-git/v5` 更新到 v5.19.1，以纳入上游安全修复 ([#37786](https://github.com/go-gitea/gitea/pull/37786)).
+- 将 `github.com/go-git/go-git/v5` 更新到 v5.19.1，以纳入上游安全修复 ([#37786](https://github.com/go-gitea/gitea/pull/37786))。
 
 感谢负责任披露这些问题的所有安全研究人员。
 
@@ -94,15 +92,15 @@ Gitea 1.27.0 带来了新功能、性能优化和易用性改进。此版本还�
 
 ## 主要破坏性变更 {#major-breaking-changes}
 
-### :warning: 将发布产物签名迁移到 Sigstore ([#38250](https://github.com/go-gitea/gitea/pull/38250))
+### :warning: 将发布制品签名迁移到 Sigstore ([#38250](https://github.com/go-gitea/gitea/pull/38250))
 
-Gitea 发布产物现在使用 Sigstore 签名，替代之前的 GPG 流程。如果部署流水线会验证下载的二进制文件或 Docker 镜像，请将验证步骤更新为基于 Sigstore 的流程。
+Gitea 发布制品现在使用 Sigstore 签名，替代之前的 GPG 流程。如果部署流水线会验证下载的二进制文件或 Docker 镜像，请将验证步骤更新为基于 Sigstore 的流程。
 
 感谢 **[@TheFox0x7](https://github.com/TheFox0x7)** 贡献此更改。
 
 ### :warning: 改进可复用工作流支持 ([#37478](https://github.com/go-gitea/gitea/pull/37478))
 
-通过 `uses:` 引用的可复用工作流现在由 Gitea 端解析，而非 Runner。每个被调用的子作业都作为独立 `ActionRunJob` 插入，并作为独立任务调度，因此被调用方日志显示为单独作业条目，不再内联到调用方的 "Set up job" 步骤。升级后请检查依赖可复用工作流行为的工作流。
+通过 `uses:` 引用的可复用工作流现在由 Gitea 端解析，而非 Runner。每个被调用的子作业都作为独立 `ActionRunJob` 插入，并作为独立任务调度，因此被调用方日志显示为单独作业条目，不再内联到调用方的“Set up job”步骤。升级后请检查依赖可复用工作流行为的工作流。
 
 不再支持**外部可复用工作流**（`uses: https://other-gitea-instance/OWNER/REPO/.gitea/workflows/test.yaml@REF`）。如需继续使用，请将仓库克隆到本地实例并引用本地仓库。
 
@@ -124,7 +122,7 @@ Gitea 发布产物现在使用 Sigstore 签名，替代之前的 GPG 流程。�
 
 ### :rocket: 可复用工作流成为一等作业 ([#37478](https://github.com/go-gitea/gitea/pull/37478))
 
-通过 `uses:` 调用的工作流现在由 Gitea 自身解析，而非 Runner。每个被调用工作流都展开为自己的作业，并作为独立任务调度：在运行侧边栏中有独立条目、独立日志，并在依赖图中成为调用方作业下的独立节点。被调用方输出不再内联到调用方 "Set up job" 步骤，因此可复用工作流内部失败时可以直接定位到失败作业。嵌套调用也采用相同方式，输出、输入和矩阵作业可跨调用边界传播。
+通过 `uses:` 调用的工作流现在由 Gitea 自身解析，而非 Runner。每个被调用工作流都展开为自己的作业，并作为独立任务调度：在运行侧边栏中有独立条目、独立日志，并在依赖图中成为调用方作业下的独立节点。被调用方输出不再内联到调用方“Set up job”步骤，因此可复用工作流内部失败时可以直接定位到失败作业。嵌套调用也采用相同方式，输出、输入和矩阵作业可跨调用边界传播。
 
 ![运行侧边栏和依赖图中分别列出的可复用工作流作业](https://blog.gitea.com/demos/37478/1.png)
 ![展开的嵌套可复用工作流，各有独立作业和日志](https://blog.gitea.com/demos/37478/2.png)
@@ -135,15 +133,15 @@ Gitea 发布产物现在使用 Sigstore 签名，替代之前的 GPG 流程。�
 
 感谢 **[@Zettat123](https://github.com/Zettat123)** 贡献此功能。
 
-### :rocket: 🔧 作业总结 —— `GITHUB_STEP_SUMMARY` ([#37500](https://github.com/go-gitea/gitea/pull/37500))
+### :rocket: 🔧 作业摘要 —— `GITHUB_STEP_SUMMARY` ([#37500](https://github.com/go-gitea/gitea/pull/37500))
 
-工作流步骤可以向 `GITHUB_STEP_SUMMARY` 写入 Markdown，Gitea 会在运行的 **Summary** 视图中渲染。总结存储于数据库，而非可下载产物；后续完善也使总结界面更丰富 ([#37824](https://github.com/go-gitea/gitea/pull/37824)).
+工作流步骤可以向 `GITHUB_STEP_SUMMARY` 写入 Markdown，Gitea 会在运行的 **Summary** 视图中渲染。摘要存储于数据库，而非可下载制品；后续完善也使摘要界面更丰富 ([#37824](https://github.com/go-gitea/gitea/pull/37824))。
 
 :::info
-上传总结**🔧 需要 Gitea Runner 2.0.0**。Gitea 声明 `job-summary` 能力；使用旧 Runner 时不会上传任何内容，Summary 视图保持为空。
+上传摘要**🔧 需要 Gitea Runner 2.0.0**。Gitea 声明 `job-summary` 能力；使用旧 Runner 时不会上传任何内容，Summary 视图保持为空。
 :::
 
-![Actions 运行 Summary 视图中的 Markdown 作业总结](https://blog.gitea.com/demos/37500/1.png)
+![Actions 运行 Summary 视图中的 Markdown 作业摘要](https://blog.gitea.com/demos/37500/1.png)
 
 感谢 **[@bircni](https://github.com/bircni)** 贡献此功能。
 
@@ -194,7 +192,7 @@ Gitea 发布产物现在使用 Sigstore 签名，替代之前的 GPG 流程。�
 
 ### :rocket: 在浏览器标签页图标显示运行状态 ([#38071](https://github.com/go-gitea/gitea/pull/38071))
 
-运行视图会在浏览器标签页图标反映当前作业状态，并设置描述性标签标题（[#37870](https://github.com/go-gitea/gitea/pull/37870)），方便从其他标签页观察运行。
+运行视图会在浏览器标签页图标反映当前作业状态，并设置描述性标签标题 ([#37870](https://github.com/go-gitea/gitea/pull/37870))，方便从其他标签页观察运行。
 
 ![浏览器标签页图标反映运行状态](https://blog.gitea.com/demos/38071/1.png)
 
@@ -220,7 +218,7 @@ Notebook 文件在文件视图中显示格式化输出，而非原始 JSON。
 
 ### :rocket: 允许 Issue 和 PR 归属多个项目 ([#36784](https://github.com/go-gitea/gitea/pull/36784))
 
-Issue 和 PR 现在可以属于多个项目，新的列选择器允许直接从侧边栏选择归属列 ([#37037](https://github.com/go-gitea/gitea/pull/37037)).
+Issue 和 PR 现在可以属于多个项目，新的列选择器允许直接从侧边栏选择归属列 ([#37037](https://github.com/go-gitea/gitea/pull/37037))。
 
 ![Issue 侧边栏显示其归属多个项目](https://blog.gitea.com/demos/36784/1.png)
 ![Issue 侧边栏的项目列选择器](https://blog.gitea.com/demos/37037/1.png)
@@ -337,7 +335,7 @@ Telegram Webhook 使用更新的 Bot API 富消息格式。
   - 改进可复用工作流支持 ([#37478](https://github.com/go-gitea/gitea/pull/37478))
   - 在 Content-Security-Policy 中使用脚本 nonce ([#37232](https://github.com/go-gitea/gitea/pull/37232))
 
-- 安全
+- 安全修复
   - 多项安全修复 ([#38406](https://github.com/go-gitea/gitea/pull/38406)) ([#38426](https://github.com/go-gitea/gitea/pull/38426))
   - 加强访问检查和迁移验证 ([#38324](https://github.com/go-gitea/gitea/pull/38324)) ([#38400](https://github.com/go-gitea/gitea/pull/38400))
   - 强制检查仅公开令牌权限范围，加强推送选项和语言解析 ([#38323](https://github.com/go-gitea/gitea/pull/38323)) ([#38399](https://github.com/go-gitea/gitea/pull/38399))
@@ -348,7 +346,7 @@ Telegram Webhook 使用更新的 Bot API 富消息格式。
   - 修复 Go HTML 模板 URL 转义 ([#38363](https://github.com/go-gitea/gitea/pull/38363)) ([#38369](https://github.com/go-gitea/gitea/pull/38369))
   - 网页附件重命名时验证允许的类型 ([#38314](https://github.com/go-gitea/gitea/pull/38314)) ([#38328](https://github.com/go-gitea/gitea/pull/38328))
   - 网页下载端点限制草稿发布附件的访问 ([#38318](https://github.com/go-gitea/gitea/pull/38318)) ([#38325](https://github.com/go-gitea/gitea/pull/38325))
-  - 将 github.com/go-git/go-git/v5 更新到 v5.19.1 [security] ([#37786](https://github.com/go-gitea/gitea/pull/37786))
+  - 将 github.com/go-git/go-git/v5 更新到 v5.19.1 [安全] ([#37786](https://github.com/go-gitea/gitea/pull/37786))
   - 将令牌自省限制在令牌所属客户端 ([#38042](https://github.com/go-gitea/gitea/pull/38042))
   - 不通过 public_members 暴露私有组织成员关系 ([#38145](https://github.com/go-gitea/gitea/pull/38145))
   - 拒绝派生仓库 PR 通过协作所有者跨仓库访问 ([#38214](https://github.com/go-gitea/gitea/pull/38214))
@@ -368,7 +366,7 @@ Telegram Webhook 使用更新的 Bot API 富消息格式。
   - 增加团队可见性，允许组织成员发现团队 ([#37680](https://github.com/go-gitea/gitea/pull/37680))
   - 为仓库比较增加原始 diff/patch 端点 ([#37632](https://github.com/go-gitea/gitea/pull/37632))
   - 增加堆叠头像 ([#37594](https://github.com/go-gitea/gitea/pull/37594))
-  - 增加作业总结（GITHUB_STEP_SUMMARY） ([#37500](https://github.com/go-gitea/gitea/pull/37500))
+  - 增加作业摘要（GITHUB_STEP_SUMMARY） ([#37500](https://github.com/go-gitea/gitea/pull/37500))
   - 增加 Jupyter Notebook（.ipynb）渲染支持 ([#37433](https://github.com/go-gitea/gitea/pull/37433))
   - 支持 OAuth2 重定向 URI 中的自定义 URI 方案 ([#37356](https://github.com/go-gitea/gitea/pull/37356))
   - 为组织成员标签页增加搜索框 ([#37347](https://github.com/go-gitea/gitea/pull/37347))
@@ -444,9 +442,9 @@ Telegram Webhook 使用更新的 Bot API 富消息格式。
   - 清理工作流状态徽章代码 ([#38241](https://github.com/go-gitea/gitea/pull/38241))
   - 工作流名称较长时正确对齐“已禁用”标签 ([#38240](https://github.com/go-gitea/gitea/pull/38240))
   - 防止链接化 URL 时吞入 HTML 实体 ([#38239](https://github.com/go-gitea/gitea/pull/38239))
-  - 接受字符串形式的 npm "repository" 和 "bin" ([#38236](https://github.com/go-gitea/gitea/pull/38236))
+  - 接受字符串形式的 npm“repository”和“bin” ([#38236](https://github.com/go-gitea/gitea/pull/38236))
   - 修复取消正在取消的任务时的 500 错误 ([#38223](https://github.com/go-gitea/gitea/pull/38223))
-  - 将 golang.org/x/image 更新到 v0.43.0 [security] ([#38219](https://github.com/go-gitea/gitea/pull/38219))
+  - 将 golang.org/x/image 更新到 v0.43.0 [安全] ([#38219](https://github.com/go-gitea/gitea/pull/38219))
   - 将 MSSQL 旧的 DATETIME 列转换为 DATETIME2 ([#38216](https://github.com/go-gitea/gitea/pull/38216))
   - 禁止通过 /members 枚举私有组织成员 ([#38213](https://github.com/go-gitea/gitea/pull/38213))
   - 确保大型工作流中所有等待作业都能获得 Runner ([#38200](https://github.com/go-gitea/gitea/pull/38200))
@@ -459,7 +457,7 @@ Telegram Webhook 使用更新的 Bot API 富消息格式。
   - 扩展 MSSQL 旧的 Issue 和评论长文本列 ([#38120](https://github.com/go-gitea/gitea/pull/38120))
   - 验证 Debian distribution 和 component 名称 ([#38116](https://github.com/go-gitea/gitea/pull/38116))
   - 在 goproxy ParsePackage 中验证模块版本 ([#38104](https://github.com/go-gitea/gitea/pull/38104))
-  - 将 esbuild 依赖更新到 v0.28.1 [security] ([#38097](https://github.com/go-gitea/gitea/pull/38097))
+  - 将 esbuild 依赖更新到 v0.28.1 [安全] ([#38097](https://github.com/go-gitea/gitea/pull/38097))
   - 修复 Git 推送 post-receive 钩子 ([#38089](https://github.com/go-gitea/gitea/pull/38089))
   - 防止提交状态弹窗溢出所在行 ([#38081](https://github.com/go-gitea/gitea/pull/38081))
   - 在 RubyGems parseMetadataFile 中验证 gem 名称 ([#38061](https://github.com/go-gitea/gitea/pull/38061))
@@ -472,13 +470,13 @@ Telegram Webhook 使用更新的 Bot API 富消息格式。
   - 修复多种下拉菜单问题 ([#38020](https://github.com/go-gitea/gitea/pull/38020))
   - 重构 Git 错误处理，归档流处理支持不存在的提交 ID ([#38007](https://github.com/go-gitea/gitea/pull/38007))
   - 将 Git 最低要求提高到 2.13 ([#37996](https://github.com/go-gitea/gitea/pull/37996))
-  - 移除 Cache-Control 响应头中的 "no-transfrom" ([#37985](https://github.com/go-gitea/gitea/pull/37985))
+  - 移除 Cache-Control 响应头中的“no-transfrom” ([#37985](https://github.com/go-gitea/gitea/pull/37985))
   - 将 github.com/google/go-github/v87 更新到 v88 ([#37971](https://github.com/go-gitea/gitea/pull/37971))
   - 尽可能默认使用提交者时间 ([#37969](https://github.com/go-gitea/gitea/pull/37969))
   - 更新 npm 依赖，移除 nolyfill ([#37968](https://github.com/go-gitea/gitea/pull/37968))
   - 更新 Go 依赖 ([#37967](https://github.com/go-gitea/gitea/pull/37967))
   - 保留压缩合并消息的尾注和额外提交消息 ([#37954](https://github.com/go-gitea/gitea/pull/37954))
-  - 将 golang.org/x/image 更新到 v0.41.0 [security] ([#37904](https://github.com/go-gitea/gitea/pull/37904))
+  - 将 golang.org/x/image 更新到 v0.41.0 [安全] ([#37904](https://github.com/go-gitea/gitea/pull/37904))
   - 在 Action 运行界面支持 ##[command] 日志前缀 ([#37882](https://github.com/go-gitea/gitea/pull/37882))
   - 将 github.com/google/go-github/v86 更新到 v87 ([#37845](https://github.com/go-gitea/gitea/pull/37845))
   - 更新 npm 依赖 ([#37844](https://github.com/go-gitea/gitea/pull/37844))
@@ -491,7 +489,7 @@ Telegram Webhook 使用更新的 Bot API 富消息格式。
   - 为部分表单增加 `form-fetch-action`，修复“fetch action”响应问题 ([#37305](https://github.com/go-gitea/gitea/pull/37305))
   - 工作流取消时执行运行后清理 ([#37275](https://github.com/go-gitea/gitea/pull/37275))
   - 修复 `relative-time` 错误，改进全局错误处理器 ([#37241](https://github.com/go-gitea/gitea/pull/37241))
-  - 重构闪现消息，移除 SanitizeHTML 模板函数 ([#37179](https://github.com/go-gitea/gitea/pull/37179))
+  - 重构 Flash 提示消息，移除 SanitizeHTML 模板函数 ([#37179](https://github.com/go-gitea/gitea/pull/37179))
 
 - 测试
   - 修复 PDF 文件渲染端到端测试中的竞态 ([#38380](https://github.com/go-gitea/gitea/pull/38380)) ([#38381](https://github.com/go-gitea/gitea/pull/38381))
@@ -510,10 +508,10 @@ Telegram Webhook 使用更新的 Bot API 富消息格式。
   - 夜间远程构建前认证 Snapcraft ([#38252](https://github.com/go-gitea/gitea/pull/38252))
   - 限制 db-tests 中的 Elasticsearch 堆大小 ([#37816](https://github.com/go-gitea/gitea/pull/37816))
   - 通过 Actions 向 Snapcraft 发布夜间版本 ([#37814](https://github.com/go-gitea/gitea/pull/37814))
-  - 将 PostgreSQL 分片拆分为普通作业，去重设置 Action ([#37802](https://github.com/go-gitea/gitea/pull/37802))
+  - 将 PostgreSQL 测试分片拆分为普通作业，去重环境初始化 Action ([#37802](https://github.com/go-gitea/gitea/pull/37802))
   - 缩小 files-changed 前端筛选范围 ([#37749](https://github.com/go-gitea/gitea/pull/37749))
   - 为 `lint-actions` 增加 `zizmor` ([#37720](https://github.com/go-gitea/gitea/pull/37720))
-  - 清理 "contrib" 目录 ([#37690](https://github.com/go-gitea/gitea/pull/37690))
+  - 清理“contrib”目录 ([#37690](https://github.com/go-gitea/gitea/pull/37690))
   - 修复 Snap 构建（main 分支） ([#37685](https://github.com/go-gitea/gitea/pull/37685))
   - 同时检查 JSON5 文件 ([#37659](https://github.com/go-gitea/gitea/pull/37659))
   - 扩展网页代码编辑器中的语言检测 ([#37619](https://github.com/go-gitea/gitea/pull/37619))
@@ -549,7 +547,7 @@ Telegram Webhook 使用更新的 Bot API 富消息格式。
   - 更新 Go 依赖 ([#37851](https://github.com/go-gitea/gitea/pull/37851))
   - 修复从 Conventional Commit 标题同步 PR 标签 ([#37784](https://github.com/go-gitea/gitea/pull/37784)) ([#37825](https://github.com/go-gitea/gitea/pull/37825))
   - 调整 `files-changed`，增加 `free-disk-space` ([#37819](https://github.com/go-gitea/gitea/pull/37819))
-  - 将 golang.org/x/crypto 更新到 v0.52.0 [security] ([#37806](https://github.com/go-gitea/gitea/pull/37806))
+  - 将 golang.org/x/crypto 更新到 v0.52.0 [安全] ([#37806](https://github.com/go-gitea/gitea/pull/37806))
   - 增加评论、发布、标星、PR 和派生的端到端测试 ([#37800](https://github.com/go-gitea/gitea/pull/37800))
   - 简化 Issue 和 PR 模板 ([#37799](https://github.com/go-gitea/gitea/pull/37799))
   - 更新 giteabot，修复回移失败 ([#37789](https://github.com/go-gitea/gitea/pull/37789))
@@ -576,7 +574,7 @@ Telegram Webhook 使用更新的 Bot API 富消息格式。
   - 修复界面细节 ([#37691](https://github.com/go-gitea/gitea/pull/37691))
   - 增加 ShellCheck linter ([#37682](https://github.com/go-gitea/gitea/pull/37682))
   - 发现并修复更多 lint 问题 ([#37674](https://github.com/go-gitea/gitea/pull/37674))
-  - 将 Mermaid 依赖更新到 v11.15.0 [security]，增加端到端测试 ([#37662](https://github.com/go-gitea/gitea/pull/37662))
+  - 将 Mermaid 依赖更新到 v11.15.0 [安全]，增加端到端测试 ([#37662](https://github.com/go-gitea/gitea/pull/37662))
   - 更新 npm 依赖 ([#37647](https://github.com/go-gitea/gitea/pull/37647))
   - Go 主版本升级时更新导入路径 ([#37641](https://github.com/go-gitea/gitea/pull/37641))
   - 更新 Go 依赖主版本 ([#37639](https://github.com/go-gitea/gitea/pull/37639))
@@ -596,7 +594,7 @@ Telegram Webhook 使用更新的 Bot API 富消息格式。
   - 更新 Action 依赖 ([#37540](https://github.com/go-gitea/gitea/pull/37540))
   - 重构 PR 视图（6） ([#37522](https://github.com/go-gitea/gitea/pull/37522))
   - 将早期 CLI 控制台日志重定向到标准错误 ([#37507](https://github.com/go-gitea/gitea/pull/37507))
-  - 将 "flex-list" 重构为 "flex-divided-list" ([#37505](https://github.com/go-gitea/gitea/pull/37505))
+  - 将“flex-list”重构为“flex-divided-list” ([#37505](https://github.com/go-gitea/gitea/pull/37505))
   - 重构比较差异/PR 页面（1） ([#37481](https://github.com/go-gitea/gitea/pull/37481))
   - 重构 PR 视图（4） ([#37451](https://github.com/go-gitea/gitea/pull/37451))
   - 在 main 中更新 1.26.1 更新日志 ([#37442](https://github.com/go-gitea/gitea/pull/37442))
@@ -620,7 +618,7 @@ Telegram Webhook 使用更新的 Bot API 富消息格式。
   - 移除加密随机数辅助函数及调用处的错误返回值 ([#37240](https://github.com/go-gitea/gitea/pull/37240))
   - 为 OAuth2 OIDC 认证源增加 `ExternalIDClaim` 选项 ([#37229](https://github.com/go-gitea/gitea/pull/37229))
   - 简化 ParseCatFileTreeLine 和 catBatchParseTreeEntries ([#37210](https://github.com/go-gitea/gitea/pull/37210))
-  - 将 "htmx" 重构为 "fetch action" ([#37208](https://github.com/go-gitea/gitea/pull/37208))
+  - 将“htmx”重构为“fetch action” ([#37208](https://github.com/go-gitea/gitea/pull/37208))
   - 更新 Go、JavaScript 和 Python 依赖 ([#37204](https://github.com/go-gitea/gitea/pull/37204))
   - 补充“用户活动时间”设计说明 ([#37195](https://github.com/go-gitea/gitea/pull/37195))
   - 移除过时的 RunUser 逻辑 ([#37180](https://github.com/go-gitea/gitea/pull/37180))
@@ -629,7 +627,7 @@ Telegram Webhook 使用更新的 Bot API 富消息格式。
   - 更新 Go 依赖 ([#37141](https://github.com/go-gitea/gitea/pull/37141))
   - 前移合并 v1.26.0-rc0 更新日志 ([#37138](https://github.com/go-gitea/gitea/pull/37138))
   - 引入 `ActionRunAttempt` 表示一次运行的每次执行 ([#37119](https://github.com/go-gitea/gitea/pull/37119))
-  - 悬停显示工作流产物信息 ([#37100](https://github.com/go-gitea/gitea/pull/37100))
+  - 悬停显示工作流制品信息 ([#37100](https://github.com/go-gitea/gitea/pull/37100))
   - 将 Issue 上下文弹窗扩展到 Markdown 内容之外 ([#36908](https://github.com/go-gitea/gitea/pull/36908))
   - 为组织增加批量删除仓库功能 ([#36763](https://github.com/go-gitea/gitea/pull/36763))
   - 为分支保护增加绕过允许名单 ([#36514](https://github.com/go-gitea/gitea/pull/36514))

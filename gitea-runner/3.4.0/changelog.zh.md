@@ -12,8 +12,8 @@
 - 作业结束时清理由其创建的容器、网络和卷 (https://gitea.com/gitea/runner/pulls/1204)
 - 表达式无法插值时，让相应步骤或作业失败 (https://gitea.com/gitea/runner/pulls/1199)
 
-## 依赖
+## 依赖更新
 
 - 将 `golang.org/x/crypto` 更新至 v0.56.0，修复 CVE-2026-78662 和 CVE-2026-56855 (https://gitea.com/gitea/runner/pulls/1205)
 
-**完整变更记录**：https://gitea.com/gitea/runner/compare/v3.3.2...v3.4.0
+**完整变更日志**：https://gitea.com/gitea/runner/compare/v3.3.2...v3.4.0

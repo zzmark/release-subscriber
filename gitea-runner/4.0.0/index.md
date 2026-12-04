@@ -1,6 +1,6 @@
 ---
 title: Gitea Runner 4.0.0 更新总结
-description: Gitea Runner 4.0.0 的中文更新总结、原始 Changelog 与简体中文翻译。
+description: Gitea Runner 4.0.0 的中文更新总结、原始 Changelog、简体中文翻译与官方发布博客译文。
 ---
 
 <ReleaseCard

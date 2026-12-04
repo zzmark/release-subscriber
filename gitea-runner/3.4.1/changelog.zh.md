@@ -6,4 +6,4 @@
 * @Zettat123
 * @renovate-bot
 
-**完整变更记录**：[v3.4.0...v3.4.1](https://gitea.com/gitea/runner/compare/v3.4.0...v3.4.1)
+**完整变更日志**：[v3.4.0...v3.4.1](https://gitea.com/gitea/runner/compare/v3.4.0...v3.4.1)

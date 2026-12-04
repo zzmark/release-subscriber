@@ -27,4 +27,4 @@ description: Gitea Runner 3.5.0 的中文更新总结、原始 Changelog 与简�
 
 ## Bugfix / Security
 
-- 修复 pnpm 的 `EXDEV` 和 `EBUSY` 错误，并在作业无法访问缓存服务器时直接向 Gitea 上传构件。
+- 修复 pnpm 的 `EXDEV` 和 `EBUSY` 错误，并在作业无法访问缓存服务器时直接向 Gitea 上传制品。

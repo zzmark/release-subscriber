@@ -14,8 +14,8 @@ description: Gitea Runner 5.2.2 的中文更新总结、原始 Changelog 与简�
 
 ## 概览
 
-Gitea Runner 5.2.2 修复 Kubernetes 执行环境的启动问题：启动时的 exec 操作会重试，直到 kubelet 接受该操作。
+Gitea Runner 5.2.2 修复 Kubernetes 执行环境的启动问题：启动阶段的 exec 请求会持续重试，直到 kubelet 接受。
 
 ## Bugfix / Security
 
-- 重试 Kubernetes 启动时的 exec，直到 kubelet 接受，修复启动阶段的问题（#1337）。
+- 重试 Kubernetes 启动阶段的 exec 请求，直到 kubelet 接受，修复启动阶段失败的问题 (#1337)。

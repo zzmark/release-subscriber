@@ -8,7 +8,7 @@
 - 任务启动时，在日志中包含任务、作业和运行的标识符 (#1257)
 - 在文档中推荐容器作业使用 Docker-in-Docker (#1258)
 
-## 错误修复
+## 问题修复
 
 - 使 Docker Action、作业环境处理和宿主机模式的行为更贴近 GitHub Actions (#1268)
 - 防止克隆 Action 时因 HTTP/2 连接停滞而一直挂起 (#1266)
@@ -21,4 +21,4 @@
 * @bircni
 * @wmTJc9IK0Q
 
-**完整变更日志**: [v4.0.1...v4.1.0](https://gitea.com/gitea/runner/compare/v4.0.1...v4.1.0)
+**完整变更日志**：[v4.0.1...v4.1.0](https://gitea.com/gitea/runner/compare/v4.0.1...v4.1.0)

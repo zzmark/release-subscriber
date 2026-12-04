@@ -1,6 +1,6 @@
 ---
 title: Gitea Runner 6.0.0 更新总结
-description: Gitea Runner 6.0.0 的中文更新总结、原始 Changelog 与简体中文翻译。
+description: Gitea Runner 6.0.0 的中文更新总结、原始 Changelog、简体中文翻译与官方发布博客译文。
 ---
 
 <ReleaseCard
@@ -31,6 +31,6 @@ Gitea Runner 6.0.0 要求 Gitea 1.26.2 或更高版本，并移除了 `builtin:c
 ## Bugfix / Security
 
 - 修复 Runner 启动时选用 IPv6 地址导致缓存和制品步骤失败的问题。
-- 修复非 root Runner 无法清理含有归 root 所有的文件的 `container.bind_workdir` 工作目录的问题。
+- 修复非 root Runner 无法清理含 root 所属文件的 `container.bind_workdir` 工作目录的问题。
 - 修复 `hashFiles()` 对数字、布尔值和 null 参数的处理，以及混合大小写或带缩进的 `::group::` 命令的处理。
 - 修复 Docker 守护进程停止响应时作业取消后仍挂起的问题。

@@ -1,4 +1,4 @@
-## ⚠️ 不兼容变更
+## ⚠️ 破坏性变更
 
 ### 需要 Git 2.34.1 或更高版本 (https://gitea.com/gitea/runner/pulls/1277)
 
@@ -36,12 +36,12 @@ OTLP 指标的名称、单位、类型和属性均有变化，参见[指标文�
 - 新增 `container.sweep: false`，用于保留作业部署到 Runner 的 Docker 守护进程中的服务 (https://gitea.com/gitea/runner/pulls/1275)
 - 新增 `gitea_runner_state` 指标，用于报告 Runner 处于忙碌、空闲还是不可用状态 (https://gitea.com/gitea/runner/pulls/1282)
 
-## 错误修复
+## 问题修复
 
 - 修复使用较新 Gitea 版本时，一次性 Runner 每次重启都会失败的问题 (https://gitea.com/gitea/runner/pulls/1287)
-- 修复使用基于 Ubuntu 的镜像时，Action 无法连接到 Kubernetes 作业 Pod 的问题 (https://gitea.com/gitea/runner/pulls/1286)
+- 修复使用基于 Ubuntu 的镜像时，Action 文件未能正确复制并解压到 Kubernetes 作业 Pod 目标位置的问题 (https://gitea.com/gitea/runner/pulls/1286)
 - 匹配矩阵中的 `include` 和 `exclude` 条目时不区分大小写，与 GitHub 保持一致 (https://gitea.com/gitea/runner/pulls/1278)
-- 将 `runner.insecure` 应用于可复用工作流的下载和作业总结的上传 (https://gitea.com/gitea/runner/pulls/1273)
+- 将 `runner.insecure` 应用于可复用工作流的下载和作业摘要的上传 (https://gitea.com/gitea/runner/pulls/1273)
 - 将 Docker 守护进程的 `mtu` 应用于作业网络 (https://gitea.com/gitea/runner/pulls/1270)
 
-**完整变更日志**: https://gitea.com/gitea/runner/compare/v4.1.0...v5.0.0
+**完整变更日志**：https://gitea.com/gitea/runner/compare/v4.1.0...v5.0.0

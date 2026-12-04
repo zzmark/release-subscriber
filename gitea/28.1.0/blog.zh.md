@@ -7,20 +7,18 @@ description: Gitea 28.1.0 正式发布博客的完整简体中文翻译。
 
 作者：bircni · 博客发布日期（UTC）：2026-10-06
 
-> 本文为 [Gitea 官方发布博客](https://blog.gitea.com/release-of-28.1.0/) 的非官方简体中文翻译，由 ChatGPT 翻译，保留原文结构、代码与链接。原文及源代码来自 [Gitea Blog](https://gitea.com/gitea/blog/src/branch/main/content/post/gitea/release-of-28.1.0.md)，按 [Apache-2.0](../../licenses/gitea-blog-apache-2.0.md) 许可使用。本译文的修改为中文翻译；原作者署名如上。文中的历史版本更新日志属于博客原文，博客日期与 GitHub Release 日期分别保留。
+> 本文为 [Gitea 官方发布博客](https://blog.gitea.com/release-of-28.1.0/) 的非官方简体中文翻译，保留原文结构、代码与链接。原文及源代码来自 [Gitea Blog](https://gitea.com/gitea/blog/src/branch/main/content/post/gitea/release-of-28.1.0.md)，按 [Apache-2.0](../../licenses/gitea-blog-apache-2.0.md) 许可使用。本译文的修改为中文翻译；原作者署名如上。文中的历史版本更新日志属于博客原文，博客日期与 GitHub Release 日期分别保留。
 
 我们很高兴宣布发布 **Gitea 28.1.0**，这是 28 系列的首个维护版本。本版包含安全修复，以及 28.0.0 发布后报告的回归问题修复，涉及 Actions 向受保护分支推送、npm 注册表，以及 MySQL、MariaDB 和 MSSQL 事务。强烈建议所有用户尽快升级。
-
-<!--more-->
 
 ## 安全 {#security}
 
 此版本修复以下安全漏洞，请尽快升级。
 
 - [CVE-2026-97208](https://github.com/go-gitea/gitea/security/advisories/GHSA-8hhh-mqpg-jpxc)：推送镜像 API 未检查 `[mirror] DISABLE_NEW_PUSH`，仓库管理员可在站点管理员禁用后继续创建推送镜像。由 [#39501](https://github.com/go-gitea/gitea/pull/39501) / [#39507](https://github.com/go-gitea/gitea/pull/39507) 修复。感谢 [@tao0845](https://github.com/tao0845) 报告问题，感谢 [@silverwind](https://github.com/silverwind) 和 [@bircni](https://github.com/bircni) 提供补丁。
-- [CVE-2026-86684](https://github.com/go-gitea/gitea/security/advisories/GHSA-7v5j-mph8-9w6g)：推送镜像 API 检查的是仓库所有者而非调用者使用本地路径的权限；启用 `IMPORT_LOCAL_PATHS` 且所有者可导入本地路径时，仓库管理员可向服务端本地 Git 仓库推送。由 [#39501](https://github.com/go-gitea/gitea/pull/39501) / [#39507](https://github.com/go-gitea/gitea/pull/39507) 修复。感谢 [@mayank-jangid-moon](https://github.com/mayank-jangid-moon), [@Kushalkhemka](https://github.com/Kushalkhemka) 和 [@skigeek16](https://github.com/skigeek16) 与 [@opensec-intelligence](https://github.com/opensec-intelligence) 共同报告问题，感谢 [@silverwind](https://github.com/silverwind) 和 [@bircni](https://github.com/bircni) 提供补丁。
+- [CVE-2026-86684](https://github.com/go-gitea/gitea/security/advisories/GHSA-7v5j-mph8-9w6g)：推送镜像 API 检查的是仓库所有者而非调用者使用本地路径的权限；启用 `IMPORT_LOCAL_PATHS` 且所有者可导入本地路径时，仓库管理员可向服务端本地 Git 仓库推送。由 [#39501](https://github.com/go-gitea/gitea/pull/39501) / [#39507](https://github.com/go-gitea/gitea/pull/39507) 修复。感谢 [@mayank-jangid-moon](https://github.com/mayank-jangid-moon)、[@Kushalkhemka](https://github.com/Kushalkhemka) 和 [@skigeek16](https://github.com/skigeek16) 与 [@opensec-intelligence](https://github.com/opensec-intelligence) 共同报告问题，感谢 [@silverwind](https://github.com/silverwind) 和 [@bircni](https://github.com/bircni) 提供补丁。
 - [CVE-2026-96594](https://github.com/go-gitea/gitea/security/advisories/GHSA-94rx-fqm6-q23v)：仓库媒体 API 提供小型非 LFS 文件时未设置通常的用户内容响应头，导致仓库 HTML 文件在 Gitea 源站渲染，形成存储型 XSS。由 [#39501](https://github.com/go-gitea/gitea/pull/39501) / [#39507](https://github.com/go-gitea/gitea/pull/39507) 修复。感谢 [@KadirArslan](https://github.com/KadirArslan) 和 [@cruzzer](https://github.com/cruzzer) 报告问题，感谢 [@silverwind](https://github.com/silverwind) 和 [@bircni](https://github.com/bircni) 提供补丁。
-- [CVE-2026-101023](https://github.com/go-gitea/gitea/security/advisories/GHSA-469m-x4mw-38r3)：OAuth2 刷新令牌授权未检查令牌类型，未过期的访问令牌可以交换为新的访问和刷新令牌，延长访问至原生命周期之外。由 [#39501](https://github.com/go-gitea/gitea/pull/39501) / [#39507](https://github.com/go-gitea/gitea/pull/39507) 修复。感谢 [@rezmoss](https://github.com/rezmoss), [@manus-use](https://github.com/manus-use), [@danieltk76](https://github.com/danieltk76), [@gigioneggiando](https://github.com/gigioneggiando), [@DshtAnger](https://github.com/DshtAnger) 和 [@manus-pi](https://github.com/manus-pi) 报告问题，感谢 [@silverwind](https://github.com/silverwind) 和 [@bircni](https://github.com/bircni) 提供补丁。
+- [CVE-2026-101023](https://github.com/go-gitea/gitea/security/advisories/GHSA-469m-x4mw-38r3)：OAuth2 刷新令牌授权未检查令牌类型，未过期的访问令牌可以交换为新的访问和刷新令牌，延长访问至原生命周期之外。由 [#39501](https://github.com/go-gitea/gitea/pull/39501) / [#39507](https://github.com/go-gitea/gitea/pull/39507) 修复。感谢 [@rezmoss](https://github.com/rezmoss)、[@manus-use](https://github.com/manus-use)、[@danieltk76](https://github.com/danieltk76)、[@gigioneggiando](https://github.com/gigioneggiando)、[@DshtAnger](https://github.com/DshtAnger) 和 [@manus-pi](https://github.com/manus-pi) 报告问题，感谢 [@silverwind](https://github.com/silverwind) 和 [@bircni](https://github.com/bircni) 提供补丁。
 - [CVE-2026-105268](https://github.com/go-gitea/gitea/security/advisories/GHSA-96qg-qxxj-r8xq)：Issue 附件 API 接受属于 Issue 评论的附件，导致 Issue 作者可以重命名或删除其他用户在评论中上传的附件。由 [#39501](https://github.com/go-gitea/gitea/pull/39501) / [#39507](https://github.com/go-gitea/gitea/pull/39507) 修复。感谢 [@N0K0](https://github.com/N0K0) 报告问题，感谢 [@silverwind](https://github.com/silverwind) 和 [@bircni](https://github.com/bircni) 提供补丁。
 - [CVE-2026-89182](https://github.com/go-gitea/gitea/security/advisories/GHSA-fx95-gwfc-grgc)：使用 `-o repo.private=false` 推送创建仓库时忽略 `[repository] FORCE_PRIVATE`，允许非管理员创建公开仓库。由 [#39501](https://github.com/go-gitea/gitea/pull/39501) / [#39507](https://github.com/go-gitea/gitea/pull/39507) 修复。感谢 [@manus-pi](https://github.com/manus-pi) 报告问题，感谢 [@silverwind](https://github.com/silverwind) 和 [@bircni](https://github.com/bircni) 提供补丁。
 - [CVE-2026-97626](https://github.com/go-gitea/gitea/security/advisories/GHSA-hf55-9cwq-2x64)：以 RSS 或 Atom `Accept` 请求头访问个人资料页时，未检查可见性即返回私有和有限可见性用户及组织的活动动态，即使已禁用 `ENABLE_FEED`。由 [#39501](https://github.com/go-gitea/gitea/pull/39501) / [#39507](https://github.com/go-gitea/gitea/pull/39507) 修复。感谢 [@tienpa99](https://github.com/tienpa99) 报告问题，[@Black1hp](https://github.com/Black1hp) 和 [@Mon3mRT](https://github.com/Mon3mRT) 发现问题，感谢 [@silverwind](https://github.com/silverwind) 和 [@bircni](https://github.com/bircni) 提供补丁。
@@ -37,22 +35,22 @@ description: Gitea 28.1.0 正式发布博客的完整简体中文翻译。
 
 ### Actions
 
-- 工作流再次可以向受保护分支推送 ([#39564](https://github.com/go-gitea/gitea/pull/39564)).
+- 工作流再次可以向受保护分支推送 ([#39564](https://github.com/go-gitea/gitea/pull/39564))。
 - 可复用工作流的子作业被跳过时刷新调用者的状态 [#39589](https://github.com/go-gitea/gitea/pull/39589)；自动刷新后运行列表保留排序 [#39479](https://github.com/go-gitea/gitea/pull/39479)。
 
 ### 数据库和 Git
 
 - MySQL 和 MariaDB 使用 `READ COMMITTED` 事务 [#39506](https://github.com/go-gitea/gitea/pull/39506)，MSSQL 使用 `READ_COMMITTED_SNAPSHOT` [#39512](https://github.com/go-gitea/gitea/pull/39512)；提交状态查询分块执行，避免超过 SQLite 表达式深度限制 [#39611](https://github.com/go-gitea/gitea/pull/39611)。
 - go-git 存储支持并发重新打包 [#39510](https://github.com/go-gitea/gitea/pull/39510)、[#39536](https://github.com/go-gitea/gitea/pull/39536)；正确处理含特殊字符的分支名称 [#39483](https://github.com/go-gitea/gitea/pull/39483)。
-- 拉取请求头引用改为获取而非推送 [#39603](https://github.com/go-gitea/gitea/pull/39603)；AGit 拉取请求更新时刷新“落后提交数” [#39613](https://github.com/go-gitea/gitea/pull/39613)。
+- PR 头引用改为获取而非推送 [#39603](https://github.com/go-gitea/gitea/pull/39603)；AGit PR 更新时刷新“落后提交数” [#39613](https://github.com/go-gitea/gitea/pull/39613)。
 
 ### 出站访问
 
-- 私有、链路本地、CGNAT 和文档地址范围现在归类为受限而非保留地址，因此在 `lax` 模式下显式允许时可以连接 ([#39560](https://github.com/go-gitea/gitea/pull/39560)).
+- 私有、链路本地、CGNAT 和文档地址范围现在归类为受限而非保留地址，因此在 `lax` 模式下显式允许时可以连接 ([#39560](https://github.com/go-gitea/gitea/pull/39560))。
 
 ### 软件包和界面
 
-- npm 注册表路由再次可用，并改进 npm 客户端兼容性 ([#39488](https://github.com/go-gitea/gitea/pull/39488), [#39434](https://github.com/go-gitea/gitea/pull/39434)).
+- npm 注册表路由再次可用，并改进 npm 客户端兼容性 ([#39488](https://github.com/go-gitea/gitea/pull/39488), [#39434](https://github.com/go-gitea/gitea/pull/39434))。
 - 图片验证码兼容内容安全策略 [#39555](https://github.com/go-gitea/gitea/pull/39555)；用户资料页恢复组织标签页 [#39577](https://github.com/go-gitea/gitea/pull/39577)；修复 MathML 渲染 [#39491](https://github.com/go-gitea/gitea/pull/39491)、[#39493](https://github.com/go-gitea/gitea/pull/39493)、[#39497](https://github.com/go-gitea/gitea/pull/39497)。
 
 本版包含 [38 个已合并 PR](https://github.com/go-gitea/gitea/pulls?q=is%3Apr+milestone%3A28.1.0+is%3Amerged)，感谢社区作出的贡献。
@@ -101,7 +99,7 @@ description: Gitea 28.1.0 正式发布博客的完整简体中文翻译。
 - *(actions)* 恢复向受保护分支推送 ([#39564](https://github.com/go-gitea/gitea/pull/39564)) ([#39567](https://github.com/go-gitea/gitea/pull/39567))
 - *(api)* 允许密码更改待定的机器人账户 ([#39551](https://github.com/go-gitea/gitea/pull/39551)) ([#39566](https://github.com/go-gitea/gitea/pull/39566))
 - *(user)* 恢复用户资料页的组织标签页 ([#39577](https://github.com/go-gitea/gitea/pull/39577)) ([#39581](https://github.com/go-gitea/gitea/pull/39581))
-- *（Actions）* 对未注册的 Runner 返回 401 ([#39578](https://github.com/go-gitea/gitea/pull/39578)) ([#39585](https://github.com/go-gitea/gitea/pull/39585))
+- *(actions)* 对未注册的 Runner 返回 401 ([#39578](https://github.com/go-gitea/gitea/pull/39578)) ([#39585](https://github.com/go-gitea/gitea/pull/39585))
 - *(markup)* 组织名大小写不同时仍为团队提及生成链接 ([#39436](https://github.com/go-gitea/gitea/pull/39436)) ([#39588](https://github.com/go-gitea/gitea/pull/39588))
 - *(httpcache)* 新提交时间更早时修复原始文件更改后返回 304 的问题 ([#39435](https://github.com/go-gitea/gitea/pull/39435)) ([#39591](https://github.com/go-gitea/gitea/pull/39591))
 - *(git)* 无法解析 URL 时不返回子模块网页链接 ([#39274](https://github.com/go-gitea/gitea/pull/39274)) ([#39592](https://github.com/go-gitea/gitea/pull/39592))
@@ -116,7 +114,7 @@ description: Gitea 28.1.0 正式发布博客的完整简体中文翻译。
 - *(models)* 分块查询提交状态，避免 SQLite 表达式深度上限 ([#39611](https://github.com/go-gitea/gitea/pull/39611)) ([#39638](https://github.com/go-gitea/gitea/pull/39638))
 - 为空 PR 显示“合并”表单 ([#39640](https://github.com/go-gitea/gitea/pull/39640)) ([#39645](https://github.com/go-gitea/gitea/pull/39645))
 
-### 其他变更
+### 其他
 
 - 对未注册的 Runner 返回 401 ([#39599](https://github.com/go-gitea/gitea/pull/39599))
 
