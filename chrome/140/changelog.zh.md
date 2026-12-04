@@ -152,7 +152,7 @@ Get Installed Related Apps API（navigator.getInstalledRelatedApps）让网站�
 
 ### Blob 脚本 URL 的 `SharedWorker` 继承 controller
 
-规范规定，Worker 应为 Blob URL 继承 controller。但现有代码只允许 Dedicated Worker 继承，共享 Worker 不会继承。此变更修正 Chrome 的行为，使其符合规范。`SharedWorkerBlobURLFixEnabled` 企业政策可控制此功能。
+规范规定，Worker 应为 Blob URL 继承 Service Worker controller。但现有代码仅允许 Dedicated Worker 继承 controller，Shared Worker 不会继承。此变更修正 Chrome 的行为，使其符合规范。`SharedWorkerBlobURLFixEnabled` 企业策略可控制此功能。
 
 [跟踪问题 #324939068](https://issues.chromium.org/issues/324939068) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5137897664806912) | [规范](https://w3c.github.io/ServiceWorker/#control-and-use-worker-client)
 
@@ -169,13 +169,13 @@ Get Installed Related Apps API（navigator.getInstalledRelatedApps）让网站�
 
 [跟踪问题 #41496865](https://issues.chromium.org/issues/41496865) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6309742380318720) | [规范](https://github.com/w3c/ServiceWorker)
 
-## 来源试用
+## 源试用
 
 ### 启用来电通知
 
 扩展 Notifications API，允许已安装 PWA 发送来电通知，即带通话样式按钮和铃声的通知。这使 VoIP Web 应用更容易让用户识别并接听来电，也有助于缩小同时提供原生版与 Web 版的应用之间的体验差距。
 
-[来源试用](https://developer.chrome.com/origintrials/#/register_trial/2876111312029483009) | [跟踪问题 #detail?id=1383570](https://issues.chromium.org/issues/detail?id=1383570) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5110990717321216) | [规范](https://notifications.spec.whatwg.org)
+[源试用](https://developer.chrome.com/origintrials/#/register_trial/2876111312029483009) | [跟踪问题 #detail?id=1383570](https://issues.chromium.org/issues/detail?id=1383570) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5110990717321216) | [规范](https://notifications.spec.whatwg.org)
 
 ### 崩溃报告键值 API
 
@@ -183,13 +183,13 @@ Get Installed Related Apps API（navigator.getInstalledRelatedApps）让网站�
 
 如果网站发生渲染器进程崩溃，映射表中的数据会加入 `CrashReportBody` 发送。开发者据此可调试应用中的具体状态是否导致崩溃。
 
-[来源试用](https://developer.chrome.com/origintrials/#/register_trial/1304355042077179905) | [跟踪问题 #400432195](https://issues.chromium.org/issues/400432195) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6228675846209536) | [规范](https://github.com/WICG/crash-reporting/pull/37)
+[源试用](https://developer.chrome.com/origintrials/#/register_trial/1304355042077179905) | [跟踪问题 #400432195](https://issues.chromium.org/issues/400432195) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6228675846209536) | [规范](https://github.com/WICG/crash-reporting/pull/37)
 
 ### 添加 `clipboardchange` 事件
 
 只要 Web 应用或其他系统应用更改系统剪贴板内容，`clipboardchange` 事件就会触发。远程桌面客户端等 Web 应用因此可以保持自己的剪贴板与系统剪贴板同步，相较于用 JavaScript 轮询剪贴板变化更高效。
 
-[来源试用](https://developer.chrome.com/origintrials/#/register_trial/137922738588221441) | [跟踪问题 #41442253](https://issues.chromium.org/issues/41442253) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5085102657503232) | [规范](https://github.com/w3c/clipboard-apis/pull/239)
+[源试用](https://developer.chrome.com/origintrials/#/register_trial/137922738588221441) | [跟踪问题 #41442253](https://issues.chromium.org/issues/41442253) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5085102657503232) | [规范](https://github.com/w3c/clipboard-apis/pull/239)
 
 ### 在 Android 上启用 `SharedWorker`
 
@@ -199,7 +199,7 @@ Web 开发者长期希望 Android 支持 SharedWorker，主要出于以下需求
 - **持久化资源管理**：在标签页之间共享并持久保存资源，尤其是基于 WASM 的 SQLite 等技术。
 - **填补功能差距**：iOS 版 Safari、Android 版 Firefox 等其他主要移动浏览器已经支持 SharedWorker，使 Android 版 Chrome 成为最后一个需要补齐此功能的主要浏览器。
 
-[来源试用](https://developer.chrome.com/origintrials/#/register_trial/4101090410674257921) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6265472244514816) | [规范](https://html.spec.whatwg.org/multipage/workers.html#shared-workers-and-the-sharedworker-interface)
+[源试用](https://developer.chrome.com/origintrials/#/register_trial/4101090410674257921) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6265472244514816) | [规范](https://html.spec.whatwg.org/multipage/workers.html#shared-workers-and-the-sharedworker-interface)
 
 ## 移除
 

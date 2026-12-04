@@ -178,7 +178,7 @@ Chrome 150 将阻止 `SVG` 滤镜应用于嵌入式插件（例如 PDF）以及�
 
 ### 为 `data:` URL 分配不透明来源
 
-Chrome 150 更新专用 Worker 和共享 Worker 处理 [`data:` URL](https://datatracker.ietf.org/doc/html/rfc2397) 的方式。它们不再自动继承创建它们的脚本或页面的安全来源，而是被分配一个唯一的不透明来源。
+Chrome 150 更新 Dedicated Worker 和 Shared Worker 处理 [`data:` URL](https://datatracker.ietf.org/doc/html/rfc2397) 的方式。它们不再自动继承创建它们的脚本或页面的安全来源，而是被分配一个唯一的不透明来源。
 
 这与 Worker 的 [HTML 规范](https://www.w3.org/TR/2021/NOTE-workers-20210128/#worker)保持一致，通过将 Worker 与创建者的同源状态隔离，防止其使用 `BroadcastChannel` 或同源存储等机制访问敏感数据。为了保持正确的隔离边界，这些 Worker 仍位于与创建者相同的存储分区（例如保留顶层网站或 nonce）。
 
@@ -198,23 +198,23 @@ Chrome 150 更新专用 Worker 和共享 Worker 处理 [`data:` URL](https://dat
 
 用户安装渐进式 Web 应用（`PWA`）后，其身份和安全上下文与 Web 来源（例如 `app.example.com`）紧密绑定。品牌重塑、域名重组或技术架构调整需要改变 PWA 来源时，这会给开发者带来重大难题。没有来源迁移机制，用户必须手动卸载旧应用并重新安装新应用，体验中断且可能造成用户流失。Chrome 150 引入一种机制，让开发者将已安装的 PWA 平滑迁移到同站点的新来源，同时保留用户信任和权限。
 
-[WebAppInstallForceList](https://chromeenterprise.google/policies/#WebAppInstallForceList) 政策会阻止迁移。企业的 Web 应用政策主要基于 URL 和来源，因此迁移可能绕过管理员配置的某些政策。对于企业管理员强制安装的应用，不会向用户提供迁移，而会显示横幅说明原因。
+[WebAppInstallForceList](https://chromeenterprise.google/policies/#WebAppInstallForceList) 策略会阻止迁移。企业的 Web 应用策略主要基于 URL 和来源，因此迁移可能绕过管理员配置的某些策略。对于企业管理员强制安装的应用，不会向用户提供迁移，而会显示横幅说明原因。
 
 [跟踪问题 #396504527](https://issues.chromium.org/issues/396504527) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5123349239955456) | [规范](https://github.com/WICG/manifest-incubations/pull/136)
 
-## 来源试用
+## 源试用
 
 ### 电子邮件验证协议
 
 `EVP`（电子邮件验证协议）通过顺畅地提供所有权加密证明，而非手动输入电子邮件一次性密码，帮助用户创建、访问及恢复账户。
 
-[来源试用](https://developer.chrome.com/origintrials#/register_trial/5205725253074944) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5205725253074944) | [规范](https://dickhardt.github.io/email-verification/draft-hardt-email-verification.html)
+[源试用](https://developer.chrome.com/origintrials#/register_trial/5205725253074944) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5205725253074944) | [规范](https://dickhardt.github.io/email-verification/draft-hardt-email-verification.html)
 
 ### 推测加载测量
 
 通过新开放的 `performance.getSpeculations()` 方法暴露预加载、预取和预渲染等推测加载的测量数据，使开发者能够评估不同推测加载策略的效果，并据此调整。
 
-[来源试用](https://developer.chrome.com/origintrials#/register_trial/5118840377835520) | [跟踪问题 #481590676](https://issues.chromium.org/issues/481590676) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5118840377835520)
+[源试用](https://developer.chrome.com/origintrials#/register_trial/5118840377835520) | [跟踪问题 #481590676](https://issues.chromium.org/issues/481590676) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5118840377835520)
 
 ### `WebRTC` 诊断日志 API
 
@@ -224,9 +224,9 @@ Chrome 150 更新专用 Worker 和共享 Worker 处理 [`data:` URL](https://dat
 
 日志还可以选择通过独立渠道上传给浏览器厂商，用于诊断问题。应用会收到可附在问题报告中的 ID，类似崩溃报告。
 
-诊断日志由名为 `WebRtcDiagnosticLogCollectionAllowedForOrigins` 的企业政策启用。
+诊断日志由名为 `WebRtcDiagnosticLogCollectionAllowedForOrigins` 的企业策略启用。
 
-[来源试用](https://developer.chrome.com/origintrials#/register_trial/5091582546149376) | [跟踪问题 #481412281](https://issues.chromium.org/issues/481412281) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5091582546149376) | [规范](https://wicg.github.io/webrtc-diagnostic-logging)
+[源试用](https://developer.chrome.com/origintrials#/register_trial/5091582546149376) | [跟踪问题 #481412281](https://issues.chromium.org/issues/481412281) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5091582546149376) | [规范](https://wicg.github.io/webrtc-diagnostic-logging)
 
 ## 弃用与移除
 

@@ -24,9 +24,9 @@
 
 [跟踪问题 #555299635](https://issues.chromium.org/issues/555299635) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5069051687731200) | [规范](https://github.com/w3c/csswg-drafts/pull/14539)
 
-### [object-fit 和 object-position 适用于 &lt;object&gt; 和 &lt;embed&gt; 中的 SVG 文档](https://chromestatus.com/feature/4886345347629056)
+### [object-fit 和 object-position 适用于 `<object>` 和 `<embed>` 中的 SVG 文档](https://chromestatus.com/feature/4886345347629056)
 
-通过 &lt;object&gt; 或 &lt;embed&gt; 加载的 SVG 文档，会根据 CSS object-fit 和 object-position 属性在元素的内容框内确定尺寸和位置，与 &lt;img&gt; 内容的处理方式相同。
+通过 `<object>` 或 `<embed>` 加载的 SVG 文档，会根据 CSS `object-fit` 和 `object-position` 属性在元素的内容框内确定尺寸和位置，与 `<img>` 内容的处理方式相同。
 
 此前，Chrome 会忽略嵌入式 SVG 文档的这两个属性，始终将文档视口拉伸至整个内容框。
 
@@ -40,14 +40,14 @@
 
 管理员可通过以下任一种方式控制此功能：
 
-1. 通过企业策略 [WebAppInstallByUserEnabled](https://chromeenterprise.google/policies/#WebAppInstallByUserEnabled)，全面禁止用户安装 Web 应用，包括通过 `navigator.install()` 和 &lt;install&gt; 发起的安装。
+1. 通过企业策略 [WebAppInstallByUserEnabled](https://chromeenterprise.google/policies/#WebAppInstallByUserEnabled)，全面禁止用户安装 Web 应用，包括通过 `navigator.install()` 和 `<install>` 发起的安装。
 1. 通过权限策略 [web-app-installation](https://www.w3.org/TR/permissions-policy/)，允许或禁止在企业控制的源（例如内部网站或 iframe）上使用此功能。
 
 [跟踪问题 #454827186](https://issues.chromium.org/issues/454827186) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5152834368700416) | [规范](https://wicg.github.io/install-element) | [文档](https://docs.google.com/document/d/1rGvLhD4SR8Y9M1wVmqgyesPNkbZGU7HOqlttjEFJ5Vo/edit?tab=t.tmx19oox759l#heading=h.j3tt49hqiuck) | [说明文档](https://aka.ms/installelement) | [演示](https://microsoftedge.github.io/Demos/pwa-install-element) | [演示](https://kbhlee2121.github.io/pwa/web-install-manifest-url/only-elements.html)
 
 ### [Web Install API](https://chromestatus.com/feature/5183481574850560)
 
-从 Chrome 158 开始，新的 Web Install API 允许网站在提供清单 URL 和可选的清单 ID 后，提示用户安装 Web 应用。`navigator.install()` 方法支持跨源 Web 应用安装，相比处理 `beforeinstallprompt` 事件，开发体验更好。此 API 与 [HTML &lt;install&gt; 元素](https://chromeenterprise.google/resources/release-notes/?ver=158&featId=5152834368700416) 同时推出；后者为同一安装能力提供声明式入口。
+从 Chrome 158 开始，新的 Web Install API 允许网站在提供清单 URL 和可选的清单 ID 后，提示用户安装 Web 应用。`navigator.install()` 方法支持跨源 Web 应用安装，相比处理 `beforeinstallprompt` 事件，开发体验更好。此 API 与 [HTML `<install>` 元素](https://chromeenterprise.google/resources/release-notes/?ver=158&featId=5152834368700416) 同时推出；后者为同一安装能力提供声明式入口。
 
 管理员可通过以下任一种方式进行控制：
 
@@ -60,7 +60,7 @@
 
 ### [媒体元素伪类](https://chromestatus.com/feature/5068277495758848)
 
-CSS 伪类 :playing、:paused、:seeking、:buffering、:stalled、:muted 和 :volume-locked 可根据 &lt;audio&gt; 和 &lt;video&gt; 元素的状态匹配这些元素。
+CSS 伪类 `:playing`、`:paused`、`:seeking`、`:buffering`、`:stalled`、`:muted` 和 `:volume-locked` 可根据 `<audio>` 和 `<video>` 元素的状态匹配这些元素。
 
 这是 [https://wpt.fyi/interop-2026](https://wpt.fyi/interop-2026) 的重点领域之一。
 
@@ -96,11 +96,11 @@ CL：[https://chromium-review.googlesource.com/c/chromium/src/+/7767079](https:/
 
 [跟踪问题 #361617757](https://crbug.com/361617757) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5100672946143232) | [规范](https://drafts.csswg.org/css-shapes-1/#basic-shape-functions)
 
-## 隔离式 Web 应用
+## 隔离 Web 应用
 
 ### [Direct Sockets API 支持源特定组播](https://chromestatus.com/feature/6208452397498368)
 
-为 Direct Sockets API 添加源特定组播（SSM）支持，允许隔离式 Web 应用在加入组播组时选择指定源地址，从而仅接收来自该源的 UDP 数据包。不提供源地址时，joinGroup() 使用任意源组播（ASM），会接收所有向该组发送数据的源所发出的数据包。SSM 对在专用网络之外使用组播至关重要，可简化数据包路由，并在网络层按源地址过滤流量，从而缓解欺骗和拒绝服务攻击。
+为 Direct Sockets API 添加源特定组播（SSM）支持，允许隔离 Web 应用在加入组播组时选择指定源地址，从而仅接收来自该源的 UDP 数据包。不提供源地址时，joinGroup() 使用任意源组播（ASM），会接收所有向该组发送数据的源所发出的数据包。SSM 对在专用网络之外使用组播至关重要，可简化数据包路由，并在网络层按源地址过滤流量，从而缓解欺骗和拒绝服务攻击。
 
 [跟踪问题 #461262401](https://issues.chromium.org/issues/461262401) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6208452397498368) | [规范](https://wicg.github.io/direct-sockets/#dom-multicastgroupoptions-sourceaddress) | [说明文档](https://github.com/WICG/direct-sockets/blob/main/docs/multicast-explainer.md) | [演示](https://blockcast.network/live) | [演示](https://chromewebstore.google.com/detail/multicast-gateway-beacon/djikmiecejmojgcglkfmihhkfgekjlaj)
 
@@ -125,11 +125,11 @@ WebView 不受支持，因为它没有设备选择器界面或权限交互控件
 - [WebHidAskForUrls](https://chromeenterprise.google/policies/#WebHidAskForUrls)
 - [WebHidBlockedForUrls](https://chromeenterprise.google/policies/#WebHidBlockedForUrls)
 
-详情请参阅 Chrome 企业版和教育版帮助中心的[设置 ChromeOS 设备政策](https://support.google.com/chrome/a/answer/1375678)。
+详情请参阅 Chrome 企业版和教育版帮助中心的[设置 ChromeOS 设备策略](https://support.google.com/chrome/a/answer/1375678)。
 
 [跟踪问题 #40628009](http://crbug.com/40628009) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5172464636133376) | [规范](https://hid.spec.whatwg.org) | [文档](https://web.dev/hid/) | [文档](https://web.dev/hid-examples/) | [说明文档](https://github.com/whatwg/hid/blob/main/EXPLAINER.md)
 
-## 网络／连接
+## 网络 / 连接
 
 ### [WebTransport 预期的并发传入流数量](https://chromestatus.com/feature/5089961022980096)
 
@@ -153,7 +153,7 @@ WebTransport.draining 是一个 Promise，在服务器表示 WebTransport 会话
 
 新增 WebTransport.exportKeyingMaterial()，允许应用派生与已建立的 WebTransport 会话绑定的密码学密钥材料。
 
-该方法接受应用提供的二进制标签值、上下文值以及请求的输出长度，并返回 Promise&lt;Uint8Array&gt;。Chromium 支持最多 255 字节的标签值和上下文值，以及 1 至 4096 字节（含边界）的输出长度。
+该方法接受应用提供的二进制标签值、上下文值以及请求的输出长度，并返回 `Promise<Uint8Array>`。Chromium 支持最多 255 字节的标签值和上下文值，以及 1 至 4096 字节（含边界）的输出长度。
 
 对于基于 HTTP/3 的 WebTransport，Chromium 会在 TLS 导出器上下文中包含 WebTransport CONNECT 流 ID。这确保不同的 WebTransport 会话即使共用同一底层 HTTP/3 连接，也会派生出不同的密钥材料。
 

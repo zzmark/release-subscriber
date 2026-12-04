@@ -25,11 +25,11 @@ Chrome 157 扩展 CSS 角形状、文本装饰与溢出提示，推出更新后�
 
 ## New Feature
 
-- 新增 corner 及按角、物理边和逻辑边设置的简写，可同时设置 border-radius 和 corner-shape；text-decoration-inset 控制装饰线缩进／延伸，text-overflow 支持自定义字符串。
-- Capability Elements 支持通过 displaymode 显示纯图标按钮；新增一致的 HTML 定位插入、流式解析及 Trusted Types 解析选项能力。HTML-in-canvas 提供布局、绘制和 DOM 双向同步原语。
+- 新增 `corner` 及按角、物理边和逻辑边设置的简写，可同时设置 `border-radius` 和 `corner-shape`；`text-decoration-inset` 控制装饰线缩进／延伸，`text-overflow` 支持自定义字符串。
+- Capability Elements 支持通过 `displaymode` 显示纯图标按钮；新增一致的 HTML 定位插入、流式解析及 Trusted Types 解析选项能力。HTML-in-canvas 提供布局、绘制和 DOM 双向同步原语。
 - WebGPU 可在 WGSL 的 `atomic<vec2u>` 上执行 64 位原子最小值和最大值操作，无需完整的 64 位整数支持。
-- Android 版 Chrome 开放设备端 LanguageDetector；service worker 可使用 ProgressEvent，BluetoothRemoteGATTServer 继承 EventTarget。
-- SanitizerConfig 和 Sanitizer 新增 javascriptURLs 选项，使导航所用 javascript: URL 的清理成为开发者可选择的行为；不指定时保持原有行为。
+- Android 版 Chrome 开放设备端 `LanguageDetector`；Service Worker 可使用 `ProgressEvent`，`BluetoothRemoteGATTServer` 继承 `EventTarget`。
+- `SanitizerConfig` 和 `Sanitizer` 新增 `javascriptURLs` 选项，使导航所用 `javascript:` URL 的清理成为开发者可选择的行为；不指定时保持原有行为。
 - Connection Allowlists 对 iframe 和嵌套文档／worker 的嵌入式强制执行，以及通过滑动显现锚定元素的过度滚动区域均为源试用，不能当作全面稳定开放的功能。
 
 ## Performance
@@ -39,4 +39,4 @@ Chrome 157 扩展 CSS 角形状、文本装饰与溢出提示，推出更新后�
 ## Bugfix / Security
 
 - Background Fetch 的 CORS 强制执行阻止网站绕过 CORS 及其他安全策略检查。
-- position-visibility 的 anchor-valid 定义明确仅考虑默认锚点，消除先前因规范歧义而回退实现的问题。
+- `position-visibility` 的 `anchor-valid` 定义明确仅考虑默认锚点，消除先前因规范歧义而回退实现的问题。

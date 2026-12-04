@@ -66,7 +66,7 @@
 
 [跟踪问题 #414556050](https://issues.chromium.org/issues/414556050) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5083137520173056) | [规范](https://drafts.csswg.org/css-conditional-5/#scrolled)
 
-### `background-position-x/y` 长属性的边缘相对语法
+### `background-position-x/y` 独立属性的边缘相对语法
 
 可相对于背景图像的一条边定义其位置。
 
@@ -104,7 +104,7 @@
 
 此功能解决了长期以来直接从 JavaScript 触发权限提示、却缺少明确用户意图信号的问题。页面嵌入由浏览器控制的元素后，用户点击会提供清晰、主动的信号。这改善了权限提示体验，更重要的是为此前拒绝权限的用户提供恢复路径。
 
-**注意：**此功能此前以更通用的 `<permission>` 元素为名，在来源试用中开发和测试。根据开发者及其他浏览器厂商反馈，它演变为专用于地理位置的 `<geolocation>` 元素，提供更贴合场景的开发体验。
+**注意：**此功能此前以更通用的 `<permission>` 元素为名，在源试用中开发和测试。根据开发者及其他浏览器厂商反馈，它演变为专用于地理位置的 `<geolocation>` 元素，提供更贴合场景的开发体验。
 
 [跟踪问题 #435351699](https://issues.chromium.org/issues/435351699) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5125006551416832) | [规范](https://wicg.github.io/PEPC/permission-elements.html)
 
@@ -154,11 +154,11 @@ Web 应用或其他系统应用修改系统剪贴板内容时，`clipboardchange
 
 ## 权限
 
-### User-Agent Client Hints 的 `ch-ua-high-entropy-values` 权限政策
+### User-Agent Client Hints 的 `ch-ua-high-entropy-values` 权限策略
 
-支持 `ch-ua-high-entropy-values` 权限政策，让顶层网站限制哪些文档可通过 JavaScript API `navigator.userAgentData.getHighEntropyValues()` 收集高熵客户端提示。
+支持 `ch-ua-high-entropy-values` 权限策略，让顶层网站限制哪些文档可通过 JavaScript API `navigator.userAgentData.getHighEntropyValues()` 收集高熵客户端提示。
 
-现有按客户端提示划分的权限政策已能限制通过 HTTP 收集高熵提示。
+现有按客户端提示划分的权限策略已能限制通过 HTTP 收集高熵提示。
 
 [跟踪问题 #385161047](https://issues.chromium.org/issues/385161047) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6176703867781120) | [规范](https://wicg.github.io/ua-client-hints/#ch-ua-high-entropy-values)
 
@@ -214,7 +214,7 @@ WebRTC MediaStreamTrack Content Hints 规范要求：无论视频质量如何，
 
 [ChromeStatus.com 条目](https://chromestatus.com/feature/5073740211814400) | [规范](https://github.com/WICG/direct-sockets/pull/79)
 
-## 来源试用
+## 源试用
 
 ### 增强 Canvas API 的 `TextMetrics`
 
@@ -222,7 +222,7 @@ WebRTC MediaStreamTrack Content Hints 规范要求：无论视频质量如何，
 
 新功能使复杂文本编辑应用能够精确选择文本、定位插入符和进行命中测试。基于字形簇的渲染也支持精细文本效果，例如独立字符动画和样式。
 
-[来源试用](https://developer.chrome.com/origintrials/#/view_trial/1646628613757337601) | [跟踪问题 #341213359](https://issues.chromium.org/issues/341213359) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5075532483657728) | [规范](https://github.com/whatwg/html/pull/11000)
+[源试用](https://developer.chrome.com/origintrials/#/view_trial/1646628613757337601) | [跟踪问题 #341213359](https://issues.chromium.org/issues/341213359) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5075532483657728) | [规范](https://github.com/whatwg/html/pull/11000)
 
 ### 感知上下文的媒体元素
 
@@ -230,9 +230,9 @@ WebRTC MediaStreamTrack Content Hints 规范要求：无论视频质量如何，
 
 它解决了长期以来直接从 JavaScript 触发权限提示、却缺少明确用户意图信号的问题。页面嵌入由浏览器控制的元素后，用户点击会提供清晰、主动的信号，改善提示体验；更重要的是为此前拒绝权限的用户提供恢复路径。
 
-**注意：**此功能此前以更通用的 `<permission>` 元素为名，在来源试用中开发和测试。根据开发者及其他浏览器厂商反馈，它演变为专用于各项能力的元素，以提供更贴合场景的开发体验。
+**注意：**此功能此前以更通用的 `<permission>` 元素为名，在源试用中开发和测试。根据开发者及其他浏览器厂商反馈，它演变为专用于各项能力的元素，以提供更贴合场景的开发体验。
 
-[来源试用](https://developer.chrome.com/origintrials/#/view_trial/3736298840857247745) | [跟踪问题 #443013457](https://issues.chromium.org/issues/443013457) | [ChromeStatus.com 条目](https://chromestatus.com/feature/4926233538330624) | [规范](https://wicg.github.io/PEPC/permission-elements.html)
+[源试用](https://developer.chrome.com/origintrials/#/view_trial/3736298840857247745) | [跟踪问题 #443013457](https://issues.chromium.org/issues/443013457) | [ChromeStatus.com 条目](https://chromestatus.com/feature/4926233538330624) | [规范](https://wicg.github.io/PEPC/permission-elements.html)
 
 ## 弃用与移除
 

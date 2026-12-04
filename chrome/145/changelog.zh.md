@@ -110,13 +110,13 @@ Android 版 Chrome 现在通过 `window.screenX`、`window.screenY`、`window.ou
 
 ### 默认发送精简的 User-Agent 字符串
 
-从 Chrome 145 开始，Chrome 移除 **UserAgentReduction** 政策。该政策此前可控制 Chrome 发送精简还是完整的 User-Agent 字符串。
+从 Chrome 145 开始，Chrome 移除 **UserAgentReduction** 策略。该策略此前可控制 Chrome 发送精简还是完整的 User-Agent 字符串。
 
-为加强用户隐私并降低被动追踪能力，Chrome 自 110 版起默认减少 User-Agent 头中的信息量。**UserAgentReduction** 政策曾为企业管理过渡而临时提供。
+为加强用户隐私并降低被动追踪能力，Chrome 自 110 版起默认减少 User-Agent 头中的信息量。**UserAgentReduction** 策略曾为企业管理过渡而临时提供。
 
 建议网站使用 User-Agent Client Hints（UA-CH）访问浏览器和设备信息。UA-CH 要求网站主动请求具体信息，比旧版 User-Agent 字符串更能保护隐私。详情参阅 web.dev 文章[迁移到 User-Agent Client Hints](https://web.dev/articles/migrate-to-ua-ch)。
 
-从 Chrome 145 起，**UserAgentReduction** 政策不再生效。Chrome 默认发送精简 User-Agent 字符串。依赖该政策获取完整旧版 User-Agent 的系统或应用，可能不再收到预期的详细信息。
+从 Chrome 145 起，**UserAgentReduction** 策略不再生效。Chrome 默认发送精简 User-Agent 字符串。依赖该策略获取完整旧版 User-Agent 的系统或应用，可能不再收到预期的详细信息。
 
 [ChromeStatus.com 条目](https://chromestatus.com/feature/6224706757853184)
 
@@ -238,7 +238,7 @@ Chrome 145 通过引入 `Origin` 对象来补足这一平台缺口。它封装�
 
 旧权限是 `local-network-access`；新权限是 `local-network`（用于向本地地址空间中的 IP 发起 LNA 请求）和 `loopback-network`（用于向环回地址空间中的 IP 发起 LNA 请求）。
 
-旧权限继续作为别名保留，并可用于 `permissions.query` 和 `Permissions Policy`。企业政策目前保持相同行为，之后将添加更细粒度的新企业政策。
+旧权限继续作为别名保留，并可用于 `permissions.query` 和 `Permissions Policy`。企业策略目前保持相同行为，之后将添加更细粒度的新企业策略。
 
 [跟踪问题 #465491626](https://issues.chromium.org/issues/465491626) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5068298146414592) | 规范（官方页面链接无效）
 
@@ -246,7 +246,7 @@ Chrome 145 通过引入 `Origin` 对象来补足这一平台缺口。它封装�
 
 `Trusted Types` 于 2019 年最先在 Chromium 实现并推出，此后被众多网站采用。近期其他浏览器厂商也开始关注它。
 
-原有 `Trusted Types` 规范随初版实现作为一种“猴子补丁”规范共同编写。其他厂商尝试实现同一规范，使它重新受到关注。目前它已整合到 HTML、DOM（以及少量 CSP）规范中，这个过程发现并修复了多处不一致，部分修复可能被开发者观察到。Chrome 会随规范整合更新实现，以保持一致。
+原有 `Trusted Types` 规范最初是随初版实现以补丁式扩展（monkey patch）的形式编写的。其他厂商尝试实现同一规范，使它重新受到关注。目前它已整合到 HTML、DOM（以及少量 CSP）规范中，这个过程发现并修复了多处不一致，部分修复可能被开发者观察到。Chrome 会随规范整合更新实现，以保持一致。
 
 WebKit 同时已推出更新后的 `Trusted Types` 规范实现，因此 Chrome 对此次更新的 Web 兼容性有较高信心。
 
@@ -268,7 +268,7 @@ WebKit 同时已推出更新后的 `Trusted Types` 规范实现，因此 Chrome 
 
 [跟踪问题 #462114142](https://issues.chromium.org/issues/462114142) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5076692209106944) | [规范](https://wicg.github.io/controlled-frame/#dictdef-securityinfo)
 
-## 来源试用
+## 源试用
 
 ### Blink 中支持 JPEG XL（`image/jxl`）解码
 
@@ -284,11 +284,11 @@ JPEG XL 是标准化为 ISO/IEC 18181 的现代图像格式，提供：
 
 [ChromeStatus.com 条目](https://chromestatus.com/feature/5114042131808256)
 
-### WebAudio：可配置渲染量子
+### WebAudio：可配置音频渲染块（render quantum）
 
-`AudioContext` 和 `OfflineAudioContext` 新增可选的 `renderSizeHint`。传入整数可请求特定渲染量子大小；省略或传入 `default` 时使用默认的 128 帧；传入 `hardware` 时让用户代理选择合适的渲染量子大小。
+`AudioContext` 和 `OfflineAudioContext` 新增可选的 `renderSizeHint`。传入整数可请求特定的音频渲染块（render quantum）大小；省略或传入 `default` 时使用默认的 128 帧；传入 `hardware` 时让用户代理选择合适的渲染块大小。
 
-[来源试用](https://developer.chrome.com/origintrials#/view_trial/2970686904204263425) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5078190552907776)
+[源试用](https://developer.chrome.com/origintrials#/view_trial/2970686904204263425) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5078190552907776)
 
 ## 弃用与移除
 

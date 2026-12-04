@@ -64,13 +64,13 @@ Reference Target 可将 `<label for>`、`aria-labelledby`、`popovertarget` 和 
 
 ### 隔离 Web 应用的子应用
 
-子应用允许开发者在单个隔离 Web 应用（IWA）安装项下创建多个应用。每个子应用有独立的名称、图标和操作系统集成，在桌面架上呈现不同于父 IWA 的身份，同时仍共用一套 IWA 安装与更新流程。管理员可以使用企业政策控制此能力。
+子应用允许开发者在单个隔离 Web 应用（IWA）安装项下创建多个应用。每个子应用有独立的名称、图标和操作系统集成，在桌面架上呈现不同于父 IWA 的身份，同时仍共用一套 IWA 安装与更新流程。管理员可以使用企业策略控制此能力。
 
 [跟踪问题 #414729785](https://issues.chromium.org/issues/414729785) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6260680824061952) | [规范](https://wicg.github.io/sub-apps)
 
 ### 隔离 Web 应用的无边框显示模式
 
-无边框显示模式移除标准窗口边框和标题栏，使隔离 Web 应用能够占满整个浏览器窗口，优化可用工作空间，并让开发者通过自定义品牌与菜单层级实现独特的用户体验。管理员可通过窗口管理企业政策管理此功能。
+无边框显示模式移除标准窗口边框和标题栏，使隔离 Web 应用能够占满整个浏览器窗口，优化可用工作空间，并让开发者通过自定义品牌与菜单层级实现独特的用户体验。管理员可通过窗口管理企业策略管理此功能。
 
 [跟踪问题 #477512407](https://issues.chromium.org/issues/477512407) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5551475195904000) | [规范](https://wicg.github.io/manifest-incubations/index.html#dfn-unframed)
 
@@ -78,7 +78,7 @@ Reference Target 可将 `<label for>`、`aria-labelledby`、`popovertarget` 和 
 
 ### CPU Performance API
 
-CPU Performance API 允许 Web 应用判断用户设备的 CPU 性能档位。Web 应用可利用该信息改善用户体验，也可以结合 Compute Pressure API 响应 CPU 压力变化。用户和管理员可通过 Chrome 设置及企业政策覆盖报告的性能档位。
+CPU Performance API 允许 Web 应用判断用户设备的 CPU 性能档位。Web 应用可利用该信息改善用户体验，也可以结合 Compute Pressure API 响应 CPU 压力变化。用户和管理员可通过 Chrome 设置及企业策略覆盖报告的性能档位。
 
 [跟踪问题 #449760252](https://issues.chromium.org/issues/449760252) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5189864286978048) | [规范](https://wicg.github.io/cpu-performance)
 
@@ -112,17 +112,17 @@ CPU Performance API 允许 Web 应用判断用户设备的 CPU 性能档位。We
 
 ### 可疑网站警告
 
-对于启用安全浏览增强保护的用户，Chrome 在访问有潜在恶意信号的网站时显示可跳过的警告弹窗。对于已确认的恶意网站，现有的整页警告仍会显示；此警告是在其基础上增加的。管理员可通过安全浏览政策配置该功能。
+对于启用安全浏览增强保护的用户，Chrome 在访问有潜在恶意信号的网站时显示可跳过的警告弹窗。对于已确认的恶意网站，现有的整页警告仍会显示；此警告是在其基础上增加的。管理员可通过安全浏览策略配置该功能。
 
 [ChromeStatus.com 条目](https://chromestatus.com/feature/5427561449521152)
 
-## 来源试用
+## 源试用
 
 ### 客户端 XSLT 的弃用试用
 
 客户端 XSLT 已弃用，计划从 Web 平台移除。从 Chrome 152 开始提供弃用试用，以给网站更多迁移时间。
 
-[来源试用](https://developer.chrome.com/origintrials#/register_trial/1902207892610613249) | [跟踪问题 #435623334](https://issues.chromium.org/issues/435623334) | [ChromeStatus.com 条目](https://chromestatus.com/feature/4709671889534976)
+[源试用](https://developer.chrome.com/origintrials#/register_trial/1902207892610613249) | [跟踪问题 #435623334](https://issues.chromium.org/issues/435623334) | [ChromeStatus.com 条目](https://chromestatus.com/feature/4709671889534976)
 
 ### Speculation Rules：适中视口启发式控制
 

@@ -18,7 +18,7 @@
 
 - 使用“compression-dictionary”作为请求目标类型。
 - 正确设置请求的 mode、credentials、referrer 和 referrerpolicy。
-- 考虑 &lt;link rel="compression-dictionary"&gt; 中的 crossorigin 和 referrer 属性。
+- 考虑 `<link rel="compression-dictionary">` 中的 `crossorigin` 和 `referrer` 属性。
 
 [跟踪问题 #40255884](https://issues.chromium.org/issues/40255884) | [ChromeStatus.com 条目](https://chromestatus.com/feature/4895435813683200) | [规范](https://github.com/whatwg/html/pull/11620)
 
@@ -51,7 +51,7 @@ left: random(0%, 100%);
 }
 ```
 
-此功能还包含缓存控制。默认情况下，每个 random() 函数都会解析为一个新的、独立的值。Web 开发者可以通过将 &lt;random-key&gt; 值作为函数的第一个参数传入来覆盖此默认行为，控制随机值如何在属性和元素之间共享。
+此功能还包含缓存控制。默认情况下，每个 random() 函数都会解析为一个新的、独立的值。Web 开发者可以通过将 `<random-key>` 值作为函数的第一个参数传入来覆盖此默认行为，控制随机值如何在属性和元素之间共享。
 
 [跟踪问题 #413385732](https://issues.chromium.org/issues/413385732) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5324559251275776) | [规范](https://www.w3.org/TR/css-values-5/#random) | [说明文档](https://webkit.org/blog/17285/rolling-the-dice-with-css-random) | [说明文档](https://css-tricks.com/almanac/functions/r/random)
 
@@ -128,9 +128,9 @@ window.fence API 包括 Fenced Frame 广告报告（FFAR）JS API，用于对通
 
 4. M157 Stable：在达到 1% 稳定版覆盖率后，假设没有出现回归或功能损坏，我们会再申请批准，以完全移除 FF 元素。
 
-[1][https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/html/fenced_frame/fenced_frame_config.idl](https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/html/fenced_frame/fenced_frame_config.idl)
-[2][https://groups.google.com/a/chromium.org/g/blink-dev/c/k_nubsMb97g/m/awPD4IGLBAAJ](https://groups.google.com/a/chromium.org/g/blink-dev/c/k_nubsMb97g/m/awPD4IGLBAAJ)
-[3][https://groups.google.com/a/chromium.org/g/blink-dev/c/uh5Ke6qyegc/m/WFTFnhyJBAAJ](https://groups.google.com/a/chromium.org/g/blink-dev/c/uh5Ke6qyegc/m/WFTFnhyJBAAJ)
+[1] [https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/html/fenced_frame/fenced_frame_config.idl](https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/html/fenced_frame/fenced_frame_config.idl)
+[2] [https://groups.google.com/a/chromium.org/g/blink-dev/c/k_nubsMb97g/m/awPD4IGLBAAJ](https://groups.google.com/a/chromium.org/g/blink-dev/c/k_nubsMb97g/m/awPD4IGLBAAJ)
+[3] [https://groups.google.com/a/chromium.org/g/blink-dev/c/uh5Ke6qyegc/m/WFTFnhyJBAAJ](https://groups.google.com/a/chromium.org/g/blink-dev/c/uh5Ke6qyegc/m/WFTFnhyJBAAJ)
 
 [跟踪问题 #538634423](https://issues.chromium.org/538634423) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6366274495053824) | [规范](https://wicg.github.io/fenced-frame) | [说明文档](https://github.com/WICG/fenced-frame/blob/master/explainer/README.md)
 

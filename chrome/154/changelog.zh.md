@@ -89,7 +89,7 @@ Background Fetch API 现在强制执行跨源资源共享（CORS）。这使 Chr
 
 ### Background Fetch 的本地网络访问限制
 
-Background Fetch 请求要求 Service Worker 所属来源具备向本地或环回服务器发送请求所需的本地网络访问（LNA）权限。这使 Chromium 与 Background Fetch 规范保持一致，防止网站通过 Background Fetch 而非普通 `fetch()` 绕过 LNA 检查。企业可以使用现有的 LNA 企业政策管理此行为，包括 `LocalNetworkAccessRestrictionsTemporaryOptOut`、`LocalNetworkAccessAllowedForUrls`、`LoopbackNetworkAllowedForUrls`、`LocalNetworkAccessPermissionsPolicyDefaultEnabled` 和 `LocalNetworkAccessIpAddressSpaceOverrides`。
+Background Fetch 请求要求 Service Worker 所属来源具备向本地或环回服务器发送请求所需的本地网络访问（LNA）权限。这使 Chromium 与 Background Fetch 规范保持一致，防止网站通过 Background Fetch 而非普通 `fetch()` 绕过 LNA 检查。企业可以使用现有的 LNA 企业策略管理此行为，包括 `LocalNetworkAccessRestrictionsTemporaryOptOut`、`LocalNetworkAccessAllowedForUrls`、`LoopbackNetworkAllowedForUrls`、`LocalNetworkAccessPermissionsPolicyDefaultEnabled` 和 `LocalNetworkAccessIpAddressSpaceOverrides`。
 
 [跟踪问题 #455486148](https://issues.chromium.org/issues/455486148) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6225598451154944) | [规范](https://wicg.github.io/background-fetch)
 
@@ -97,7 +97,7 @@ Background Fetch 请求要求 Service Worker 所属来源具备向本地或环�
 
 ### 默认在访问 HTTP 前询问
 
-用户连接到不安全的（`http`）网站时，Chrome 默认显示提示。管理员可通过 [`HttpsOnlyMode`](https://chromeenterprise.google/policies/#HttpsOnlyMode) 企业政策控制此默认行为。
+用户连接到不安全的（`http`）网站时，Chrome 默认显示提示。管理员可通过 [`HttpsOnlyMode`](https://chromeenterprise.google/policies/#HttpsOnlyMode) 企业策略控制此默认行为。
 
 [ChromeStatus.com 条目](https://chromestatus.com/feature/5143933628841984)
 
@@ -111,11 +111,11 @@ Background Fetch 请求要求 Service Worker 所属来源具备向本地或环�
 
 ### Window Shape API
 
-Window Shape API 允许 ChromeOS 上列入允许名单的[隔离 Web 应用](https://chromeos.dev/en/web/isolated-web-apps)定义自定义窗口形状。它支持非矩形和不连续的窗口布局，可用于创建外观接近原生应用的小组件、浮动面板和叠加层。`window.setShape()` API 要求窗口使用 `unframed` 显示模式并获得 `window-management` 权限。管理员可通过 `DefaultWindowManagementSetting`、`WindowManagementAllowedForUrls` 和 `WindowManagementBlockedForUrls` 企业政策管理此功能。
+Window Shape API 允许 ChromeOS 上列入允许名单的[隔离 Web 应用](https://chromeos.dev/en/web/isolated-web-apps)定义自定义窗口形状。它支持非矩形和不连续的窗口布局，可用于创建外观接近原生应用的小组件、浮动面板和叠加层。`window.setShape()` API 要求窗口使用 `unframed` 显示模式并获得 `window-management` 权限。管理员可通过 `DefaultWindowManagementSetting`、`WindowManagementAllowedForUrls` 和 `WindowManagementBlockedForUrls` 企业策略管理此功能。
 
 [ChromeStatus.com 条目](https://chromestatus.com/feature/5075144470036480) | [规范](https://explainers-by-googlers.github.io/chromeos-iwa-apis)
 
-## 来源试用
+## 源试用
 
 ### Private Verification Tokens
 

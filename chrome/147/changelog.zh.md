@@ -189,7 +189,7 @@ Device Memory API 改用以下可能的值：
 
 本地网络访问（LNA）限制扩展至 WebSocket。连接到本地地址的 WebSocket 现在会触发权限提示。
 
-当前所有 LNA 企业政策仍适用，包括 `LocalNetworkAccessAllowedForUrls`、`LocalNetworkAccessBlockedForUrls` 和 `LocalNetworkAccessRestrictionsTemporaryOptOut`。
+当前所有 LNA 企业策略仍适用，包括 `LocalNetworkAccessAllowedForUrls`、`LocalNetworkAccessBlockedForUrls` 和 `LocalNetworkAccessRestrictionsTemporaryOptOut`。
 
 [跟踪问题 #421156866](https://issues.chromium.org/issues/421156866) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5197681148428288) | [规范](https://wicg.github.io/local-network-access/#integration-with-websockets)
 
@@ -205,7 +205,7 @@ Device Memory API 改用以下可能的值：
 
 [跟踪问题 #302505962](https://issues.chromium.org/issues/302505962) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5100352332627968) | [规范](https://wicg.github.io/web-printing)
 
-## 来源试用
+## 源试用
 
 ### 预渲染跨源 iframe
 
@@ -213,7 +213,7 @@ Device Memory API 改用以下可能的值：
 
 如果顶层 frame 的 HTTP 响应包含 `Supports-Loading-Mode: prerender-cross-origin-frames`，浏览器现在会预渲染所有跨源 frame。
 
-[来源试用](https://developer.chrome.com/origintrials#/register_trial/790944684556943361) | [跟踪问题 #440387014](https://issues.chromium.org/issues/440387014) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5112398709129216) | [规范](https://wicg.github.io/nav-speculation/prerendering.html)
+[源试用](https://developer.chrome.com/origintrials#/register_trial/790944684556943361) | [跟踪问题 #440387014](https://issues.chromium.org/issues/440387014) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5112398709129216) | [规范](https://wicg.github.io/nav-speculation/prerendering.html)
 
 ### Autofill 事件
 
@@ -221,13 +221,13 @@ Device Memory API 改用以下可能的值：
 
 此功能添加 `autofill` 事件，让开发者根据自动填入的数据调整表单，并在调整完成后通知浏览器。
 
-[来源试用](https://developer.chrome.com/origintrials#/register_trial/268527127781965825) | [跟踪问题 #466333215](https://issues.chromium.org/issues/466333215) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5137581018841088) | [规范](https://wicg.github.io/autofill-event)
+[源试用](https://developer.chrome.com/origintrials#/register_trial/268527127781965825) | [跟踪问题 #466333215](https://issues.chromium.org/issues/466333215) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5137581018841088) | [规范](https://wicg.github.io/autofill-event)
 
 ### WebNN
 
 WebNN 使 Web 应用和框架能够利用操作系统原生的机器学习服务，以及用户计算机上的底层硬件能力，在 Web 上构建一致、高效且可靠的机器学习体验。
 
-[来源试用](https://developer.chrome.com/origintrials#/register_trial/2250110963824984065) | [跟踪问题 #40206287](https://issues.chromium.org/issues/40206287) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5176273954144256) | [规范](https://webmachinelearning.github.io/webnn)
+[源试用](https://developer.chrome.com/origintrials#/register_trial/2250110963824984065) | [跟踪问题 #40206287](https://issues.chromium.org/issues/40206287) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5176273954144256) | [规范](https://webmachinelearning.github.io/webnn)
 
 ## 弃用与移除
 

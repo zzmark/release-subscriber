@@ -79,9 +79,9 @@ Chrome 已开始弃用并移除 XSLT。在这一过程继续进行的同时，�
 
 [跟踪问题 #535279329](https://issues.chromium.org/issues/535279329) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5113656292540416) | [规范](https://aomediacodec.github.io/iamf/latest-approved.html)
 
-### WebAudio：可配置的渲染量子
+### WebAudio：可配置音频渲染块（render quantum）
 
-向 `AudioContext` 和 `OfflineAudioContext` 添加可选的 `renderSizeHint`。可以传入特定整数来自定义 WebAudio 渲染量子大小；省略该提示或传入 `"default"` 时使用默认的 128 帧；传入 `"hardware"` 则让浏览器选择最佳大小。
+向 `AudioContext` 和 `OfflineAudioContext` 添加可选的 `renderSizeHint`。可以传入特定整数来自定义 WebAudio 音频渲染块（render quantum）大小；省略该提示或传入 `"default"` 时使用默认的 128 帧；传入 `"hardware"` 则让浏览器选择最佳大小。
 
 [跟踪问题 #40637820](https://issues.chromium.org/issues/40637820) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5078190552907776) | [规范](https://webaudio.github.io/web-audio-api/#dom-baseaudiocontext-renderquantumsize)
 
@@ -91,13 +91,13 @@ Chrome 已开始弃用并移除 XSLT。在这一过程继续进行的同时，�
 
 [跟踪问题 #506523198](https://issues.chromium.org/issues/506523198) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5094091886034944) | [规范](https://github.com/gpuweb/gpuweb/pull/6291)
 
-## 来源试用
+## 源试用
 
 ### JavaScript 自分析标记
 
 JavaScript Self-Profiling API 允许 Web 应用采样自身的调用栈，以测量真实用户设备上的性能。此功能为每个捕获的样本添加可选标记字段，标识采样时正在进行的浏览器活动类型：脚本、垃圾回收、样式、布局、绘制或其他。跟踪记录通常存在无法解释的调用栈间隙；标记可将这段时间归因到 JavaScript 之外的浏览器工作。例如，可以区分脚本执行、样式重新计算、布局或垃圾回收暂停，从而更容易分析并优化缓慢的跟踪记录。
 
-[来源试用](https://developer.chrome.com/origintrials#/register_trial/2442639847895072769) | [跟踪问题 #40800459](https://issues.chromium.org/issues/40800459) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5201297767792640) | [规范](https://github.com/WICG/js-self-profiling/pull/89)
+[源试用](https://developer.chrome.com/origintrials#/register_trial/2442639847895072769) | [跟踪问题 #40800459](https://issues.chromium.org/issues/40800459) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5201297767792640) | [规范](https://github.com/WICG/js-self-profiling/pull/89)
 
 ## 弃用与移除
 

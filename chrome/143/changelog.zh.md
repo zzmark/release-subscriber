@@ -20,7 +20,7 @@
 
 [跟踪问题 #417621241](https://issues.chromium.org/issues/417621241) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5177580990496768) | [规范](https://drafts.csswg.org/css-anchor-position-2/#anchored-container-queries)
 
-### `background-position-x/y` 长属性的边缘相对语法
+### `background-position-x/y` 独立属性的边缘相对语法
 
 该语法可以相对于背景图像的一条边定义其位置。
 
@@ -148,24 +148,24 @@ WebTransport 应用协议协商允许在 WebTransport 握手期间协商 Web 应
 
 管理员可以通过以下方式控制此 API：
 
-- 全局：使用 `DefaultSmartCardConnectSetting` 政策。
-- 按应用：使用 `SmartCardConnectAllowedForUrls` 和 `SmartCardConnectBlockedForUrls` 政策。
+- 全局：使用 `DefaultSmartCardConnectSetting` 策略。
+- 按应用：使用 `SmartCardConnectAllowedForUrls` 和 `SmartCardConnectBlockedForUrls` 策略。
 
 [跟踪问题 #1386175](https://issues.chromium.org/issues/1386175) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6411735804674048) | [规范](https://wicg.github.io/web-smart-card)
 
-## 来源试用
+## 源试用
 
 ### Digital Credentials API（签发支持）
 
 签发网站（例如大学、政府机构或银行）可以安全地发起数字凭据配置（签发）流程，直接将凭据写入用户移动钱包应用。在 Android 上，此能力使用 Android `IdentityCredential` CredMan 系统（Credential Manager）；在桌面端，则通过类似数字凭据展示的 CTAP 协议采用跨设备方式。
 
-[来源试用](https://developer.chrome.com/origintrials/#/register_trial/385620718093598721) | [跟踪问题 #378330032](https://issues.chromium.org/issues/378330032) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5099333963874304) | [规范](https://w3c-fedid.github.io/digital-credentials)
+[源试用](https://developer.chrome.com/origintrials/#/register_trial/385620718093598721) | [跟踪问题 #378330032](https://issues.chromium.org/issues/378330032) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5099333963874304) | [规范](https://w3c-fedid.github.io/digital-credentials)
 
 ### Web Install API
 
 提供安装 Web 应用的能力。调用后，网站可根据提供的参数，将自身或其他来源的网站安装为 Web 应用。
 
-[来源试用](https://developer.chrome.com/origintrials/#/view_trial/2367204554136616961) | [跟踪问题 #333795265](https://issues.chromium.org/issues/333795265) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5183481574850560) | [规范](https://github.com/w3c/manifest/pull/1175)
+[源试用](https://developer.chrome.com/origintrials/#/view_trial/2367204554136616961) | [跟踪问题 #333795265](https://issues.chromium.org/issues/333795265) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5183481574850560) | [规范](https://github.com/w3c/manifest/pull/1175)
 
 ## 弃用与移除
 

@@ -108,7 +108,7 @@ TC39 提案允许通过串接现有 `iterators` 创建新迭代器，新增 `Ite
 
 `HTML5 Drag and Drop API` 通过 `dragstart`、`dragenter`、`dragover`、`dragleave`、`drop` 和 `dragend` 等一系列事件，让 Web 应用处理拖放操作。在这些事件期间，[`dataTransfer.dropEffect`](https://www.w3.org/TR/2011/WD-html5-20110113/dnd.html#dom-datatransfer-dropeffect) 属性指示应执行的操作（`copy`、`move`、`link` 或 `none`）。
 
-根据 [`HTML5 规范`](https://www.w3.org/TR/2011/WD-html5-20110113/dnd.html#dndevents)，Web 应用在最后一次 `dragover` 事件中设置的 `dropEffect` 值应保留，并在随后的 `drop` 事件中可用。
+根据 [HTML5 规范](https://www.w3.org/TR/2011/WD-html5-20110113/dnd.html#dndevents)，Web 应用在最后一次 `dragover` 事件中设置的 `dropEffect` 值应保留，并在随后的 `drop` 事件中可用。
 
 此前基于 Chromium 的浏览器会在 `drop` 事件触发前，以浏览器自行协商的操作覆盖应用设置的 `dropEffect`，不符合规范且限制了开发者对拖放行为的控制。现在已调整此行为。
 
@@ -152,13 +152,13 @@ Sanitizer API 可从任意用户提供的 HTML 内容中移除可能执行脚本
 
 [跟踪问题 #40138584](https://issues.chromium.org/issues/40138584) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5814067399491584) | [规范](https://wicg.github.io/sanitizer-api)
 
-## 来源试用
+## 源试用
 
 ### WebNN
 
 `WebNN` 允许 Web 应用及框架利用操作系统的原生机器学习服务，以及设备底层硬件能力，在 Web 上实现一致、高效、可靠的机器学习体验。
 
-[来源试用](https://developer.chrome.com/origintrials#/register_trial/2250110963824984065) | [跟踪问题 #40206287](https://issues.chromium.org/issues/40206287) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5176273954144256) | [规范](https://webmachinelearning.github.io/webnn)
+[源试用](https://developer.chrome.com/origintrials#/register_trial/2250110963824984065) | [跟踪问题 #40206287](https://issues.chromium.org/issues/40206287) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5176273954144256) | [规范](https://webmachinelearning.github.io/webnn)
 
 ### CPU Performance API
 
@@ -180,4 +180,4 @@ Focusgroup 功能让用户可使用键盘方向键，在一组可聚焦元素之
 
 详情参阅 [征求开发者反馈：focusgroup](https://developer.chrome.com/blog/focusgroup-rfc)。
 
-[来源试用](https://developer.chrome.com/origintrials#/register_trial/4231694799868002305) | [跟踪问题 #1286127](https://issues.chromium.org/issues/1286127) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5637601087193088) | [规范](https://github.com/whatwg/html/pull/11723)
+[源试用](https://developer.chrome.com/origintrials#/register_trial/4231694799868002305) | [跟踪问题 #1286127](https://issues.chromium.org/issues/1286127) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5637601087193088) | [规范](https://github.com/whatwg/html/pull/11723)

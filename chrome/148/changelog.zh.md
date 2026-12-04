@@ -120,7 +120,7 @@ Web Serial API 提供连接串行设备的接口，可通过用户系统上的�
 
 教育、业余爱好与工业领域的用户经常将需要专用控制软件的外围设备连接到计算机。例如，学校常用机器人教授编程和电子知识，需要软件上传代码或远程控制机器人。工业或爱好者场景中的铣床、激光切割机、3D 打印机等设备，也由连接计算机上的程序控制。这些设备通常通过串行连接接入小型微控制器。
 
-详情参阅 [web.dev 的 Web Serial API 指南](https://web.dev/serial/)和 [Web Serial 规范](https://wicg.github.io/serial/)。
+详情参阅 [web.dev 的 Web Serial API 指南](https://web.dev/serial/) 和 [Web Serial 规范](https://wicg.github.io/serial/)。
 
 [跟踪问题 #365514951](https://issues.chromium.org/issues/365514951) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6043992171085824)
 
@@ -156,9 +156,9 @@ Web Serial API 提供连接串行设备的接口，可通过用户系统上的�
 
 [跟踪问题 #484043990](https://issues.chromium.org/issues/484043990) | [ChromeStatus.com 条目](https://chromestatus.com/feature/4727235745546240) | [规范](https://w3c.github.io/secure-payment-confirmation/#sctn-secure-payment-confirmation-capabilities)
 
-### 延长共享 Worker 的生命周期
+### 延长 Shared Worker 的生命周期
 
-向 `SharedWorker` 构造函数添加 `extendedLifetime: true` 选项。即使所有当前客户端都已卸载，也可请求让共享 Worker 保持运行。页面卸载后仍需 JavaScript 完成的异步工作，因此无需依赖 Service Worker 即可继续进行。
+向 `SharedWorker` 构造函数添加 `extendedLifetime: true` 选项。即使所有当前客户端都已卸载，也可请求让 Shared Worker 保持运行。页面卸载后仍需 JavaScript 完成的异步工作，因此无需依赖 Service Worker 即可继续进行。
 
 [跟踪问题 #400473072](https://issues.chromium.org/issues/400473072) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5138641357373440) | [规范](https://github.com/whatwg/html/commit/9c009049e4fa9dba638ef68ca502b781082bbb68)
 
@@ -220,37 +220,37 @@ const offer = await pc.createOffer();
 
 [跟踪问题 #433898678](https://issues.chromium.org/issues/433898678) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5113419982307328) | [规范](https://w3c.github.io/webrtc-extensions/#always-negotiating-datachannels)
 
-## 新来源试用
+## 新的源试用
 
 ### 声明式 CSS 模块脚本
 
 声明式 CSS 模块脚本是现有基于脚本的 CSS 模块脚本的扩展。开发者可将声明式样式表共享给 Shadow Root，包括声明式 Shadow Root。可使用 `<style type="module" specifier="foo">` 定义行内样式模块，再通过标识符或 URL 引用，在声明式 Shadow DOM 中应用模块，例如 `<template shadowrootmode="open" shadowrootadoptedstylesheets="foo">`。
 
-[来源试用](https://developer.chrome.com/origintrials/#/register_trial/1550927121675714561) | [跟踪问题 #448174611](https://issues.chromium.org/issues/448174611) | [ChromeStatus.com 条目](https://chromestatus.com/feature/4790543041298432) | [规范](https://github.com/whatwg/html/pull/11687)
+[源试用](https://developer.chrome.com/origintrials/#/register_trial/1550927121675714561) | [跟踪问题 #448174611](https://issues.chromium.org/issues/448174611) | [ChromeStatus.com 条目](https://chromestatus.com/feature/4790543041298432) | [规范](https://github.com/whatwg/html/pull/11687)
 
 ### Container Timing API
 
 [Container Timing API](https://developer.chrome.com/blog/container-timing-origin-trial) 可监测 DOM 中标注区域何时显示在屏幕上，并完成首次绘制。开发者可使用 `containertiming` 属性标记 DOM 子区域（类似 Element Timing API 的 `elementtiming`），在该区域首次绘制后收到性能条目。此 API 有助于测量页面中不同组件的计时。
 
-[来源试用](https://developer.chrome.com/origintrials/#/register_trial/3312960475884421121) | [跟踪问题 #382422286](https://issues.chromium.org/issues/382422286) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5110962817073152) | [规范](https://WICG.github.io/container-timing)
+[源试用](https://developer.chrome.com/origintrials/#/register_trial/3312960475884421121) | [跟踪问题 #382422286](https://issues.chromium.org/issues/382422286) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5110962817073152) | [规范](https://WICG.github.io/container-timing)
 
 ### Web 应用 HTML 安装元素
 
 允许网站以声明式方式提示用户安装 Web 应用。该元素可选地接受两个属性，允许安装来自其他来源的内容。
 
-[来源试用](https://developer.chrome.com/origintrials/#/register_trial/506092008125759489) | [跟踪问题 #454827186](https://issues.chromium.org/issues/454827186) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5152834368700416) | 规范（官方页面链接无效）
+[源试用](https://developer.chrome.com/origintrials/#/register_trial/506092008125759489) | [跟踪问题 #454827186](https://issues.chromium.org/issues/454827186) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5152834368700416) | 规范（官方页面链接无效）
 
 ### Long Animation Frames 样式时长
 
 向 Long Animation Frame API 添加 `styleDuration` 和 `forcedStyleDuration` 信息，帮助开发者区分样式与布局耗时。
 
-[来源试用](https://developer.chrome.com/origintrials/#/register_trial/3997507619244736513) | [跟踪问题 #476826067](https://issues.chromium.org/issues/476826067) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5171478175809536) | [规范](https://github.com/w3c/long-animation-frames/pull/30)
+[源试用](https://developer.chrome.com/origintrials/#/register_trial/3997507619244736513) | [跟踪问题 #476826067](https://issues.chromium.org/issues/476826067) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5171478175809536) | [规范](https://github.com/w3c/long-animation-frames/pull/30)
 
 ### HTML-in-canvas
 
-HTML-in-canvas 通过三个新基础能力，让开发者用 Canvas 自定义 HTML 的渲染：用于让 Canvas 元素主动启用的属性（`layoutsubtree`）；绘制子元素的方法（2D：`drawElementImage`，WebGL：`texElementImage2D`，WebGPU：`copyElementImageToTexture`）；以及用于处理更新的 Paint 事件。
+HTML-in-canvas 通过三个新基础能力，让开发者用 Canvas 自定义 HTML 的渲染：用于让 Canvas 元素主动启用的属性（`layoutsubtree`）；绘制子元素的方法（2D：`drawElementImage`，WebGL：`texElementImage2D`，WebGPU：`copyElementImageToTexture`）；以及在需要处理更新时触发的 `paint` 事件。
 
-[来源试用](https://developer.chrome.com/origintrials/#/register_trial/3478467762190286849) | [跟踪问题 #500967896](https://issues.chromium.org/issues/500967896) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5172548013916160) | [规范](https://github.com/whatwg/html/pull/11588)
+[源试用](https://developer.chrome.com/origintrials/#/register_trial/3478467762190286849) | [跟踪问题 #500967896](https://issues.chromium.org/issues/500967896) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5172548013916160) | [规范](https://github.com/whatwg/html/pull/11588)
 
 ### 连接允许名单
 
@@ -258,7 +258,7 @@ HTML-in-canvas 通过三个新基础能力，让开发者用 Canvas 自定义 HT
 
 提议的实现是让服务器通过 HTTP 响应头下发获准端点列表。在用户代理代表页面建立连接前，会将目标与允许名单核对：匹配列表条目的连接获准，未匹配的连接则被阻止。
 
-[来源试用](https://developer.chrome.com/origintrials/#/register_trial/2487675844168777729) | [跟踪问题 #447954811](https://issues.chromium.org/issues/447954811) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5175745573945344) | [规范](https://wicg.github.io/connection-allowlists)
+[源试用](https://developer.chrome.com/origintrials/#/register_trial/2487675844168777729) | [跟踪问题 #447954811](https://issues.chromium.org/issues/447954811) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5175745573945344) | [规范](https://wicg.github.io/connection-allowlists)
 
 ### Prompt API 采样参数
 
@@ -266,7 +266,7 @@ HTML-in-canvas 通过三个新基础能力，让开发者用 Canvas 自定义 HT
 
 初始实现添加 `temperature` 与 `topK` 参数。
 
-[来源试用](https://developer.chrome.com/origintrials/#/register_trial/4469259680211795969) | [跟踪问题 #496663356](https://issues.chromium.org/issues/496663356) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6325545693478912) | [规范](https://webmachinelearning.github.io/prompt-api)
+[源试用](https://developer.chrome.com/origintrials/#/register_trial/4469259680211795969) | [跟踪问题 #496663356](https://issues.chromium.org/issues/496663356) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6325545693478912) | [规范](https://webmachinelearning.github.io/prompt-api)
 
 ### 在 HTML 中解析处理指令
 
@@ -282,4 +282,4 @@ HTML-in-canvas 通过三个新基础能力，让开发者用 Canvas 自定义 HT
 
 它支持 `getBoundingClientRect()`、`getClientRects()` 等操作，也可与 CSS Custom Highlight API 集成，实现行内建议、高亮和锚定弹出框等界面。它只暴露值中的偏移量，并让 `startContainer`、`endContainer` 返回 `null`，保持封装性，不暴露 DOM 端点及内部结构。
 
-[来源试用](https://developer.chrome.com/origintrials/#/register_trial/1731071106770534401) | [跟踪问题 #421421332](https://issues.chromium.org/issues/421421332) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6297362687066112)
+[源试用](https://developer.chrome.com/origintrials/#/register_trial/1731071106770534401) | [跟踪问题 #421421332](https://issues.chromium.org/issues/421421332) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6297362687066112)

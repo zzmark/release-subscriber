@@ -52,7 +52,7 @@ BluetoothRemoteGATTServer 继承 EventTarget，提供标准的 addEventListener(
 
 实现 CSS corner 简写、各个角的子简写（corner-top-left、corner-top-right、corner-bottom-left、corner-bottom-right），以及物理边（corner-top、corner-bottom）和逻辑边（corner-block-start、corner-block-end 等）简写。这些属性允许在一条声明中同时设置单个角的 border-radius 和 corner-shape。此外，保留 corners 作为 corner 简写的兼容别名。
 
-示例： [https://static.januschka.com/i-425897047/](https://static.januschka.com/i-425897047/)
+示例：[https://static.januschka.com/i-425897047/](https://static.januschka.com/i-425897047/)
 
 CL: [https://chromium-review.googlesource.com/c/chromium/src/+/7747994](https://chromium-review.googlesource.com/c/chromium/src/+/7747994)
 
@@ -60,7 +60,7 @@ CL: [https://chromium-review.googlesource.com/c/chromium/src/+/7747994](https://
 
 ### [CSS position-visibility:anchor{s}-valid](https://chromestatus.com/feature/5136856479039488)
 
-`anchors-valid` 值曾作为 [https://crbug.com/329703412](https://crbug.com/329703412) 的一部分实现，但随后因规范对该值精确定义存在疑问而回退。此后，该值更名为 `anchor-valid`（参见 [https://chromestatus.com/feature/5136123851571200](https://chromestatus.com/feature/5136123851571200)），并进一步明确只有默认锚点起作用，消除了大量歧义，使该值可以正式推出。
+`anchors-valid` 值曾作为 [https://crbug.com/329703412](https://crbug.com/329703412) 的一部分实现，但随后因规范对该值精确定义存在疑问而回退。此后，该值更名为 `anchor-valid` (参见 [https://chromestatus.com/feature/5136123851571200](https://chromestatus.com/feature/5136123851571200))，并进一步明确只有默认锚点起作用，消除了大量歧义，使该值可以正式推出。
 
 [跟踪问题 #333421963](https://crbug.com/333421963) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5136856479039488) | [规范](https://drafts.csswg.org/css-anchor-position-1/#position-visibility)
 
@@ -68,16 +68,16 @@ CL: [https://chromium-review.googlesource.com/c/chromium/src/+/7747994](https://
 
 CSS text-decoration-inset 控制下划线、上划线和删除线相对于文本片段边缘向内缩进或向外延伸的距离。它支持 auto、长度及百分比值，包括用于设置起始和结束偏移量的单值与双值语法。开发者可使用原生文本装饰调整装饰线间距并创建显现效果，无需借助背景渐变或额外元素。
 
-示例： [https://static.januschka.com/i-468928416/?asddsaasd](https://static.januschka.com/i-468928416/?asddsaasd)
+示例：[https://static.januschka.com/i-468928416/?asddsaasd](https://static.januschka.com/i-468928416/?asddsaasd)
 MDN: [https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-decoration-inset](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-decoration-inset)
 
 CL: [https://chromium-review.googlesource.com/c/chromium/src/+/7748204](https://chromium-review.googlesource.com/c/chromium/src/+/7748204)
 
 [跟踪问题 #468928416](https://issues.chromium.org/issues/468928416) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5178263526834176) | [规范](https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-inset)
 
-### [CSS text-overflow 的 &lt;string&gt; 值](https://chromestatus.com/feature/6294595288825856)
+### [CSS text-overflow 的 `<string>` 值](https://chromestatus.com/feature/6294595288825856)
 
-为 text-overflow 属性新增 &lt;string&gt; 值。
+为 text-overflow 属性新增 `<string>` 值。
 
 网页作者可指定自定义字符串（例如“(more)”）来表示文本已被裁切。这增加了设计灵活性，可用于创建对用户更友好、与上下文更契合的溢出提示。
 
@@ -96,7 +96,7 @@ CSSWG 决定将 `anchors-valid` 更名为 `anchor-valid` [1]，将 `anchors-visi
 
 ### [Capability Elements 的纯图标模式](https://chromestatus.com/feature/5107682460696576)
 
-引入新属性，通过 `displaymode` 将 Capability Elements（&lt;camera&gt;、&lt;microphone&gt; 和 &lt;geolocation&gt;）渲染为不含文本的紧凑图标按钮。开发者可在地图控件、视频浮动托盘等空间布局中灵活调整界面密度，同时保留原生安全保障和完整的屏幕阅读器无障碍支持。
+引入新属性，通过 `displaymode` 将 Capability Elements（`<camera>`、`<microphone>` 和 `<geolocation>`）渲染为不含文本的紧凑图标按钮。开发者可在地图控件、视频浮动托盘等空间布局中灵活调整界面密度，同时保留原生安全保障和完整的屏幕阅读器无障碍支持。
 
 这是对最近推出的 Capability Elements 的扩展
 [https://chromestatus.com/feature/5153829504024576](https://chromestatus.com/feature/5153829504024576)
@@ -109,7 +109,7 @@ CSSWG 决定将 `anchors-valid` 更名为 `anchor-valid` [1]，将 `anchors-visi
 
 - 接受 HTML 参数的位置方法（before/after/append/prepend/replaceWith），实际上可替代 insertAdjacentHTML。
 
-- 返回 WritableStream 的流式方法（stream{Append}HTML{Unsafe}），接收文本输入并解析 HMHL。
+- 返回 WritableStream 的流式方法（stream{Append}HTML{Unsafe}），接收文本输入并解析 HMHL[原文如此，应为 HTML]。
 
 - 将 {runScripts} 作为 SetHTMLUnsafeOptions 的一部分传入，模拟 createContextualFragment 的行为。
 
@@ -145,7 +145,7 @@ HTML-in-canvas 支持使用 canvas 自定义 HTML 的渲染。它提供新的原
 
 ### [Connection Allowlists：嵌入式强制执行](https://chromestatus.com/feature/5657801797009408)
 
-Connection Allowlists（[https://chromestatus.com/feature/5175745573945344](https://chromestatus.com/feature/5175745573945344)）通过限制文档或 worker 经由 Fetch API 或其他 Web 平台 API 发起的连接，提供对外部端点的显式控制。此部分将 Connection Allowlists 扩展为支持在 iframe 及嵌套文档／worker 中强制执行限制。父文档因而能够对嵌入内容施加限制，嵌入内容可以选择接受这些限制，或者不加载。
+Connection Allowlists ([https://chromestatus.com/feature/5175745573945344](https://chromestatus.com/feature/5175745573945344)) 通过限制文档或 worker 经由 Fetch API 或其他 Web 平台 API 发起的连接，提供对外部端点的显式控制。此部分将 Connection Allowlists 扩展为支持在 iframe 及嵌套文档／worker 中强制执行限制。父文档因而能够对嵌入内容施加限制，嵌入内容可以选择接受这些限制，或者不加载。
 
 提案的更多细节参见：[https://github.com/WICG/connection-allowlists](https://github.com/WICG/connection-allowlists)
 

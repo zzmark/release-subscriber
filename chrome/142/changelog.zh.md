@@ -147,7 +147,7 @@ Pointer Events 规范在 2020 年将 `pointerrawupdate` 限制在安全上下文
 
 [跟踪问题 #433729626](https://issues.chromium.org/issues/433729626) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5078337520926720) | [规范](https://github.com/whatwg/html/pull/11454)
 
-## 来源试用
+## 源试用
 
 ### Device Bound Session Credentials
 
@@ -155,4 +155,4 @@ Pointer Events 规范在 2020 年将 `pointerrawupdate` 限制在安全上下文
 
 服务器可将会话安全绑定到设备。浏览器会根据服务器要求，定期提供私钥持有证明并续期会话。
 
-[来源试用](https://developer.chrome.com/origintrials#/view_trial/3357996472158126081) | [Device Bound Session Credentials：第二轮来源试用开始](https://developer.chrome.com/blog/dbsc-origin-trial-update) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5140168270413824) | [规范](https://w3c.github.io/webappsec-dbsc)
+[源试用](https://developer.chrome.com/origintrials#/view_trial/3357996472158126081) | [Device Bound Session Credentials：第二轮源试用开始](https://developer.chrome.com/blog/dbsc-origin-trial-update) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5140168270413824) | [规范](https://w3c.github.io/webappsec-dbsc)

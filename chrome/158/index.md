@@ -29,7 +29,7 @@ Chrome 158 扩展 CSS 高亮、对齐和基本形状，推出 HTML `<install>` �
 - **CSS 与 SVG**：`::highlight(*)` 匹配所有自定义高亮，通用参数的优先级权重为零；新增 `flow-start`、`flow-end` 对齐关键字。`circle()` 与 `ellipse()` 支持 `closest-corner`、`farthest-corner`，适用于 `clip-path`、`shape-outside`、`offset-path`。SVG `textPath` 的 `side="right"` 可反转文本沿路径的布局方向。
 - **Web 应用安装**：HTML `<install>` 提供无需 JavaScript 的声明式入口，`navigator.install()` 提供命令式入口；两者都支持通过清单 URL 和可选清单 ID 发起跨源安装。管理员可使用 `WebAppInstallByUserEnabled` 企业策略和 `web-app-installation` 权限策略控制安装能力。
 - **媒体状态样式**：`:playing`、`:paused`、`:seeking`、`:buffering`、`:stalled`、`:muted`、`:volume-locked` 按 `<audio>`、`<video>` 的状态匹配元素。
-- **设备与组播**：WebHID 扩展到 Android 17 / API level 37 及以上系统的 Chrome，保持现有 Web API 接口，不支持 WebView。隔离式 Web 应用的 Direct Sockets API 新增源特定组播（SSM），可只接收指定源的 UDP 数据包；未指定源时仍使用任意源组播（ASM）。
+- **设备与组播**：WebHID 扩展到 Android 17 / API level 37 及以上系统的 Chrome，保持现有 Web API 接口，不支持 WebView。隔离 Web 应用的 Direct Sockets API 新增源特定组播（SSM），可只接收指定源的 UDP 数据包；未指定源时仍使用任意源组播（ASM）。
 - **WebTransport 会话控制**：构造函数可提示预期并发传入流数量，配置初始 QUIC 流额度；`congestionControl` 支持 `"default"`、`"throughput"`、`"low-latency"`。`draining` Promise 在服务器准备平稳关闭会话时兑现，让应用在旧会话仍可用时建立替代会话。
 - **WebTransport 密钥与统计**：`exportKeyingMaterial()` 派生绑定会话的密钥材料，标签和上下文分别最多 255 字节，输出长度为 1–4096 字节；HTTP/3 将 CONNECT 流 ID 纳入 TLS 导出器上下文，区分共享连接的不同会话。`WebTransportReceiveStream.getStats()` 区分网络接收量 `bytesReceived` 和已交付应用的量 `bytesRead`。
 - **WebTransport 可靠性查询**：新增 `reliability` 与 `supportsReliableOnly`。Chromium 的 `reliability` 从 `"pending"` 变为 `"supports-unreliable"`；当前没有 HTTP/2 回退，`supportsReliableOnly` 为 `false`，成功建立的会话使用 HTTP/3 并支持不可靠数据报。
@@ -37,3 +37,7 @@ Chrome 158 扩展 CSS 高亮、对齐和基本形状，推出 HTML `<install>` �
 ## Performance
 
 - **离线音频内存占用**：OfflineAudioContext 通过增量渲染分块处理和交付音频图数据，无需预先分配整个音频缓冲区，降低大量音频数据处理对内存容量的要求。
+
+## Bugfix / Security
+
+- **组播欺骗与拒绝服务缓解**：隔离 Web 应用的 Direct Sockets API 新增源特定组播（SSM）支持，可在网络层按源地址过滤组播 UDP 数据包，减少来自非指定源的流量，缓解欺骗和拒绝服务（DoS）攻击。

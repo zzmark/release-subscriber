@@ -104,22 +104,22 @@ Chrome、Firefox 和 Safari 将 `crisp-edges` 与 `pixelated` 视为同义词，
 
 [跟踪问题 #467838624](https://issues.chromium.org/issues/467838624) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5068439115923456) | [规范](https://github.com/whatwg/html/pull/12349)
 
-## 新来源试用
+## 新的源试用
 
 ### 事件驱动的 Gamepad 输入 API
 
 为 Gamepad API 扩展低延迟的事件驱动模式，使应用能够接收游戏手柄输入。开发者无需频繁轮询 `navigator.getGamepads()`，可以监听 `rawgamepadinputchange` 事件；设备有新输入数据时，该事件就会触发。
 
-[来源试用](https://developer.chrome.com/origintrials#/view_trial/3118179792000647169) | [跟踪问题 #40582297](https://issues.chromium.org/issues/40582297) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5989275208253440) | [规范](https://w3c.github.io/gamepad)
+[源试用](https://developer.chrome.com/origintrials#/view_trial/3118179792000647169) | [跟踪问题 #40582297](https://issues.chromium.org/issues/40582297) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5989275208253440) | [规范](https://w3c.github.io/gamepad)
 
 ### Permissions Policy：`focus-without-user-activation`
 
-嵌入方可通过 `focus-without-user-activation` 权限政策控制嵌入内容的程序化聚焦。某个 frame 的政策被拒绝时，除非由用户激活触发，否则 `element.focus()`、`autofocus`、`window.focus()`、`dialog.showModal()` 和弹出框聚焦等程序化操作都会被阻止。
+嵌入方可通过 `focus-without-user-activation` 权限策略控制嵌入内容的程序化聚焦。某个 frame 的策略被拒绝时，除非由用户激活触发，否则 `element.focus()`、`autofocus`、`window.focus()`、`dialog.showModal()` 和弹出框聚焦等程序化操作都会被阻止。
 
-[来源试用](https://developer.chrome.com/origintrials#/view_trial/1028509564900737025) | [跟踪问题 #40095111](https://issues.chromium.org/issues/40095111) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5179186249465856) | [规范](https://html.spec.whatwg.org/#focus-without-user-activation-feature)
+[源试用](https://developer.chrome.com/origintrials#/view_trial/1028509564900737025) | [跟踪问题 #40095111](https://issues.chromium.org/issues/40095111) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5179186249465856) | [规范](https://html.spec.whatwg.org/#focus-without-user-activation-feature)
 
 ### WebAssembly 自定义描述符
 
 WebAssembly 可以在新的“自定义描述符”对象中更高效地保存与源代码级类型关联的数据。这些描述符可以配置相应类型的 WebAssembly 对象原型，使方法能够安装在原型链上，并从 JavaScript 使用普通的方法调用语法直接调用。
 
-[来源试用](https://developer.chrome.com/origintrials#/view_trial/619807898716864513) | [跟踪问题 #403372470](https://issues.chromium.org/issues/403372470) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6024844719947776) | [规范](https://github.com/WebAssembly/custom-descriptors/blob/main/proposals/custom-descriptors/Overview.md)
+[源试用](https://developer.chrome.com/origintrials#/view_trial/619807898716864513) | [跟踪问题 #403372470](https://issues.chromium.org/issues/403372470) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6024844719947776) | [规范](https://github.com/WebAssembly/custom-descriptors/blob/main/proposals/custom-descriptors/Overview.md)

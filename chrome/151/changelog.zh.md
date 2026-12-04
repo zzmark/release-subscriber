@@ -70,9 +70,9 @@
 
 [跟踪问题 #1338390](https://issues.chromium.org/issues/1338390) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5144837209194496) | [规范](https://wicg.github.io/soft-navigations)
 
-### 权限政策合并：将 `direct-sockets-private` 并入 `local-network` 与 `loopback-network`
+### 权限策略合并：将 `direct-sockets-private` 并入 `local-network` 与 `loopback-network`
 
-用更细粒度的 `local-network` 和 `loopback-network` 权限政策取代现有的 `direct-sockets-private`。隔离 Web 应用清单现在需要声明对应政策，才能使用 Direct Sockets 连接本地或环回网络地址。这让开发者能更精确地控制网络访问，也让清单中的网络需求更清晰。
+用更细粒度的 `local-network` 和 `loopback-network` 权限策略取代现有的 `direct-sockets-private`。隔离 Web 应用清单现在需要声明对应策略，才能使用 Direct Sockets 连接本地或环回网络地址。这让开发者能更精确地控制网络访问，也让清单中的网络需求更清晰。
 
 [ChromeStatus.com 条目](https://chromestatus.com/feature/6046077976444928) | [规范](https://wicg.github.io/direct-sockets/#permissions-policy-pna)
 
@@ -130,13 +130,13 @@ Web 开发者可以调用 `DeviceOrientationEvent.requestPermission()` 和 `Devi
 
 [跟踪问题 #519251262](https://issues.chromium.org/issues/519251262) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5138651886518272) | [规范](https://webmachinelearning.github.io/translation-api/#language-detector-api)
 
-## 来源试用
+## 源试用
 
 ### WebCrypto 算法更新
 
 向 Web Cryptography API 添加后量子密码算法和一种通用对称 AEAD 算法，使开发者可以使用浏览器提供的 NIST 标准抗量子算法实现：ML-KEM（768、1024）、ML-DSA（44、65、87）、ChaCha20-Poly1305 和 X-Wing。
 
-[来源试用](https://developer.chrome.com/origintrials#/register_trial/1379790335835635713) | [跟踪问题 #450627017](https://issues.chromium.org/issues/450627017) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5198951632470016) | [规范](https://wicg.github.io/webcrypto-modern-algos)
+[源试用](https://developer.chrome.com/origintrials#/register_trial/1379790335835635713) | [跟踪问题 #450627017](https://issues.chromium.org/issues/450627017) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5198951632470016) | [规范](https://wicg.github.io/webcrypto-modern-algos)
 
 ### 声明式 Performance Observer
 
@@ -148,13 +148,13 @@ Web 开发者可以调用 `DeviceOrientationEvent.requestPermission()` 和 `Devi
 
 引入 `on-prefetch-activation` HTTP 响应头，让服务器指定一个遥测端点。预取资源每次用于导航时，浏览器都会通知该端点，为开发者衡量预取策略的准确性与性能影响提供可靠信号。
 
-[来源试用](https://developer.chrome.com/origintrials#/register_trial/3433431765916581889) | [跟踪问题 #499814382](https://issues.chromium.org/issues/499814382) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5118934710878208) | [规范](https://github.com/explainers-by-googlers/prefetch-activation-beacon)
+[源试用](https://developer.chrome.com/origintrials#/register_trial/3433431765916581889) | [跟踪问题 #499814382](https://issues.chromium.org/issues/499814382) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5118934710878208) | [规范](https://github.com/explainers-by-googlers/prefetch-activation-beacon)
 
 ### WebRTC 数据通道：SCTP 协商加速协议
 
 将流控制传输协议（SCTP）的初始化参数直接嵌入会话描述协议（SDP）的 Offer/Answer 交换，加快 WebRTC 数据通道建立。这样最多可减少两个网络往返时间。
 
-[来源试用](https://developer.chrome.com/origintrials#/register_trial/3793719736106221569) | [跟踪问题 #426480601](https://issues.chromium.org/issues/426480601) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5137946677215232) | [规范](https://datatracker.ietf.org/doc/draft-hancke-tsvwg-snap)
+[源试用](https://developer.chrome.com/origintrials#/register_trial/3793719736106221569) | [跟踪问题 #426480601](https://issues.chromium.org/issues/426480601) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5137946677215232) | [规范](https://datatracker.ietf.org/doc/draft-hancke-tsvwg-snap)
 
 ## 弃用与移除
 

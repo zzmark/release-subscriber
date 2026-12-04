@@ -24,7 +24,7 @@
 
 `ariaNotify` 是一个 JavaScript API，内容作者可用它指定屏幕阅读器要朗读的内容。
 
-与 ARIA 实时区域相比，`ariaNotify` 提高了可靠性和开发者控制力，可播报不依赖 DOM 更新的变化，使动态 Web 应用的无障碍体验更一致、更易使用。iframe 对此功能的使用可通过 `"aria-notify"` 权限政策控制。
+与 ARIA 实时区域相比，`ariaNotify` 提高了可靠性和开发者控制力，可播报不依赖 DOM 更新的变化，使动态 Web 应用的无障碍体验更一致、更易使用。iframe 对此功能的使用可通过 `"aria-notify"` 权限策略控制。
 
 [跟踪问题 #326277796](https://issues.chromium.org/issues/326277796) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5745430754230272) | [规范](https://github.com/w3c/aria/pull/2577)
 
@@ -120,17 +120,17 @@ HTTP 磁盘缓存可利用 `No-Vary-Search` 响应头，让仅查询参数不同
 
 ## 安全
 
-### Storage Access API 的严格同源政策
+### Storage Access API 的严格同源策略
 
-调整 Storage Access API 的语义，使其在安全方面严格遵循同源政策。默认情况下，在 frame 中使用 `document.requestStorageAccess()` 只会为发往 iframe 来源（而非同站点）的请求附加 Cookie。
+调整 Storage Access API 的语义，使其在安全方面严格遵循同源策略。默认情况下，在 frame 中使用 `document.requestStorageAccess()` 只会为发往 iframe 来源（而非同站点）的请求附加 Cookie。
 
-**注意：**`CookiesAllowedForUrls` 政策或 Storage Access Headers 仍可用于放开跨站 Cookie。
+**注意：**`CookiesAllowedForUrls` 策略或 Storage Access Headers 仍可用于放开跨站 Cookie。
 
 [跟踪问题 #379030052](https://issues.chromium.org/issues/379030052) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5169937372676096) | [规范](https://github.com/privacycg/storage-access/pull/213)
 
 ### 基于签名的完整性
 
-此功能为 Web 开发者提供验证依赖资源来源的方法，为网站依赖的信任建立技术基础。简言之，服务器可用 Ed25519 密钥对为响应签名，开发者可要求用户代理使用特定公钥验证签名。这在内容安全政策基于 URL 的检查与子资源完整性基于内容的检查之外，提供有益补充。
+此功能为 Web 开发者提供验证依赖资源来源的方法，为网站依赖的信任建立技术基础。简言之，服务器可用 Ed25519 密钥对为响应签名，开发者可要求用户代理使用特定公钥验证签名。这在内容安全策略基于 URL 的检查与子资源完整性基于内容的检查之外，提供有益补充。
 
 [跟踪问题 #375224898](https://issues.chromium.org/issues/375224898) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5032324620877824) | [规范](https://wicg.github.io/signature-based-sri)
 
@@ -140,7 +140,7 @@ HTTP 磁盘缓存可利用 `No-Vary-Search` 响应头，让仅查询参数不同
 
 此 API 允许处理通过 `RTCPeerConnection` 传输的编码媒体。Chrome 于 2020 年推出了早期版本；此后规范发生变化，其他浏览器也推出了更新版（Safari 于 2022 年、Firefox 于 2023 年）。此次发布使 Chrome 与更新后的规范一致，是 Interop 2025 的一部分。
 
-此次发布不包括仍在讨论的 `generateKeyFrame method`。
+此次发布不包括仍在讨论的 `generateKeyFrame` 方法。
 
 [跟踪问题 #354881878](https://issues.chromium.org/issues/354881878) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5175278159265792) | [规范](https://github.com/w3c/webrtc-encoded-transform)
 
@@ -154,33 +154,33 @@ HTTP 磁盘缓存可利用 `No-Vary-Search` 响应头，让仅查询参数不同
 
 ### Device Attributes API 的 Permissions Policy
 
-新的 Permissions Policy 可限制对 Device Attributes API 的访问。该 API 仅向通过政策安装的 Kiosk Web 应用和隔离 Web 应用开放，两者都必须运行在受管 ChromeOS 设备上。
+新的权限策略（Permissions Policy）可限制对 Device Attributes API 的访问。该 API 仅向通过策略安装的 Kiosk Web 应用和隔离 Web 应用开放，两者都必须运行在受管 ChromeOS 设备上。
 
-此功能还受内容设置控制。新增 `DeviceAttributesBlockedForOrigins` 和 `DefaultDeviceAttributesSetting` 两项政策，作为此前 `DeviceAttributesAllowedForOrigins` 的补充。在受管 ChromeOS 设备上，政策安装的 Kiosk Web 应用和隔离 Web 应用默认启用该功能。
+此功能还受内容设置控制。新增 `DeviceAttributesBlockedForOrigins` 和 `DefaultDeviceAttributesSetting` 两项策略，作为此前 `DeviceAttributesAllowedForOrigins` 的补充。在受管 ChromeOS 设备上，策略安装的 Kiosk Web 应用和隔离 Web 应用默认启用该功能。
 
 [ChromeStatus.com 条目](https://chromestatus.com/feature/4843520522977280) | [规范](https://github.com/WICG/WebApiDevice/blob/main/DeviceAttributesPermissionsPolicyExplainer.md)
 
-## 来源试用
+## 源试用
 
 ### 本地网络访问限制
 
 Chrome 141 [限制向用户本地网络发起请求的能力](https://developer.chrome.com/blog/local-network-access)，并通过权限提示控制。
 
-此来源试用暂时允许从非安全上下文访问本地网络资源，以便开发者有更多时间将本地网络访问请求迁移到安全上下文。
+此源试用暂时允许从非安全上下文访问本地网络资源，以便开发者有更多时间将本地网络访问请求迁移到安全上下文。
 
-[来源试用](https://developer.chrome.com/origintrials#/view_trial/3826370833404657665) | [跟踪问题 #394009026](https://issues.chromium.org/issues/394009026) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5152728072060928) | [规范](https://wicg.github.io/local-network-access)
+[源试用](https://developer.chrome.com/origintrials#/view_trial/3826370833404657665) | [跟踪问题 #394009026](https://issues.chromium.org/issues/394009026) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5152728072060928) | [规范](https://wicg.github.io/local-network-access)
 
 ### Proofreader API
 
 这是一个由 AI 语言模型支持、可[为输入文本提供建议修正的校对](https://developer.chrome.com/blog/proofreader-api-ot) JavaScript API。
 
-[来源试用](https://developer.chrome.com/origintrials#/register_trial/1988902185437495297) | [跟踪问题 #403313556](https://issues.chromium.org/issues/403313556) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5164677291835392) | [规范](https://github.com/webmachinelearning/proofreader-api/blob/main/README.md#full-api-surface-in-web-idl)
+[源试用](https://developer.chrome.com/origintrials#/register_trial/1988902185437495297) | [跟踪问题 #403313556](https://issues.chromium.org/issues/403313556) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5164677291835392) | [规范](https://github.com/webmachinelearning/proofreader-api/blob/main/README.md#full-api-surface-in-web-idl)
 
 ### 扩展 CSP `script-src`（亦称 `script-src-v2`）
 
-向内容安全政策（CSP）的 `script-src` 指令添加新关键字，带来两种新的基于哈希的允许名单机制：按 URL 的哈希，以及按 `eval()` 或类似函数内容的哈希指定脚本来源。该功能有时称为 script-src-v2，但向后兼容现有 `script-src`，并使用同一指令。
+向内容安全策略（CSP）的 `script-src` 指令添加新关键字，带来两种新的基于哈希的允许名单机制：按 URL 的哈希，以及按 `eval()` 或类似函数内容的哈希指定脚本来源。该功能有时称为 script-src-v2，但向后兼容现有 `script-src`，并使用同一指令。
 
-扩展哈希覆盖 URL 与 `eval()` 后，即使脚本内容频繁变化，开发者仍可通过较窄的哈希允许名单设置合理严格的安全政策；也可允许已知安全的 `eval()` 内容，而不必广泛允许未经检查的 `eval()`。
+扩展哈希覆盖 URL 与 `eval()` 后，即使脚本内容频繁变化，开发者仍可通过较窄的哈希允许名单设置合理严格的安全策略；也可允许已知安全的 `eval()` 内容，而不必广泛允许未经检查的 `eval()`。
 
 提供新关键字时，它们会覆盖基于主机的 `script-src`。因此，单个响应头可兼容支持及不支持新关键字的浏览器。
 
@@ -190,7 +190,7 @@ Chrome 141 [限制向用户本地网络发起请求的能力](https://developer.
 
 WebAssembly 可在新的“自定义描述符”对象中更高效地保存与源代码级类型关联的数据。描述符可为该类型的 WebAssembly 对象配置原型，因此可以将方法安装到对象原型链上，并从 JavaScript 使用普通方法调用语法直接调用。原型和方法可借助导入的内建函数进行声明式配置。
 
-[来源试用](https://developer.chrome.com/origintrials#/view_trial/619807898716864513) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6024844719947776) | [规范](https://github.com/WebAssembly/custom-descriptors/blob/main/proposals/custom-descriptors/Overview.md)
+[源试用](https://developer.chrome.com/origintrials#/view_trial/619807898716864513) | [ChromeStatus.com 条目](https://chromestatus.com/feature/6024844719947776) | [规范](https://github.com/WebAssembly/custom-descriptors/blob/main/proposals/custom-descriptors/Overview.md)
 
 ## 弃用与移除
 

@@ -16,7 +16,7 @@ CSS 因此可以引用与 `accent-color` 样式相同的颜色，让自定义样
 
 ### [背景层数量独立计算](https://chromestatus.com/feature/5144333908049920)
 
-background-* 各个独立属性的计算值保留作者指定的逗号分隔项数量。此前，它们会按 background-image 的图层数重复或截断。重复和截断发生在使用值阶段。规范指出：「协调列表属性的计算值不受此类截断或重复影响。」此功能实现了 [https://drafts.csswg.org/css-values-4/](https://drafts.csswg.org/css-values-4/) 附录 A 定义的行为。
+background-* 各个独立属性的计算值保留作者指定的逗号分隔项数量。此前，它们会按 background-image 的图层数重复或截断。重复和截断发生在使用值阶段。规范指出：“协调列表属性的计算值不受此类截断或重复影响。”此功能实现了 [https://drafts.csswg.org/css-values-4/](https://drafts.csswg.org/css-values-4/) 附录 A 定义的行为。
 
 [跟踪问题 #40855581](https://issues.chromium.org/issues/40855581) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5144333908049920) | [规范](https://drafts.csswg.org/css-values-4/#linked-properties)
 
@@ -30,7 +30,7 @@ background-* 各个独立属性的计算值保留作者指定的逗号分隔项�
 
 单轴滚动容器（例如设置了 overflow: auto clip 的容器）可以分别处理两个轴上的滚动捕捉区域传播与对齐。
 
-现在支持单轴滚动容器（[https://chromestatus.com/feature/5067363861004288](https://chromestatus.com/feature/5067363861004288)）。此前，这类容器会在两个轴上捕获滚动捕捉区域，包括无法滚动的轴，导致捕捉区域无法在该轴上对齐。
+现在支持单轴滚动容器 ([https://chromestatus.com/feature/5067363861004288](https://chromestatus.com/feature/5067363861004288))。此前，这类容器会在两个轴上捕获滚动捕捉区域，包括无法滚动的轴，导致捕捉区域无法在该轴上对齐。
 
 如果捕捉区域为两个轴都设置了对齐，单轴容器只处理自身可滚动的轴。另一轴交由该方向上最近的可滚动祖先容器处理。
 
@@ -42,7 +42,7 @@ background-* 各个独立属性的计算值保留作者指定的逗号分隔项�
 
 [https://github.com/whatwg/html/pull/12898](https://github.com/whatwg/html/pull/12898)
 
-Sanitizer API 也会清理用于导航的 javascript: URL。此前，这是任何使用 Sanitizer 的「安全」方法附带执行的操作，「不安全」方法则会跳过这一步。HTML 标准最近将它统一为可由开发者选择的选项，使其独立于具体方法。
+Sanitizer API 也会清理用于导航的 javascript: URL。此前，这是任何使用 Sanitizer 的“安全”方法附带执行的操作，“不安全”方法则会跳过这一步。HTML 标准最近将它统一为可由开发者选择的选项，使其独立于具体方法。
 
 省略该选项时，行为保持原样。
 
@@ -60,7 +60,7 @@ Sanitizer API 也会清理用于导航的 javascript: URL。此前，这是任�
 
 当 Service Worker 匹配带有 'race-network-and-fetch-handler' 的静态路由规则，并在 fetch 处理程序中调用 fetch(event.request) 时，Chromium 会对网络请求去重。如果竞速请求在响应标头到达前取消（net::ERR_ABORTED），例如离线回退计时器先完成 event.respondWith()，或导航被中止，Chromium 现在会以 TypeError("The service worker race-network-and-fetch-handler request was cancelled before 'fetch()' settled.") 拒绝 fetch(event.request) 的 Promise。此前使用通用错误 TypeError("Failed to fetch")。这与 Service Worker 导航预加载（event.preloadResponse）的行为一致，Web 应用可以区分预期的竞速请求提前取消与实际网络错误。
 
-说明：这是对已发布的 Service Worker 静态路由 API 的小幅行为调整，IDL 和规范未变。由于 Web 应用可观察到新的 TypeError 消息字符串，Chromium 团队直接发出了 Intent to Ship，以便开展 Web 兼容性评审。
+说明：这是对已发布的 Service Worker 静态路由 API 的小幅行为调整，IDL 和规范未变。由于 Web 应用可观察到新的 TypeError 消息字符串，Chromium 团队直接发出了 Intent to Ship（发布意向），以便开展 Web 兼容性评审。
 
 [跟踪问题 #584504247](https://crbug.com/584504247) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5124748525830144) | [规范](https://w3c.github.io/ServiceWorker/#dom-routersourceenum-race-network-and-fetch-handler)
 
@@ -72,13 +72,13 @@ Web Speech API 目前不提供识别出的语音片段在音频中的起止时�
 
 ## 多媒体
 
-### [MediaSession 的 setMicrophoneActive() 和 setCameraActive() 返回 Promise&lt;undefined&gt;](https://chromestatus.com/feature/5188639100370944)
+### [MediaSession 的 setMicrophoneActive() 和 setCameraActive() 返回 `Promise<undefined>`](https://chromestatus.com/feature/5188639100370944)
 
-navigator.mediaSession.setMicrophoneActive() 和 navigator.mediaSession.setCameraActive() 现在返回 Promise&lt;undefined&gt;，此前返回 undefined。此变更使行为符合 W3C Media Session 规范。关联文档完全处于活动状态时，Promise 以 undefined 兑现。否则，Promise 以 InvalidStateError DOMException 拒绝。
+navigator.mediaSession.setMicrophoneActive() 和 navigator.mediaSession.setCameraActive() 现在返回 `Promise<undefined>`，此前返回 undefined。此变更使行为符合 W3C Media Session 规范。关联文档完全处于活动状态时，Promise 以 undefined 兑现。否则，Promise 以 InvalidStateError DOMException 拒绝。
 
 [跟踪问题 #576328036](https://crbug.com/576328036) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5188639100370944) | [规范](https://w3c.github.io/mediasession/#dom-mediasession-setmicrophoneactive) | [说明文档](https://github.com/w3c/mediasession/pull/312) | [演示](https://developer.mozilla.org/en-US/docs/Web/API/MediaSession/setMicrophoneActive)
 
-## 网络／连接
+## 网络 / 连接
 
 ### [WebTransport 数据报可读流类型](https://chromestatus.com/feature/5148774971342848)
 
@@ -106,7 +106,7 @@ WebTransport 新增 congestionControl 构造函数选项和只读属性。应用
 
 新增 WebTransport.exportKeyingMaterial()，允许应用派生与已建立的 WebTransport 会话绑定的密码学密钥材料。
 
-该方法接受应用提供的二进制标签值、上下文值和所需输出长度，并返回 Promise&lt;Uint8Array&gt;。Chromium 支持最多 255 字节的标签值和上下文值，以及 1 至 4096 字节的输出长度，含两端。
+该方法接受应用提供的二进制标签值、上下文值和所需输出长度，并返回 `Promise<Uint8Array>`。Chromium 支持最多 255 字节的标签值和上下文值，以及 1 至 4096 字节的输出长度，含两端。
 
 对于基于 HTTP/3 的 WebTransport，Chromium 会在 TLS 导出器上下文中包含 WebTransport CONNECT 流 ID。因此，即使不同会话共用同一底层 HTTP/3 连接，也会派生出不同的密钥材料。
 
@@ -134,13 +134,13 @@ Chromium 更新 WebTransportError，使其符合当前 WebTransport 规范。新
 
 ### [Web Authentication 条件式界面的被动模式](https://chromestatus.com/feature/5068149209825280)
 
-这是 navigator.credentials.get() 的一种新模式，供网站使用通行密钥或密码登录时使用。部分文档将该模式称为「Ambient」。
+这是 navigator.credentials.get() 的一种新模式，供网站使用 Passkey 或密码登录时使用。部分文档将该模式称为“Ambient”。
 
-此模式与条件调解（Conditional Mediation，也称条件式界面）类似。页面可以调用它，只有当用户具有凭据时才显示界面。如果用户没有可用的登录凭据，Promise 将一直处于待定状态。
+此模式与 Conditional Mediation（条件式自动填充，也称条件式界面）类似。页面可以调用它，只有当用户具有凭据时才显示界面。如果用户没有可用的登录凭据，Promise 将一直处于待定状态。
 
 被动模式无需自动填充界面，因此页面上也无需有登录表单。它以非模态建议的形式提供登录选项。该选项应足够清晰，让用户认出可以便捷登录，也应尽量少打扰用户，让用户可以选择忽略它。
 
-被动模式兼容现有条件调解。如果页面有登录表单，一次 JavaScript 调用即可让凭据同时出现在被动模式界面和自动填充界面中。
+被动模式兼容现有的 Conditional Mediation（条件式自动填充）。如果页面有登录表单，一次 JavaScript 调用即可让凭据同时出现在被动模式界面和自动填充界面中。
 
 [源试用](https://developer.chrome.com/origintrials#/view_trial/942941171980697601) | [跟踪问题 #532206357](https://issues.chromium.org/issues/532206357) | [ChromeStatus.com 条目](https://chromestatus.com/feature/5068149209825280) | [规范](https://github.com/w3c/webauthn/pull/2485) | [说明文档](https://github.com/w3c/webauthn/blob/main/explainers/conditional-ui-without-autofill.md) | [演示](https://kenrb.github.io/test/ambient/index.html)
 

@@ -24,9 +24,9 @@ Chrome 156 新增 CSS 随机值、导航发起元素伪类、单轴滚动容器�
 
 ## New Feature
 
-- CSS random() 在指定范围内生成随机数值，并支持通过 &lt;random-key&gt; 控制随机值在属性和元素之间共享；新增用于选择导航发起元素的 CSS 伪类。
-- `overflow` 支持将可滚动值与 `clip` 组合，使粘性定位可在不同轴上受不同祖先滚动容器约束；scroll-snap-type 新增 pair 关键字，使两个轴吸附到同一个元素。
-- WebTransport 支持通过 WebTransportOptions 传入自定义请求头，并在连接建立后通过实例读取服务端响应头，适用于初始 CONNECT 握手中的元数据、身份验证令牌和自定义参数。
+- CSS `random()` 在指定范围内生成随机数值，并支持通过 `<random-key>` 控制随机值在属性和元素之间共享；新增用于选择导航发起元素的 CSS 伪类。
+- `overflow` 支持将可滚动值与 `clip` 组合，使粘性定位可在不同轴上受不同祖先滚动容器约束；`scroll-snap-type` 新增 `pair` 关键字，使两个轴吸附到同一个元素。
+- WebTransport 支持通过 `WebTransportOptions` 传入自定义请求头，并在连接建立后通过实例读取服务端响应头，适用于初始 CONNECT 握手中的元数据、身份验证令牌和自定义参数。
 - WebRTC 诊断日志 API 允许经授权的应用收集数据用于本地调试，经用户授权可分享给用户代理厂商；管理员可通过 `WebRtcDiagnosticLogCollectionAllowedForOrigins` 策略启用日志。
 
 ## Performance
@@ -37,4 +37,4 @@ Chrome 156 新增 CSS 随机值、导航发起元素伪类、单轴滚动容器�
 ## Bugfix / Security
 
 - 不再缓存模块加载失败，开发者可再次调用 `import()` 手动重试，改善不稳定网络下模块加载失败后无法恢复的问题。
-- 压缩字典链接请求采用 compression-dictionary 请求目标类型，并正确处理 mode、credentials、referrer、referrerpolicy 及链接元素上的 crossorigin 和 referrer 属性。
+- 压缩字典链接请求采用 `compression-dictionary` 请求目标类型，并正确处理 `mode`、`credentials`、`referrer`、`referrerpolicy` 及链接元素上的 `crossorigin` 和 `referrer` 属性。
