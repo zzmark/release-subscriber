@@ -22,5 +22,5 @@ Paseo 0.13.2 修复 Android 视图卸载后的重复动画异常，并减少后�
 
 ## Bugfix / Security
 
-- 修复 Android 上已卸载的视图反复触发动画异常的问题（[#7907](https://github.com/getpaseo/paseo/pull/7907)）。
-- 修复底部面板关闭后仍保留窗口尺寸监听器的问题（[#7914](https://github.com/getpaseo/paseo/pull/7914)）。
+- 修复 Android 上已卸载的视图反复触发动画异常的问题 ([#7907](https://github.com/getpaseo/paseo/pull/7907))。
+- 修复底部面板关闭后仍保留窗口尺寸监听器的问题 ([#7914](https://github.com/getpaseo/paseo/pull/7914))。

@@ -1,6 +1,6 @@
 ## 0.11.4 - 2026-10-15
 
-[Hoplite](https://hoplite.sh) 通过企业赞助计划成为 Paseo 的首位赞助商。Hoplite 构建云端编码代理，将来自 GitHub、Linear、Slack 等平台的任务转化为拉取请求。感谢 Hoplite 团队对 Paseo 的支持。
+[Hoplite](https://hoplite.sh) 通过企业赞助计划成为 Paseo 的首位赞助商。Hoplite 构建云端编码 Agent，将来自 GitHub、Linear、Slack 等平台的任务转化为 PR。感谢 Hoplite 团队对 Paseo 的支持。
 
 ### 修复
 

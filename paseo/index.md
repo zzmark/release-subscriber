@@ -1,6 +1,6 @@
 # Paseo
 
-[Paseo](https://github.com/getpaseo/paseo) 是用于在桌面与移动端编排多个编码代理的开源工具。本页收录其正式版本的原始 Changelog、简体中文翻译及结构化更新总结。
+[Paseo](https://github.com/getpaseo/paseo) 是用于在桌面与移动端编排多个编码 Agent 的开源工具。本页收录其正式版本的原始 Changelog、简体中文翻译及结构化更新总结。
 
 ## 已收录版本
 
@@ -23,7 +23,7 @@
 | 0.15.4 | 2026-11-10 | [查看](./0.15.4/) | [English](./0.15.4/changelog.md) | [简体中文](./0.15.4/changelog.zh.md) |
 | 0.15.3 | 2026-11-06 | [查看](./0.15.3/) | [English](./0.15.3/changelog.md) | [简体中文](./0.15.3/changelog.zh.md) |
 | 0.15.2 | 2026-11-05 | [查看](./0.15.2/) | [English](./0.15.2/changelog.md) | [简体中文](./0.15.2/changelog.zh.md) |
-| 0.15.1 | 2026-11-05 | [查看](./0.15.1/) | [原文](./0.15.1/changelog.md) | [简体中文](./0.15.1/changelog.zh.md) |
+| 0.15.1 | 2026-11-05 | [查看](./0.15.1/) | [English](./0.15.1/changelog.md) | [简体中文](./0.15.1/changelog.zh.md) |
 | 0.15.0 | 2026-11-03 | [查看](./0.15.0/) | [English](./0.15.0/changelog.md) | [简体中文](./0.15.0/changelog.zh.md) |
 | 0.14.0 | 2026-10-29 | [查看](./0.14.0/) | [English](./0.14.0/changelog.md) | [简体中文](./0.14.0/changelog.zh.md) |
 | 0.13.2 | 2026-10-26 | [查看](./0.13.2/) | [English](./0.13.2/changelog.md) | [简体中文](./0.13.2/changelog.zh.md) |

@@ -18,4 +18,4 @@ Paseo 0.15.4 新增 Claude Fable 5.2 和 Mythos 5.2。使用这两款模型需�
 
 ## New Feature
 
-- 两款模型的默认推理强度均为中等。Paseo 仅在 Claude Code 表明可以访问 Mythos 5.2 时显示该模型。（[#9233](https://github.com/getpaseo/paseo/pull/9233)）
+- 新增 Claude Fable 5.2 和 Mythos 5.2，默认推理强度均为中等；Paseo 仅在 Claude Code 表明可以访问 Mythos 5.2 时显示该模型 ([#9233](https://github.com/getpaseo/paseo/pull/9233))。

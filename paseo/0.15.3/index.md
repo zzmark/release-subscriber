@@ -18,4 +18,4 @@ Paseo 0.15.3 修复 iOS 26 及以上系统中的对话文字显示问题：弹�
 
 ## Bugfix / Security
 
-- 修复 iOS 26 及以上版本弹出或收起键盘时，对话文字变模糊的问题（[#8918](https://github.com/getpaseo/paseo/pull/8918)，贡献者 @dgreensp）。
+- 修复 iOS 26 及以上版本弹出或收起键盘时，对话文字变模糊的问题 ([#8918](https://github.com/getpaseo/paseo/pull/8918)，由 @dgreensp 贡献)。

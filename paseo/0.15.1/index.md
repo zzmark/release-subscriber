@@ -18,4 +18,4 @@ Paseo 0.15.1 修复 Windows 上的守护进程启动故障。在 Windows PowerSh
 
 ## Bugfix / Security
 
-- 修复终端工作进程无法读取自身进程标识时引发的守护进程启动失败，解决上述 Windows 环境下 Paseo Desktop 缺少守护进程的问题（[#8810](https://github.com/getpaseo/paseo/pull/8810)）。
+- 修复终端工作进程无法读取自身进程标识时引发的守护进程启动失败，解决上述 Windows 环境下 Paseo Desktop 缺少守护进程的问题 ([#8810](https://github.com/getpaseo/paseo/pull/8810))。

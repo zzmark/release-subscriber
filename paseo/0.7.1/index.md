@@ -14,8 +14,8 @@ description: Paseo 0.7.1 的中文更新总结、原始 Changelog 与简体中�
 
 ## 概览
 
-本版本新增 Claude Fable 5.1 模型配置，并提供 100 万 token 上下文窗口。
+Paseo 0.7.1 是一个轻量模型更新版本，新增支持 1M Token 上下文窗口的 Claude Fable 5.1 模型。
 
 ## New Feature
 
-- 新增 Claude Fable 5.1，支持 1M 上下文窗口。
+- 新增支持 1M 上下文窗口的 Claude Fable 5.1 ([#4179](https://github.com/getpaseo/paseo/pull/4179))。

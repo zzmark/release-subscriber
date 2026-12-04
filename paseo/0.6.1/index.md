@@ -14,14 +14,14 @@ description: Paseo 0.6.1 的中文更新总结、原始 Changelog 与简体中�
 
 ## 概览
 
-这是界面与工作区状态修复版本，改善升级后的侧栏布局、设置关闭行为和分支切换时的 Pull Request 状态。
+Paseo 0.6.1 是针对 0.6.0 的体验改进与补丁版本，提升了命令中心的多词模糊搜索排序体验，并修复了升级后侧面板标签页错位、按 `Escape` 无法关闭设置页以及切换分支时 PR 状态与自动归档异常。
 
-## Performance
+## New Feature
 
-- 包含上游列出的交互体验改进。
+- 改进命令中心搜索：支持按任意顺序匹配多词局部查询，并按相关性对可见结果排序 ([#2971](https://github.com/getpaseo/paseo/pull/2971))。
 
 ## Bugfix / Security
 
-- 修复升级后持久化侧栏标签落入 Explorer。
-- 修复 Escape 无法关闭设置。
-- 修复切换分支后当前 PR 被隐藏或已合并 PR 误触发自动归档。
+- 修复升级后已持久化的侧面板标签页落入资源管理器而非普通侧边窗格的问题 ([#3861](https://github.com/getpaseo/paseo/pull/3861))。
+- 修复桌面端和 Web 端按 `Escape` 键后设置页面仍保持打开的问题 ([#2828](https://github.com/getpaseo/paseo/pull/2828))。
+- 修复切换分支导致当前 PR 被隐藏，或因已合并 PR 误触发自动归档的问题 ([#3799](https://github.com/getpaseo/paseo/pull/3799))。

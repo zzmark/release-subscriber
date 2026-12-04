@@ -18,4 +18,4 @@ Paseo 0.13.1 修复一项启动崩溃：开启“显示后台工作区”，且�
 
 ## Bugfix / Security
 
-- 修复开启“显示后台工作区”且项目中有至少八个工作区时的启动崩溃问题（[#7896](https://github.com/getpaseo/paseo/pull/7896)，贡献者 @budivoogt）。
+- 修复开启“显示后台工作区”且项目中有至少八个工作区时的启动崩溃问题 ([#7896](https://github.com/getpaseo/paseo/pull/7896)，由 @budivoogt 贡献)。

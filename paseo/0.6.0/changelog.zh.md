@@ -1,22 +1,19 @@
-
-
 ## 0.6.0 - 2026-08-25
 
-### 已更改
+### 变更
 
-- 默认情况下恢复了带有文件和更改的专用资源管理器侧边栏，替换了 0.5.0 中引入的空用户控制侧面板 ([#3826](https://github.com/getpaseo/paseo/pull/3826))
-- 更改了侧面打开的内容，以使用普通的可关闭工作区窗格而不是资源管理器侧边栏（[#3826](https://github.com/getpaseo/paseo/pull/3826)）
-- 恢复了平板电脑上可调整大小的组合资源管理器底座 ([#3826](https://github.com/getpaseo/paseo/pull/3826))
+- 默认恢复包含“文件”和“变更”视图的专用资源管理器侧边栏，取代 0.5.0 引入的空白自定义侧面板 ([#3826](https://github.com/getpaseo/paseo/pull/3826))
+- 在侧边打开的内容改用可关闭的普通工作区窗格，不再占用资源管理器侧边栏 ([#3826](https://github.com/getpaseo/paseo/pull/3826))
+- 在平板设备上恢复可调整大小的组合资源管理器停靠栏 ([#3826](https://github.com/getpaseo/paseo/pull/3826))
 
-### 添加
+### 新增
 
-- 添加了用于在主面板或侧面打开文件、更改、子代理和拉取请求的每个操作设置 ([#3826](https://github.com/getpaseo/paseo/pull/3826))
-- 在资源管理器中添加了对兼容文件、差异、代理、终端、拉取请求和插件面板的新选项卡和拖动支持（[#3826](https://github.com/getpaseo/paseo/pull/3826)）
-- 添加了独立的差异选项卡，同时在更改中保留可选的持久内联差异模式（[#3826](https://github.com/getpaseo/paseo/pull/3826)）
-- 添加了自定义 Windows 和 Linux 窗口控件 ([#3826](https://github.com/getpaseo/paseo/pull/3826))
+- 为文件、变更、子 Agent 和 PR 新增按操作粒度的打开位置设置，可选择在主面板或侧边打开 ([#3826](https://github.com/getpaseo/paseo/pull/3826))
+- 在资源管理器中为兼容的文件、差异视图、Agent、终端、PR 和插件面板新增“新建标签页”与拖拽支持 ([#3826](https://github.com/getpaseo/paseo/pull/3826))
+- 新增独立的差异标签页，同时在变更面板中保留可持久化的行内差异模式选项 ([#3826](https://github.com/getpaseo/paseo/pull/3826))
+- 新增自定义的 Windows 和 Linux 窗口控制按钮 ([#3826](https://github.com/getpaseo/paseo/pull/3826))
 
-### 已修复
+### 修复
 
-- 修复了启动期间第一个事件流连接停止时 OpenCode 失败的问题 ([#3814](https://github.com/getpaseo/paseo/pull/3814))
-- 修复了在提供程序报告就绪连接之前启动的 OpenCode 提示 ([#3821](https://github.com/getpaseo/paseo/pull/3821))
-
+- 修复首次事件流连接在启动期间停滞导致 OpenCode 轮次失败的问题 ([#3814](https://github.com/getpaseo/paseo/pull/3814))
+- 修复在提供方尚未报告连接就绪时即开始执行 OpenCode 提示词的问题 ([#3821](https://github.com/getpaseo/paseo/pull/3821))
