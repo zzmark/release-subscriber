@@ -12,6 +12,7 @@ source:
   releases_url: https://github.com/metabase/metabase/releases
   documentation_url: https://www.metabase.com/docs/latest/
   changelog_url: https://www.metabase.com/changelog
+  version_support_url: https://www.metabase.com/version-support
 
 selection:
   minimum_version: "61"
@@ -23,10 +24,26 @@ processing:
   release_unit: metabase_release
   changelog_mode: extract_matching_official_website_section
 
+eol_consolidation:
+  enabled: true
+  source_url: https://www.metabase.com/version-support
+  archive_directory_pattern: "<major>.x"
+  keep_individual_for:
+    - supported
+    - lts
+  landing_table:
+    eol_date_column: "EOL 时间"
+    lts_version_suffix: " (LTS)"
+  release_card_labels:
+    lts: LTS
+    eol: EOL
+
 notes:
   - GitHub Release 决定是否发布及 UTC 发布时间。0 表示开源版，1 表示商业版；比较版本前去掉渠道位。
-  - 目录沿用官网共享版本号（如 65.8），保留明确的数字修订位；下载标签中的 .x 不代表独立发布。
-  - 按版本精确匹配官网 Changelog 的章节并保留两个渠道的下载信息。
+  - 仍在支持期内的主版本（常规版通常支持约 2 个月，LTS 版支持 14 个月）目录沿用官网共享版本号（如 65.8、64.10），保留明确的数字修订位；下载标签中的 .x 不代表独立发布。
+  - 每次巡检应核对 https://www.metabase.com/version-support：已过 EOL 日期的主版本整合归档为单个 `<major>.x/` 目录（按版本号降序无损合并全部已收录小版本的 `changelog.md` 与 `changelog.zh.md`，并在 `index.md` 撰写覆盖全生命周期的系列总结，Release Card 标注 `release-label="EOL"`），同时删除旧的 `<major>.<minor>/` 目录。
+  - 仍在支持期内的 LTS 主版本（如 64.x）保留各小版本独立目录，在 `metabase/index.md` 版本列追加 ` (LTS)` 并在各小版本 Release Card 标注 `release-label="LTS"`；所有版本行均在 `metabase/index.md` 的 `EOL 时间` 列记录官方 EOL 日期（`YYYY-MM-DD`）。
+  - 按版本精确匹配官网 Changelog 的章节并保留两个渠道的下载信息；已归档为 `<major>.x/` 的 EOL 主版本由扫描脚本自动跳过，不再重新发现。
   - 只要本版 Changelog 包含 Pro/Enterprise 专属功能、修复或升级注意事项，index.md 必须显式区分开源版（OSS）与商业版（Pro/Enterprise）。
   - 错误修复章节条目统一采用“修复……”句式，避免将上游故障标题直译成故障引入陈述。
 

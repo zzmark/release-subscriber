@@ -53,6 +53,11 @@ def candidates(config, entries, existing):
     minimum = tuple(map(int, rules["minimum_version"].split(".")))
     unit = config["processing"]["release_unit"]
     prefix = {"app": "@hyperdx/app@", "github_release": "v?", "metabase_release": "v[01]\\."}[unit]
+    consolidated_majors = (
+        {m.group(1) for name in existing if (m := re.fullmatch(r"(\d+)\.x", name))}
+        if unit == "metabase_release"
+        else set()
+    )
     for release in entries:
         tag = release["tagName"]
         if release["isDraft"] and not rules["include_drafts"]:
@@ -67,6 +72,8 @@ def candidates(config, entries, existing):
             # Both editions share a changelog. Compare the release train, not the edition digit.
             major = re.match(r"v[01]\.(\d+)", tag)
             if not major or int(major[1]) < minimum[0]:
+                continue
+            if major[1] in consolidated_majors:
                 continue
             if not re.fullmatch(r"v[01]\.\d+\.\d+(?:\.\d+)?", tag):
                 continue

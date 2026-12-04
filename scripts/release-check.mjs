@@ -4,8 +4,16 @@ import { formatIssue, lintVersion, parseCliArgs } from './release-lint.mjs'
 
 const { slugs, versions: versionFilter, root, syncHome } = parseCliArgs(process.argv.slice(2))
 const read = (path) => readFileSync(resolve(root, path), 'utf8')
-const versionPattern = /^\d+(?:\.\d+){0,2}(?:[-+].+)?$/
+const versionPattern = /^\d+(?:\.(?:\d+|x)){0,2}(?:[-+].+)?$/
 const compareVersions = (a, b) => b.localeCompare(a, undefined, { numeric: true, sensitivity: 'base' })
+const parseVersionPart = (part) => (part === 'x' ? 0 : Number(part))
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+function isValidIsoDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const [y, m, d] = value.split('-').map(Number)
+  const dt = new Date(Date.UTC(y, m - 1, d))
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d
+}
 const metadataErrors = []
 const lintIssues = []
 
@@ -59,11 +67,42 @@ for (const [, slug, status, configPath] of products) {
   }
 
   const minimum = field(config, 'selection', 'minimum_version')
-  const minParts = minimum?.split('.').map(Number)
+  const minParts = minimum?.split('.').map(parseVersionPart)
   const landing = read(`${slug}/index.md`)
   const nav = read('.vitepress/config.mts')
   if (!nav.includes(`link: '/${slug}/'`) || !nav.includes(`releaseItems('${slug}')`)) {
     metadataErrors.push({ severity: 'error', file: '.vitepress/config.mts', line: null, rule: 'vitepress-nav', message: `${slug}: missing VitePress navigation or sidebar` })
+  }
+
+  if (slug === 'metabase' && !versionFilter) {
+    const versionSet = new Set(versions)
+    const landingLines = landing.split(/\r\n|\r|\n/)
+    let inTable = false
+    for (let i = 0; i < landingLines.length; i++) {
+      const line = landingLines[i]
+      if (/^\|\s*版本\s*\|\s*发布时间（UTC）\s*\|\s*EOL 时间\s*\|/.test(line)) {
+        inTable = true
+        continue
+      }
+      if (!inTable) continue
+      if (/^\|\s*---/.test(line)) continue
+      if (!line.startsWith('|')) {
+        inTable = false
+        continue
+      }
+      const cells = line.split('|').slice(1, -1).map((cell) => cell.trim())
+      const verMatch = cells[0]?.match(/^(\d+(?:\.(?:\d+|x)){0,2}(?:[-+].+)?)(?: \(LTS\))?$/)
+      if (!verMatch) {
+        metadataErrors.push({ severity: 'error', file: `${slug}/index.md`, line: i + 1, rule: 'metabase-landing-row', message: `metabase: unrecognized version cell "${cells[0] ?? ''}"` })
+        continue
+      }
+      if (!versionSet.has(verMatch[1])) {
+        metadataErrors.push({ severity: 'error', file: `${slug}/index.md`, line: i + 1, rule: 'metabase-landing-row', message: `metabase: landing table row "${verMatch[1]}" has no matching version directory` })
+      }
+      if (!isValidIsoDate(cells[2] ?? '')) {
+        metadataErrors.push({ severity: 'error', file: `${slug}/index.md`, line: i + 1, rule: 'metabase-eol-date', message: `metabase/${verMatch[1]}: invalid or missing EOL date "${cells[2] ?? ''}" (expected YYYY-MM-DD)` })
+      }
+    }
   }
 
   for (const version of versions) {
@@ -71,7 +110,7 @@ for (const [, slug, status, configPath] of products) {
     checkedReleases++
     const base = `${slug}/${version}`
     if (minParts) {
-      const parts = version.split(/[-+]/, 1)[0].split('.').map(Number)
+      const parts = version.split(/[-+]/, 1)[0].split('.').map(parseVersionPart)
       const firstDifference = Array.from({ length: Math.max(parts.length, minParts.length) }, (_, index) => (parts[index] ?? 0) - (minParts[index] ?? 0)).find((difference) => difference !== 0)
       if (firstDifference < 0) {
         metadataErrors.push({ severity: 'error', file: base, line: null, rule: 'minimum-version', message: `${base}: below configured minimum ${minimum}` })
@@ -98,10 +137,41 @@ for (const [, slug, status, configPath] of products) {
       }
     }
     const date = page.match(/\bdate="(\d{4}-\d{2}-\d{2})"/)?.[1]
+    const releaseLabel = page.match(/\brelease-label="([^"]+)"/)?.[1] ?? null
     if (!page.includes('<ReleaseCard') || !page.includes(`version="${version}"`) || !page.includes(`software="${display}"`) || !date || !page.includes('release-url="')) {
       metadataErrors.push({ severity: 'error', file: `${base}/index.md`, line: null, rule: 'incomplete-release-card', message: `${base}: incomplete Release Card` })
     }
-    if (!landing.includes(`| ${version} |`) || (date && !landing.includes(`| ${version} | ${date} |`) && !landing.includes(`| ${version} | LTS | ${date} |`) && !landing.includes(`| ${version} | 常规 | ${date} |`))) {
+    if (slug === 'metabase') {
+      const rowRe = new RegExp(`^\\| ${escapeRegExp(version)}( \\(LTS\\))? \\| (\\d{4}-\\d{2}-\\d{2}) \\| (\\d{4}-\\d{2}-\\d{2}) \\|`, 'm')
+      const rowMatch = landing.match(rowRe)
+      if (!rowMatch || (date && rowMatch[2] !== date) || !isValidIsoDate(rowMatch[3])) {
+        metadataErrors.push({
+          severity: 'error',
+          file: `${slug}/index.md`,
+          line: null,
+          rule: 'landing-row-mismatch',
+          message: `${base}: missing landing row, date mismatch, or invalid EOL date column`,
+        })
+      } else {
+        const hasLandingLts = Boolean(rowMatch[1])
+        const isConsolidatedEol = /^\d+\.x$/.test(version)
+        if (isConsolidatedEol && releaseLabel !== 'EOL') {
+          metadataErrors.push({ severity: 'error', file: `${base}/index.md`, line: null, rule: 'metabase-eol-label', message: `${base}: consolidated EOL archive must set release-label="EOL" in ReleaseCard` })
+        }
+        if (!isConsolidatedEol && releaseLabel === 'EOL') {
+          metadataErrors.push({ severity: 'error', file: `${base}/index.md`, line: null, rule: 'metabase-eol-label', message: `${base}: non-archive release should not set release-label="EOL"` })
+        }
+        if (isConsolidatedEol && hasLandingLts) {
+          metadataErrors.push({ severity: 'error', file: `${slug}/index.md`, line: null, rule: 'metabase-eol-label', message: `${base}: consolidated EOL archive should not carry "(LTS)" suffix` })
+        }
+        if (hasLandingLts && releaseLabel !== 'LTS') {
+          metadataErrors.push({ severity: 'error', file: `${base}/index.md`, line: null, rule: 'metabase-lts-label', message: `${base}: landing row has "(LTS)" but ReleaseCard is missing release-label="LTS"` })
+        }
+        if (!hasLandingLts && releaseLabel === 'LTS') {
+          metadataErrors.push({ severity: 'error', file: `${slug}/index.md`, line: null, rule: 'metabase-lts-label', message: `${base}: ReleaseCard has release-label="LTS" but landing row is missing " (LTS)" suffix` })
+        }
+      }
+    } else if (!landing.includes(`| ${version} |`) || (date && !landing.includes(`| ${version} | ${date} |`) && !landing.includes(`| ${version} | LTS | ${date} |`) && !landing.includes(`| ${version} | 常规 | ${date} |`))) {
       metadataErrors.push({ severity: 'error', file: `${slug}/index.md`, line: null, rule: 'landing-row-mismatch', message: `${base}: missing landing row or date mismatch` })
     }
 
@@ -126,7 +196,7 @@ for (const [, slug, status, configPath] of products) {
 // Guard root homepage hero links from pointing at stale version paths
 const homeLines = home.split(/\r\n|\r|\n/)
 for (let i = 0; i < homeLines.length; i++) {
-  const m = homeLines[i].match(/^(\s*link:\s*)\/([\w-]+)\/(\d+(?:\.\d+){0,2}(?:[-+][^/\s]+)?)\/?\s*$/)
+  const m = homeLines[i].match(/^(\s*link:\s*)\/([\w-]+)\/(\d+(?:\.(?:\d+|x)){0,2}(?:[-+][^/\s]+)?)\/?\s*$/)
   if (!m) continue
   const [, prefix, heroSlug, heroVer] = m
   const latest = latestBySlug.get(heroSlug)

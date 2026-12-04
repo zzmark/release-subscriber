@@ -11,7 +11,7 @@ function compareVersionsDescending(a: string, b: string): number {
 function releaseItems(software: string): DefaultTheme.SidebarItem[] {
   const directory = resolve(process.cwd(), software)
   const versions = readdirSync(directory, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && /^\d+(?:\.\d+){0,2}(?:[-+].+)?$/.test(entry.name))
+    .filter((entry) => entry.isDirectory() && /^\d+(?:\.(?:\d+|x)){0,2}(?:[-+].+)?$/.test(entry.name))
     .map((entry) => entry.name)
     .sort(compareVersionsDescending)
 

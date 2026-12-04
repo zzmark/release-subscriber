@@ -1022,7 +1022,7 @@ export function parseCliArgs(argv) {
 
 function runStandalone() {
   const { slugs, versions, root } = parseCliArgs(process.argv.slice(2))
-  const versionPattern = /^\d+(?:\.\d+){0,2}(?:[-+].+)?$/
+  const versionPattern = /^\d+(?:\.(?:\d+|x)){0,2}(?:[-+].+)?$/
   const compareVersions = (a, b) => b.localeCompare(a, undefined, { numeric: true, sensitivity: 'base' })
   const catalog = readFileSync(resolve(root, '.release-monitor/catalog.yaml'), 'utf8')
   const products = [...catalog.matchAll(/^  - slug: ([\w-]+)\r?\n    status: (active|planned)\r?\n    config: ([^\r\n]+)/gm)]

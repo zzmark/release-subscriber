@@ -7,6 +7,7 @@ description: Metabase 开源版和商业版 64.9 的中文更新总结及双语 
   software="Metabase"
   version="64.9"
   date="2026-11-29"
+  release-label="LTS"
   repository-url="https://github.com/metabase/metabase"
   docs-url="https://www.metabase.com/docs/latest/"
   release-url="https://github.com/metabase/metabase/releases/tag/v0.64.9"
