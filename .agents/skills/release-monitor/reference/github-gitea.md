@@ -6,7 +6,7 @@ For Gitea Runner, also read [gitea-runner.md](gitea-runner.md) for supplementary
 
 ## Fetch
 
-- GitHub: GET https://api.github.com/repos/{owner}/{repo}/releases?per_page=100&page=N, using source.repository from the software config.
+- GitHub: use the compact scanner described in scan.md. For publication, fetch the selected tag via the official release-by-tag API; URL-encode the tag. Keep the full source locally and read it for translation.
 - Gitea: GET source.api_releases_url?limit=50&page=N. Keep the repository on its configured Gitea instance; do not read a mirror.
 - Relevant API fields are tag_name, draft, prerelease, published_at, body, and html_url. Preserve the body as source text. Use the upstream release page when the API body needs clarification.
 

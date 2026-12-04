@@ -5,6 +5,8 @@ description: Check for new software releases, add a monitored product, backfill 
 
 # Release Monitor
 
+For every GitHub Release discovery pass, including scheduled publication and backfill, run `python scripts/scan-github.py` once (or append the requested slug). Use the compact output for selection. Fetch bodies only for selected versions and their required package cycle. Continue independent blog and non-GitHub checks.
+
 Read AGENTS.md, .release-monitor/README.md, and .release-monitor/catalog.yaml. For an existing product, also read its .release-monitor/software/<slug>.yaml; for a new product, inspect the closest existing config. Those files define the current product rules. Route an existing product by `processing.release_unit`, not by `source.type`: HyperDX uses GitHub Releases as its source but requires the app-cycle workflow. Then load only the references needed for the requested target:
 
 | Target | Read |

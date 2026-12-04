@@ -19,6 +19,8 @@
 
 ## 状态
 
+GitHub Release 发现阶段使用 `python scripts/scan-github.py`，单产品可追加 slug。运行环境需已登录的 GitHub CLI 和 PyYAML（`python -m pip install PyYAML`）。脚本按页查询元数据，与本地版本目录比较后输出候选。仅在发布阶段读取候选版本正文。扫描失败的产品须报告为未完成。
+
 - `active`：已经生成版本资料，并继续跟踪后续版本。
 - `planned`：仅完成基础配置，尚未扫描或回填任何版本。
 
