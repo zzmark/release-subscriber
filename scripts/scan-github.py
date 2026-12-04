@@ -48,16 +48,88 @@ def releases(repository):
         cursor = ["-f", "endCursor=" + info["endCursor"]]
 
 
-def candidates(config, entries, existing):
+def version_tuple(version):
+    return tuple(int(v) for v in (version.split(".") + ["0", "0"])[:3])
+
+
+def parse_metabase_archive_versions(changelog_text, major):
+    """Parse already-consolidated Metabase sub-versions from `<major>.x/changelog.md`.
+
+    Handles single release headings (e.g. `## Metabase 58.44`, `## Metabase v60.27`,
+    `## Metabase 55.8.4`) and range headings (e.g. `## Metabase 58.23 - 58.30`,
+    `## Metabase 60.16 - Metabase 60.24`), ignoring `.0` beta headings.
+    """
+    included = set()
+    max_parts = None
+    major_re = re.escape(str(major))
+    range_re = re.compile(
+        rf"^##\s+Metabase\s+(?:v(?:[01]\.)?)?({major_re}\.(\d+))\s*[-–—]\s*(?:Metabase\s+)?(?:v(?:[01]\.)?)?({major_re}\.(\d+))\b"
+    )
+    single_re = re.compile(
+        rf"^##\s+Metabase\s+(?:v(?:[01]\.)?)?({major_re}\.\d+(?:\.\d+)?)(?!\s*[-–—]?\s*(?:alpha|beta|rc)\b)\b",
+        re.IGNORECASE,
+    )
+    for line in changelog_text.splitlines():
+        rm = range_re.match(line)
+        if rm:
+            lo, hi = sorted((int(rm.group(2)), int(rm.group(4))))
+            for minor in range(lo, hi + 1):
+                ver = f"{major}.{minor}"
+                included.add(ver)
+                parts = version_tuple(ver)
+                if max_parts is None or parts > max_parts:
+                    max_parts = parts
+            continue
+        sm = single_re.match(line)
+        if sm:
+            ver = sm.group(1)
+            parts = version_tuple(ver)
+            if parts[1] == 0:
+                continue
+            included.add(ver)
+            if max_parts is None or parts > max_parts:
+                max_parts = parts
+    return included, max_parts
+
+
+def load_metabase_archives(directory, existing):
+    """Split consolidated `<major>.x` archives into EOL skips vs active LTS archives."""
+    eol_majors = set()
+    active_lts_archives = {}
+    for name in existing:
+        m = re.fullmatch(r"(\d+)\.x", name)
+        if not m:
+            continue
+        major = m.group(1)
+        if directory is None:
+            eol_majors.add(major)
+            continue
+        archive_dir = Path(directory) / name
+        index_path = archive_dir / "index.md"
+        label = None
+        if index_path.exists():
+            label_match = re.search(r'\brelease-label="([^"]+)"', index_path.read_text("utf-8"))
+            label = label_match.group(1) if label_match else None
+        if label == "LTS":
+            changelog_path = archive_dir / "changelog.md"
+            changelog_text = changelog_path.read_text("utf-8") if changelog_path.exists() else ""
+            active_lts_archives[major] = parse_metabase_archive_versions(changelog_text, major)
+        else:
+            eol_majors.add(major)
+    return eol_majors, active_lts_archives
+
+
+def candidates(config, entries, existing, directory=None):
     rules = config["selection"]
     minimum = tuple(map(int, rules["minimum_version"].split(".")))
     unit = config["processing"]["release_unit"]
     prefix = {"app": "@hyperdx/app@", "github_release": "v?", "metabase_release": "v[01]\\."}[unit]
-    consolidated_majors = (
-        {m.group(1) for name in existing if (m := re.fullmatch(r"(\d+)\.x", name))}
-        if unit == "metabase_release"
-        else set()
-    )
+    if unit == "metabase_release":
+        if directory is None and "software" in config and "output_directory" in config["software"]:
+            directory = ROOT / config["software"]["output_directory"]
+        eol_majors, active_lts_archives = load_metabase_archives(directory, existing)
+    else:
+        eol_majors, active_lts_archives = set(), {}
     for release in entries:
         tag = release["tagName"]
         if release["isDraft"] and not rules["include_drafts"]:
@@ -68,12 +140,14 @@ def candidates(config, entries, existing):
             continue
         if unit == "app" and not tag.startswith(prefix):
             continue
+        metabase_major = None
         if unit == "metabase_release":
             # Both editions share a changelog. Compare the release train, not the edition digit.
             major = re.match(r"v[01]\.(\d+)", tag)
             if not major or int(major[1]) < minimum[0]:
                 continue
-            if major[1] in consolidated_majors:
+            metabase_major = major[1]
+            if metabase_major in eol_majors:
                 continue
             if not re.fullmatch(r"v[01]\.\d+\.\d+(?:\.\d+)?", tag):
                 continue
@@ -87,8 +161,20 @@ def candidates(config, entries, existing):
             if not rules["include_prereleases"]:
                 continue
             version += match[2]
-        parts = tuple(int(v) for v in (match[1].split(".") + ["0", "0"])[:3])
+        parts = version_tuple(match[1])
         if version in existing or parts < minimum or (parts == minimum and not rules["minimum_inclusive"]):
+            continue
+        if unit == "metabase_release" and metabase_major in active_lts_archives:
+            included_versions, max_parts = active_lts_archives[metabase_major]
+            if version in included_versions or (max_parts is not None and parts <= max_parts):
+                continue
+            yield {
+                "tag": tag,
+                "version": version,
+                "published_at": release["publishedAt"],
+                "url": release["url"],
+                "target_archive": f"{metabase_major}.x",
+            }
             continue
         yield {"tag": tag, "version": version, "published_at": release["publishedAt"], "url": release["url"]}
 
@@ -109,7 +195,7 @@ def main():
         directory = ROOT / config["software"]["output_directory"]
         existing = {p.name for p in directory.iterdir() if p.is_dir()} if directory.exists() else set()
         try:
-            rows = list(candidates(config, releases(config["source"]["repository"]), existing))
+            rows = list(candidates(config, releases(config["source"]["repository"]), existing, directory=directory))
         except (subprocess.SubprocessError, OSError, ValueError, KeyError, TypeError) as error:
             print(f"{slug}: scan incomplete ({type(error).__name__})", file=sys.stderr)
             failed = True

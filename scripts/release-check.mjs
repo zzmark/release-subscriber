@@ -8,11 +8,16 @@ const versionPattern = /^\d+(?:\.(?:\d+|x)){0,2}(?:[-+].+)?$/
 const compareVersions = (a, b) => b.localeCompare(a, undefined, { numeric: true, sensitivity: 'base' })
 const parseVersionPart = (part) => (part === 'x' ? 0 : Number(part))
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const isMetabaseArchive = (version) => /^\d+\.x$/.test(version)
 function isValidIsoDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
   const [y, m, d] = value.split('-').map(Number)
   const dt = new Date(Date.UTC(y, m - 1, d))
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d
+}
+function isValidMetabaseEolCell(value, version, hasLts) {
+  if (isValidIsoDate(value)) return true
+  return isMetabaseArchive(version) && !hasLts && value === '已 EOL'
 }
 const metadataErrors = []
 const lintIssues = []
@@ -91,16 +96,17 @@ for (const [, slug, status, configPath] of products) {
         continue
       }
       const cells = line.split('|').slice(1, -1).map((cell) => cell.trim())
-      const verMatch = cells[0]?.match(/^(\d+(?:\.(?:\d+|x)){0,2}(?:[-+].+)?)(?: \(LTS\))?$/)
+      const verMatch = cells[0]?.match(/^(\d+(?:\.(?:\d+|x)){0,2}(?:[-+].+)?)( \(LTS\))?$/)
       if (!verMatch) {
         metadataErrors.push({ severity: 'error', file: `${slug}/index.md`, line: i + 1, rule: 'metabase-landing-row', message: `metabase: unrecognized version cell "${cells[0] ?? ''}"` })
         continue
       }
+      const hasLts = Boolean(verMatch[2])
       if (!versionSet.has(verMatch[1])) {
         metadataErrors.push({ severity: 'error', file: `${slug}/index.md`, line: i + 1, rule: 'metabase-landing-row', message: `metabase: landing table row "${verMatch[1]}" has no matching version directory` })
       }
-      if (!isValidIsoDate(cells[2] ?? '')) {
-        metadataErrors.push({ severity: 'error', file: `${slug}/index.md`, line: i + 1, rule: 'metabase-eol-date', message: `metabase/${verMatch[1]}: invalid or missing EOL date "${cells[2] ?? ''}" (expected YYYY-MM-DD)` })
+      if (!isValidMetabaseEolCell(cells[2] ?? '', verMatch[1], hasLts)) {
+        metadataErrors.push({ severity: 'error', file: `${slug}/index.md`, line: i + 1, rule: 'metabase-eol-date', message: `metabase/${verMatch[1]}: invalid or missing EOL date "${cells[2] ?? ''}" (expected YYYY-MM-DD, or "已 EOL" for unlisted *.x EOL archives)` })
       }
     }
   }
@@ -142,9 +148,11 @@ for (const [, slug, status, configPath] of products) {
       metadataErrors.push({ severity: 'error', file: `${base}/index.md`, line: null, rule: 'incomplete-release-card', message: `${base}: incomplete Release Card` })
     }
     if (slug === 'metabase') {
-      const rowRe = new RegExp(`^\\| ${escapeRegExp(version)}( \\(LTS\\))? \\| (\\d{4}-\\d{2}-\\d{2}) \\| (\\d{4}-\\d{2}-\\d{2}) \\|`, 'm')
+      const rowRe = new RegExp(`^\\| ${escapeRegExp(version)}( \\(LTS\\))? \\| (\\d{4}-\\d{2}-\\d{2}) \\| (\\d{4}-\\d{2}-\\d{2}|已 EOL) \\|`, 'm')
       const rowMatch = landing.match(rowRe)
-      if (!rowMatch || (date && rowMatch[2] !== date) || !isValidIsoDate(rowMatch[3])) {
+      const hasLandingLts = Boolean(rowMatch?.[1])
+      const isArchive = isMetabaseArchive(version)
+      if (!rowMatch || (date && rowMatch[2] !== date) || !isValidMetabaseEolCell(rowMatch[3], version, hasLandingLts)) {
         metadataErrors.push({
           severity: 'error',
           file: `${slug}/index.md`,
@@ -152,17 +160,17 @@ for (const [, slug, status, configPath] of products) {
           rule: 'landing-row-mismatch',
           message: `${base}: missing landing row, date mismatch, or invalid EOL date column`,
         })
-      } else {
-        const hasLandingLts = Boolean(rowMatch[1])
-        const isConsolidatedEol = /^\d+\.x$/.test(version)
-        if (isConsolidatedEol && releaseLabel !== 'EOL') {
+      } else if (isArchive) {
+        if (hasLandingLts) {
+          if (releaseLabel !== 'LTS') {
+            metadataErrors.push({ severity: 'error', file: `${base}/index.md`, line: null, rule: 'metabase-lts-label', message: `${base}: active consolidated LTS archive must set release-label="LTS" in ReleaseCard` })
+          }
+        } else if (releaseLabel !== 'EOL') {
           metadataErrors.push({ severity: 'error', file: `${base}/index.md`, line: null, rule: 'metabase-eol-label', message: `${base}: consolidated EOL archive must set release-label="EOL" in ReleaseCard` })
         }
-        if (!isConsolidatedEol && releaseLabel === 'EOL') {
+      } else {
+        if (releaseLabel === 'EOL') {
           metadataErrors.push({ severity: 'error', file: `${base}/index.md`, line: null, rule: 'metabase-eol-label', message: `${base}: non-archive release should not set release-label="EOL"` })
-        }
-        if (isConsolidatedEol && hasLandingLts) {
-          metadataErrors.push({ severity: 'error', file: `${slug}/index.md`, line: null, rule: 'metabase-eol-label', message: `${base}: consolidated EOL archive should not carry "(LTS)" suffix` })
         }
         if (hasLandingLts && releaseLabel !== 'LTS') {
           metadataErrors.push({ severity: 'error', file: `${base}/index.md`, line: null, rule: 'metabase-lts-label', message: `${base}: landing row has "(LTS)" but ReleaseCard is missing release-label="LTS"` })
