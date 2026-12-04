@@ -17,4 +17,4 @@ For Gitea Runner, also read [gitea-runner.md](gitea-runner.md) for supplementary
 3. Compare against existing directories; publish only missing versions unless history revision is requested. Convert published_at to UTC YYYY-MM-DD. If it is absent, seek an explicit upstream date rather than guessing.
 4. For each selected release, pass body, directory version, date, html_url, repository URL and docs URL to report-format.md. Keep fetched payloads under .release-work.local/ while working.
 
-Do not use a basic machine translator for changelog.zh.md; .release-monitor/README.md defines the translation requirement. Before finishing, compare source and translation line groups and link/code inventories.
+Do not use a basic machine translator or low-capability model for `changelog.zh.md`; `.release-monitor/README.md`, `.release-monitor/style-guide.md`, and the product's YAML `glossary:` define the translation and summary requirements. Before finishing, run `node scripts/release-check.mjs --slug <slug>` and compare source and translation sections, links, code spans, and terminology manually.

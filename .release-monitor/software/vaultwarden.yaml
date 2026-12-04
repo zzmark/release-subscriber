@@ -22,6 +22,35 @@ processing:
   release_unit: github_release
   changelog_mode: preserve_upstream_release_body
 
+glossary:
+  keep_english:
+    - Send
+    - web-vault
+    - Passkey
+    - SSO
+    - OIDC
+    - 2FA
+    - TOTP
+    - JSON
+    - Basic Auth
+    - PR
+    - Issue
+  terms:
+    Cipher: 密码库条目
+    "2FA / two-factor": 双重验证
+    Send: Send
+    web-vault: web-vault
+    "Reset password auto-enroll": 管理员密码重置自动纳入
+    "auth request": 认证请求
+    "Full Changelog": 完整变更对比
+    Note: 说明
+    "dialog markup": 对话框结构
+  avoid:
+    - term: 自动注册
+      reason: "reset-password auto-enroll 应译为“管理员密码重置自动纳入”，避免与 SSO 注册混淆"
+    - term: 空的
+      reason: "涉及 JSON null 字段时须明确保留 null，不可模糊为“空的”"
+
 history:
   initial_backfill_status: completed
   existing_versions_are_immutable: true

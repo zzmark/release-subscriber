@@ -22,6 +22,45 @@ processing:
   release_unit: github_release
   changelog_mode: preserve_upstream_release_body
 
+glossary:
+  keep_english:
+    - Passkey
+    - OIDC
+    - OAuth
+    - SSO
+    - MFA
+    - SAML
+    - JWT
+    - SCIM
+    - Webhook
+    - Schema
+    - PR
+    - Issue
+  terms:
+    Passkey: Passkey
+    Grant: 授权
+    "Token (auth/access/refresh)": 令牌
+    "Sign-in Experience": 登录体验
+    Application: 应用
+    Tenant: 租户
+    Organization: 组织
+    Connector: 连接器
+    "Trusted device": 受信任设备
+    "Full Changelog": 完整 Changelog
+  avoid:
+    - term: 补助金
+      reason: "OAuth grant 应译为“授权”"
+    - term: 代币
+      reason: "认证 token 应译为“令牌”"
+    - term: 密码
+      reason: "指代 Passkey 时严禁译为“密码”，统一保留 Passkey"
+    - term: 经验
+      reason: "Sign-in Experience 应译为“登录体验”"
+    - term: 申请
+      reason: "Application 应译为“应用”"
+    - term: alterdeploy
+      reason: "严禁篡改 npm run alteration deploy / logto db alteration deploy 命令"
+
 history:
   initial_backfill_status: completed
   existing_versions_are_immutable: true

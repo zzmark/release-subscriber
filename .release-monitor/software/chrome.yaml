@@ -43,6 +43,37 @@ notes:
   - 若文章包含尚未进入稳定渠道的功能，原文照录，但中文总结不得将其描述为已稳定发布。
   - 版本日期取官方明确确认的实际 Stable 首发日期；旧站可取已核实的 Stable release date，新站须与实际 Stable 发布记录核对，不取 Scheduled 日期、最新补丁日期、网页最后更新时间或任务运行日期。
 
+glossary:
+  keep_english:
+    - Origin Trial
+    - Passkey
+    - Conditional Mediation
+    - Intent to Ship
+    - WebAuthn
+    - Dedicated Worker
+    - Shared Worker
+    - bfcache
+    - CSS
+    - DOM
+    - API
+  terms:
+    "Origin Trial": "Origin Trial（源试用）"
+    "Conditional Mediation": "Conditional Mediation（条件式自动填充）"
+    "Enterprise policy": 企业策略
+    "Permissions policy": 权限策略
+    "Tracking bug": 跟踪问题
+    Explainer: 说明文档
+    "Isolated Web Apps": 隔离 Web 应用
+    "Release Notes (H1)": 版本说明
+    "longhands (CSS)": 独立属性
+  avoid:
+    - term: 条件调解
+      reason: "WebAuthn Conditional Mediation 严禁直译为“条件调解”，保留 Conditional Mediation 并可附简明中文说明"
+    - term: 来源试用
+      reason: "统一使用 Origin Trial 或“源试用”，禁止混用“来源试用”"
+    - term: 长属性
+      reason: "CSS longhands 应译为“独立属性”"
+
 history:
   initial_backfill_status: completed
   existing_versions_are_immutable: true

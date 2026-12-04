@@ -124,5 +124,47 @@ notes:
   - 每年从对应四位数年份的 Changelog 页面抽取各月版本段落。
   - 3 月和 8 月版本为 LTS，必须在 Release Card 中明确标记。
   - 演示源码从 ClickHouse/ClickHouse-presentations 的对应版本目录读取，不从线上渲染页反向抓取。
-  - 中文演示是保留原演示视觉结构的静态 HTML 幻灯片，不生成摘要式文档替代品。
+  - 中文演示是保留原演示视觉结构的静态 HTML 幻灯片，不生成摘要式文档替代品；必须将所有相对资源路径改写为官方绝对 URL，保留合法 MIME 类型（如 type="video/mp4"），翻译 <title>，且不提交本地 pictures/ 副本。
   - Release Card 必须同时提供原始演示与中文演示链接。
+  - 超大月度 Changelog 须按章节分块翻译，并在合并后复核跨块术语一致性、反引号闭合与 CVE 覆盖。
+
+glossary:
+  keep_english:
+    - MergeTree
+    - Mutation
+    - Projection
+    - Keeper
+    - ZooKeeper
+    - Parquet
+    - Iceberg
+    - Agent
+    - Token
+    - PR
+  terms:
+    "data part / part (MergeTree)": 数据片段
+    shard: 分片
+    granule: 粒度
+    "named collection": 命名集合
+    "skipping index / skip index": 跳数索引
+    mutation: "Mutation（变更）"
+    "lightweight update": 轻量级更新
+  avoid:
+    - term: 数据分片
+      reason: "用于指代 MergeTree data part 时严禁译为“数据分片”，须译为“数据片段”；“分片”仅用于 shard"
+    - term: 部件
+      reason: "指代 MergeTree data part 时统一使用“数据片段”（避免“部件”“数据部件”“数据分区片段”）"
+    - term: 颗粒
+      reason: "granule 统一译为“粒度”"
+    - term: 具名集合
+      reason: "named collection 统一译为“命名集合”"
+    - term: 合并树
+      reason: "引擎家族名保留 MergeTree"
+  headings:
+    "Backward Incompatible Change": 向后不兼容变更
+    "Security Fix": 安全修复
+    "New Feature": 新功能
+    "Experimental Feature": 实验性功能
+    "Performance Improvement": 性能改进
+    Improvement: 改进
+    "Bug Fix (user-visible misbehavior in an official stable release)": 错误修复（官方稳定版中用户可见的异常行为）
+    "Build/Testing/Packaging Improvement": 构建/测试/打包改进

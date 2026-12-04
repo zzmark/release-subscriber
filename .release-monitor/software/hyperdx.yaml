@@ -48,6 +48,45 @@ notes:
   - 完全忽略 cli 与 hdx-eval 的更新内容。
   - app 段落置于首位；同周期其余包的 Changelog 各自成段并拼接到后面。
   - 聚合后的全部内容共同作为该 app 版本的更新信息。
+  - index.md 必须按 changelog.md 实际聚合的包集合如实描述，严禁凭空写入本周期不存在的包（如 otel-collector）。
+
+glossary:
+  keep_english:
+    - Trace
+    - Span
+    - Schema
+    - Agent
+    - Token
+    - ClickStack
+    - OpenTelemetry
+    - MCP
+    - Webhook
+    - SQL
+    - PR
+    - Issue
+  terms:
+    Alert: 告警
+    Tile: 磁贴
+    Collector: 采集器
+    Filter: 筛选器
+    "data part (ClickHouse)": 数据片段
+    "Minor Changes": 次要版本变更
+    "Patch Changes": 补丁变更
+    "Updated dependencies": 更新依赖
+    redact: 脱敏
+  avoid:
+    - term: "壮举："
+      reason: "feat: 原始机翻错误"
+    - term: "杂务："
+      reason: "chore: 原始机翻错误"
+    - term: 公制
+      reason: "metric 应译为“指标”"
+    - term: 对数
+      reason: "log 应译为“日志”"
+    - term: 跟踪
+      reason: "trace 保留 Trace（或链路）"
+    - term: 建筑工桌瓷砖
+      reason: "builder table tiles 应译为“构建器表格磁贴”"
 
 history:
   initial_backfill_status: completed

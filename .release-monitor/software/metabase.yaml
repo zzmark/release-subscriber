@@ -27,6 +27,67 @@ notes:
   - GitHub Release 决定是否发布及 UTC 发布时间。0 表示开源版，1 表示商业版；比较版本前去掉渠道位。
   - 目录沿用官网共享版本号（如 65.8），保留明确的数字修订位；下载标签中的 .x 不代表独立发布。
   - 按版本精确匹配官网 Changelog 的章节并保留两个渠道的下载信息。
+  - 只要本版 Changelog 包含 Pro/Enterprise 专属功能、修复或升级注意事项，index.md 必须显式区分开源版（OSS）与商业版（Pro/Enterprise）。
+  - 错误修复章节条目统一采用“修复……”句式，避免将上游故障标题直译成故障引入陈述。
+
+glossary:
+  keep_english:
+    - Library
+    - Schema
+    - AI
+    - Metabot
+    - SQL
+    - MCP
+    - OIDC
+    - SSO
+    - JWT
+    - SCIM
+    - 2FA
+    - Embedding SDK
+    - Curate
+    - Action
+  terms:
+    Library: Library
+    Schema: Schema
+    "Drill-through / drill-down": 下钻
+    Segment: 分群
+    "Metrics explorer": 指标浏览器
+    Curate: "Curate 管理权限"
+    Action: "数据操作（Action）"
+    Treemap: 矩形树图
+    "Report timezone": 报表时区
+    Question: 问题
+    Dashboard: 仪表板
+    Collection: 集合
+    Model: 模型
+    "Pulse / Subscription": 订阅
+    "schema-less databases": 无 Schema 层级的数据库
+    "Embedding checkout/setup wizard": 嵌入配置向导
+  avoid:
+    - term: 资料库
+      reason: "Metabase Library 统一保留英文 Library（避免“资料库”“资源库”）"
+    - term: 资源库
+      reason: "Metabase Library 统一保留英文 Library"
+    - term: 树状图
+      reason: "Treemap 统一译为“矩形树图”"
+    - term: 人工智能
+      reason: "统一使用 AI"
+    - term: 整理权限
+      reason: "curate permissions 应译为“Curate 管理权限”"
+    - term: 无固定模式数据库
+      reason: "MySQL/MariaDB 的 schema-less 指无 SQL Schema 层级，应译为“无 Schema 层级的数据库”"
+    - term: 嵌入结账向导
+      reason: "应译为“嵌入配置向导”"
+  headings:
+    "Release information": 发布说明
+    "Breaking changes": 破坏性变更
+    Enhancements: 改进
+    "Bug fixes": 错误修复
+    Performance: 性能优化
+    Reporting: 报表
+    Organization: 内容组织
+    Operation: 运维
+    AI: AI
 
 history:
   initial_backfill_status: completed

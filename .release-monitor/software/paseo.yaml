@@ -27,6 +27,54 @@ processing:
 notes:
   - Beta 版本不得生成版本目录或进入报告。
 
+glossary:
+  keep_english:
+    - Agent
+    - Token
+    - PR
+    - MR
+    - Issue
+    - worktree
+    - schema
+    - MCP
+    - CLI
+    - SSH
+    - Git
+  terms:
+    Agent: Agent
+    "Token (LLM)": Token
+    "Token (auth/session)": 令牌
+    "Pull Request": PR
+    "Merge Request": MR
+    Provider: 提供方
+    Composer: 消息输入框
+    Turn: 轮次
+    Dictation: 听写
+    "Changes pane": 变更面板
+    Diff: 差异
+    schedules: 定时任务
+    annotations: 标注
+    "by @user": "（由 @user 贡献）"
+  avoid:
+    - term: 代理
+      reason: "Paseo 的 Agent 统一保留英文 Agent，不译为“代理”或“智能体”"
+    - term: 智能体
+      reason: "Paseo 的 Agent 统一保留英文 Agent"
+    - term: 拉取请求
+      reason: "统一使用 PR"
+    - term: 工单
+      reason: "统一保留 Issue"
+    - term: 作曲家
+      reason: "Composer 统一译为“消息输入框”（避免“作曲家”“编辑器”“消息编辑框”“消息编辑区”）"
+    - term: "by @"
+      reason: "贡献者署名统一本地化为“（由 @user 贡献）”"
+  headings:
+    "Breaking Changes": 破坏性变更
+    Added: 新增
+    Changed: 变更
+    Improved: 改进
+    Fixed: 修复
+
 history:
   initial_backfill_status: completed
   existing_versions_are_immutable: true

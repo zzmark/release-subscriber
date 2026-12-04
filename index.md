@@ -8,10 +8,10 @@ hero:
   actions:
     - theme: brand
       text: 查看最新 Logto
-      link: /logto/1.43.0/
+      link: /logto/
     - theme: alt
       text: 查看最新 HyperDX
-      link: /hyperdx/2.37.0/
+      link: /hyperdx/
 
 features:
   - title: 更新总结

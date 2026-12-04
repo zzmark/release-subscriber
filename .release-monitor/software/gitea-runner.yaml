@@ -36,8 +36,53 @@ notes:
   - 官方发布博客作为补充资料；核对文章标题、正文版本和 Release 链接后，完整翻译为 blog.zh.md，并在对应版本卡片、软件首页版本表和导航加入原文与中文入口。
   - 博客中的历史 Changelog 不代表每个版本都有独立发布文章；没有对应文章时省略卡片链接，版本表填写 —。
   - 版本、稳定版状态、发布时间和原始 Changelog 仍以 Gitea Release 为准；博客日期不覆盖 Release 日期。
-  - 后续监控同时检查已收录版本是否新增发布博客；补充博客译文与链接，不改写已有总结或 Changelog。
-  - 博客译文由 ChatGPT 完成，保留全文及历史 Changelog、标题层级、列表、代码、链接和远程图片，注明作者、博客日期、原文来源与许可。
+  - 后续监控同时检查已收录版本是否新增发布博客；补充官方发布博客后，允许且必须同步更新对应版本的 index.md，将博客披露的 CVE、安全修复与重要说明准确反映到总结中，同时保持 changelog.md 原始 Gitea Release 正文不变。
+  - 博客译文须遵循 .release-monitor/style-guide.md 与本配置 glossary 人工级直译，保留全文及历史 Changelog、标题层级、列表、代码、链接和远程图片，清理 Hugo <!--more--> 标记，注明作者、博客日期、原文来源与许可。
+
+glossary:
+  keep_english:
+    - PR
+    - Issue
+    - Action
+    - Actions
+    - Runner
+    - Docker
+    - Kubernetes
+    - Pod
+    - systemd
+    - dry run
+  terms:
+    "Pull Request": PR
+    Issue: Issue
+    Action: Action
+    Workflow: 工作流
+    Artifact: 制品
+    Ephemeral: 一次性
+    "Host (host mode / host machine)": 宿主机
+    Mask: 遮蔽
+    "Job Summary": 作业摘要
+    "Step Summary": 步骤摘要
+    "dry run": "空跑（dry run）"
+    "Full Changelog": 完整变更日志
+  avoid:
+    - term: 动作
+      reason: "指代 Action 时保留 Action，避免“动作”“该操作”"
+    - term: 构件
+      reason: "artifact 统一译为“制品”（避免混用“构件”“产物”“构建产物”）"
+    - term: 临时
+      reason: "ephemeral Runner 统一译为“一次性”"
+    - term: 拉取请求
+      reason: "统一使用 PR"
+    - term: 工单
+      reason: "统一保留 Issue"
+  headings:
+    "Breaking changes": 破坏性变更
+    "Behavior changes": 行为变更
+    "New features": 新功能
+    Enhancements: 改进
+    "Bug fixes": 问题修复
+    "Dependency updates": 依赖更新
+    "Full Changelog": 完整变更日志
 
 history:
   initial_backfill_status: completed
