@@ -1,6 +1,6 @@
 ## @hyperdx/app@2.39.0
 
-### 次版本变更
+### 次要版本变更
 
 - e31e5d8d：支持将仪表盘磁贴告警导入 Terraform。Provider 3.28.0 中，`clickhouse_clickstack_alert` 新增了带 `dashboard_id`/`tile_id` 的 `source = "tile"`，因此批量导出和单个告警菜单现在会包含磁贴告警，不再跳过所有非已保存搜索告警。包含磁贴告警的文件要求 `>= 3.28.0`，并说明生成的配置需要如何手动编辑；不含磁贴告警的导出仍可安装在 3.25.x 上。当磁贴名称为空或重复时，不会导出其告警，因为 Provider 的 `tile_ids` 映射以磁贴名称为键并会忽略这些磁贴，告警只能绑定到下次应用仪表盘时可能重新生成的字面 ID；仪表盘由 ProvisionDashboardsTask 预置时也不会导出，因为该任务会整体重写这些磁贴。这两项判断都在服务端针对导入清单和告警列表执行，因为两种响应都不包含仪表盘中同级磁贴的名称。
 - 41eee7d3：可直接从图表探索器创建和编辑告警，无需已保存搜索或仪表盘磁贴。在 `/chart` 中构建日志、Trace 或指标图表（Builder 或原始 SQL），添加告警、命名并创建后，告警会持久保存自身的图表配置。告警页面会用图表图标显示这类告警的名称，并链接回已填入对应查询的探索器；告警详情页会渲染该查询，并在完整图表编辑器中同时编辑告警字段和底层图表。
@@ -36,11 +36,11 @@
 - 71d792a6：修复：页面加载时不再对已禁用数据源执行 ClickHouse 查询。元数据/字段自动补全以及仪表盘筛选值查询现在会排除已禁用的数据源，因此加载页面不会再为已关闭的数据源发出数据源设置查询（例如 `SELECT name, value FROM system.settings`）。
 - 34d829c7：修复：LLM 仪表盘的属性存在性筛选改用 mapContains。
 
-  LLM 仪表盘此前使用 `SpanAttributes['key'] != ''` 检查属性是否存在，但跳过索引无法处理该表达式：Trace Schema 的 `mapKeys(SpanAttributes)` 索引只能响应 `mapContains`，而 `!= ''` 会规范化为 `notEmpty()`，因此每个磁贴都会扫描所有 Granule。Map 下标也是子列引用，所以在 ClickHouse 26.3 及更高版本中，每个引用都会在 PREWHERE 规划期间增加一次按 Part 获取大小的操作。
+  LLM 仪表盘此前使用 `SpanAttributes['key'] != ''` 检查属性是否存在，但跳过索引无法处理该表达式：Trace Schema 的 `mapKeys(SpanAttributes)` 索引只能响应 `mapContains`，而 `!= ''` 会规范化为 `notEmpty()`，因此每个磁贴都会扫描所有 Granule。Map 下标也是子列引用，所以在 ClickHouse 26.3 及更高版本中，每个引用都会在 PREWHERE 规划期间增加一次按数据片段获取大小的操作。
 
-  这些筛选现在以索引可以处理且无需按 Part 查询的 `mapContains` 开头。在一个预发布 Trace 表上，LLM Span 谓词的规划停顿从 36 秒降至 7ms，双键筛选处理的 Granule 从 1,306 个降至 3 个。
+  这些筛选现在以索引可以处理且无需按数据片段查询的 `mapContains` 开头。在一个预发布 Trace 表上，LLM Span 谓词的规划停顿从 36 秒降至 7ms，双键筛选处理的 Granule 从 1,306 个降至 3 个。
 
-  与仪表盘分组所用值表达式配对的门控条件会保留非空检查，所以值为 `''` 的属性仍不会产生空白行。此处值项决定结果，而存在性项只负责裁剪，因此它会包装在 `indexHint` 中，让跳过索引分析可以利用它，同时不对保留下来的每行重新求值。值项不会增加按 Part 查询，因为它读取的键与分组本来就需要读取的键相同。位于 SELECT 列表聚合中的门控条件不会加 Hint，因为跳过索引分析不会进入 SELECT 列表；工具调用门控条件同时用于两个位置，因此会以两种形式暴露。
+  与仪表盘分组所用值表达式配对的门控条件会保留非空检查，所以值为 `''` 的属性仍不会产生空白行。此处值项决定结果，而存在性项只负责裁剪，因此它会包装在 `indexHint` 中，让跳过索引分析可以利用它，同时不对保留下来的每行重新求值。值项不会增加按数据片段查询，因为它读取的键与分组本来就需要读取的键相同。位于 SELECT 列表聚合中的门控条件不会加 Hint，因为跳过索引分析不会进入 SELECT 列表；工具调用门控条件同时用于两个位置，因此会以两种形式暴露。
 
   唯一的行为变化是 LLM Span 检测现在以存在性为准：只要 Span 携带 `gen_ai.system`，无论其值是什么都会被视为 LLM Span。没有任何内容按该谓词分组。
 
@@ -53,9 +53,9 @@
 
   未设置正文的 incident.io Webhook 此前会发送通用的 `{"text": ...}` 负载，但其中缺少 incident.io 要求的两个字段，因此每次投递都会被拒绝，无法创建告警。现在会发送 incident.io 负载，其中包含在触发和恢复期间保持稳定的去重键，使 incident.io 能关闭其创建的告警；`metadata` 中还包含告警 ID、状态、条件和评估窗口，便于路由。选择 incident.io 服务时也可以使用 Webhook 正文编辑器及模板变量列表，不再仅限 Generic，因此可按告警源的配置字段定制负载。
 
-- 96ac6b1b：修复：在 ClickHouse 26.3 及更高版本上禁用按 Part 计算子列大小。
+- 96ac6b1b：修复：在 ClickHouse 26.3 及更高版本上禁用按数据片段计算子列大小。
 
-  ClickHouse 26.3 默认启用了 `allow_calculating_subcolumns_sizes_for_merge_tree_reading`，这会让 PREWHERE 规划为查询引用的每个 Map 键获取各 Part 的大小。在 SharedMergeTree 上，每个“键 × 活跃 Part”都会发出一次 S3 GET，而且发生在读取任何行之前，`max_execution_time` 无法中断。引用大量属性键的查询（LLM 仪表盘会读取约 64 个）可能在规划阶段耗费数分钟。现在只要服务器支持，查询就会将该设置设为 `0`。
+  ClickHouse 26.3 默认启用了 `allow_calculating_subcolumns_sizes_for_merge_tree_reading`，这会让 PREWHERE 规划为查询引用的每个 Map 键获取各数据片段的大小。在 SharedMergeTree 上，每个“键 × 活跃数据片段”都会发出一次 S3 GET，而且发生在读取任何行之前，`max_execution_time` 无法中断。引用大量属性键的查询（LLM 仪表盘会读取约 64 个）可能在规划阶段耗费数分钟。现在只要服务器支持，查询就会将该设置设为 `0`。
 
 - 4db73970：修复：多行查询字段失去焦点后仍保持内容可见。
 
@@ -116,7 +116,7 @@
 
 ## @hyperdx/api@2.39.0
 
-### 次版本变更
+### 次要版本变更
 
 - ff1e77ce：API 启动时，从告警引用的已保存搜索或仪表盘回填 `displayName` 和 `tags`。已有显示名称或标签的告警会跳过。
 - e31e5d8d：支持将仪表盘磁贴告警导入 Terraform。Provider 3.28.0 中，`clickhouse_clickstack_alert` 新增了带 `dashboard_id`/`tile_id` 的 `source = "tile"`，因此批量导出和单个告警菜单现在会包含磁贴告警，不再跳过所有非已保存搜索告警。包含磁贴告警的文件要求 `>= 3.28.0`，并说明生成的配置需要如何手动编辑；不含磁贴告警的导出仍可安装在 3.25.x 上。当磁贴名称为空或重复时，不会导出其告警，因为 Provider 的 `tile_ids` 映射以磁贴名称为键并会忽略这些磁贴，告警只能绑定到下次应用仪表盘时可能重新生成的字面 ID；仪表盘由 ProvisionDashboardsTask 预置时也不会导出，因为该任务会整体重写这些磁贴。这两项判断都在服务端针对导入清单和告警列表执行，因为两种响应都不包含仪表盘中同级磁贴的名称。
@@ -157,7 +157,7 @@
 - edb693a6：将已保存搜索的固定筛选器应用到告警通知的示例查询，使示例日志行来自告警计数所用的同一行集合。
 - 0a371980：修复：对于已存储的 `metadataMaterializedViews` 中没有嵌套 `_id` 的数据源，保持 `/api/sources` 响应稳定。
 - bef61fbc：功能：按资源类型限定标签端点范围。
-- 6c85ca02：功能：为存储的第三方 Token 新增可插拔加密服务。将 `TOKEN_ENCRYPTION_KEY` 设为 32 字节密钥（Base64 或十六进制）即可使用 AES-256-GCM 加密；未设置时仍以明文存储。
+- 6c85ca02：功能：为存储的第三方令牌新增可插拔加密服务。将 `TOKEN_ENCRYPTION_KEY` 设为 32 字节密钥（Base64 或十六进制）即可使用 AES-256-GCM 加密；未设置时仍以明文存储。
 - 更新依赖 [482d2cb0]
 - 更新依赖 [e31e5d8d]
 - 更新依赖 [5311d63c]
@@ -177,7 +177,7 @@
 
 ## @hyperdx/common-utils@0.29.0
 
-### 次版本变更
+### 次要版本变更
 
 - e31e5d8d：支持将仪表盘磁贴告警导入 Terraform。Provider 3.28.0 中，`clickhouse_clickstack_alert` 新增了带 `dashboard_id`/`tile_id` 的 `source = "tile"`，因此批量导出和单个告警菜单现在会包含磁贴告警，不再跳过所有非已保存搜索告警。包含磁贴告警的文件要求 `>= 3.28.0`，并说明生成的配置需要如何手动编辑；不含磁贴告警的导出仍可安装在 3.25.x 上。当磁贴名称为空或重复时，不会导出其告警，因为 Provider 的 `tile_ids` 映射以磁贴名称为键并会忽略这些磁贴，告警只能绑定到下次应用仪表盘时可能重新生成的字面 ID；仪表盘由 ProvisionDashboardsTask 预置时也不会导出，因为该任务会整体重写这些磁贴。这两项判断都在服务端针对导入清单和告警列表执行，因为两种响应都不包含仪表盘中同级磁贴的名称。
 - f007c37f：为最近创建的团队在侧栏添加能够感知上下文的入门清单。完成连接 ClickHouse、添加数据等设置步骤后，第二阶段会跟踪按用户保存在 `user.onboardingData` 中的产品使用里程碑：探索数据、构建仪表盘、设置告警和使用 MCP 服务器。完成状态记录在服务端，因此无论操作来自 UI、外部 REST API v2 还是 MCP 工具都会计入；卡片可以关闭，任务注册表新增任务时会再次出现。
@@ -206,9 +206,9 @@
 
   未设置正文的 incident.io Webhook 此前会发送通用的 `{"text": ...}` 负载，但其中缺少 incident.io 要求的两个字段，因此每次投递都会被拒绝，无法创建告警。现在会发送 incident.io 负载，其中包含在触发和恢复期间保持稳定的去重键，使 incident.io 能关闭其创建的告警；`metadata` 中还包含告警 ID、状态、条件和评估窗口，便于路由。选择 incident.io 服务时也可以使用 Webhook 正文编辑器及模板变量列表，不再仅限 Generic，因此可按告警源的配置字段定制负载。
 
-- 96ac6b1b：修复：在 ClickHouse 26.3 及更高版本上禁用按 Part 计算子列大小。
+- 96ac6b1b：修复：在 ClickHouse 26.3 及更高版本上禁用按数据片段计算子列大小。
 
-  ClickHouse 26.3 默认启用了 `allow_calculating_subcolumns_sizes_for_merge_tree_reading`，这会让 PREWHERE 规划为查询引用的每个 Map 键获取各 Part 的大小。在 SharedMergeTree 上，每个“键 × 活跃 Part”都会发出一次 S3 GET，而且发生在读取任何行之前，`max_execution_time` 无法中断。引用大量属性键的查询（LLM 仪表盘会读取约 64 个）可能在规划阶段耗费数分钟。现在只要服务器支持，查询就会将该设置设为 `0`。
+  ClickHouse 26.3 默认启用了 `allow_calculating_subcolumns_sizes_for_merge_tree_reading`，这会让 PREWHERE 规划为查询引用的每个 Map 键获取各数据片段的大小。在 SharedMergeTree 上，每个“键 × 活跃数据片段”都会发出一次 S3 GET，而且发生在读取任何行之前，`max_execution_time` 无法中断。引用大量属性键的查询（LLM 仪表盘会读取约 64 个）可能在规划阶段耗费数分钟。现在只要服务器支持，查询就会将该设置设为 `0`。
 
 - 84c67f4b：修复：告警通知时长只显示投递时间。
 
@@ -224,7 +224,7 @@
 
 ## @hyperdx/otel-collector@2.39.0
 
-### 次版本变更
+### 次要版本变更
 
 - 7651bc34：功能：为 Trace Schema 初始化添加文本索引。
 - fc4d5878：功能（OTel Collector）：编译加入 spanmetricsconnector。

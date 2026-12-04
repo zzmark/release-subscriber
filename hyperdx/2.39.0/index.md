@@ -31,13 +31,13 @@ HyperDX 2.39.0 重点扩展图表与仪表盘告警、Terraform 导入、LLM 分
 
 - 指标名称浏览从稀疏主索引流式读取，在约 4,900 个 Gauge 指标的数据源上首批结果由约 770ms 缩短到约 30ms，并保留完整 `GROUP BY` 搜索回退。
 - LLM 属性存在性筛选改用 `mapContains` 和跳过索引；测试中的规划停顿由 36 秒降至 7ms，扫描 Granule 数由 1,306 个降至 3 个。
-- 对 ClickHouse 26.3+ 禁用按 Part 计算 Map 子列大小，避免 SharedMergeTree 上大量属性键引发成批 S3 GET 和数分钟规划延迟。
+- 对 ClickHouse 26.3+ 禁用按数据片段计算 Map 子列大小，避免 SharedMergeTree 上大量属性键引发成批 S3 GET 和数分钟规划延迟。
 - 分组告警的示例日志每个时间窗口只查询一次，同一窗口内的通知共享结果。
 
 ## Bugfix / Security
 
 - 转义入门清单数据探测中的数据库名和表名，防止恶意命名的数据源造成 SQL 注入。
-- 新增可选的 AES-256-GCM 第三方 Token 加密服务，通过 `TOKEN_ENCRYPTION_KEY` 启用。
+- 新增可选的 AES-256-GCM 第三方令牌加密服务，通过 `TOKEN_ENCRYPTION_KEY` 启用。
 - 修复 incident.io Webhook 默认正文缺少必需字段的问题，并完善 `{{sourceQuery}}`、`thresholdMax` 和测试负载。
 - 修复多行 SQL/PromQL 字段失焦后内容被隐藏、告警通知时长混入消息构建耗时，以及筛选器选项加载失败后无法清除的问题。
 - 服务地图改用固定错误率阈值，并区分“无错误”和“无测量数据”；禁用的数据源不再在页面加载时触发 ClickHouse 查询。

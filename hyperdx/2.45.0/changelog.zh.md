@@ -1,6 +1,6 @@
 ## @hyperdx/app@2.45.0
 
-### 次版本变更
+### 次要版本变更
 
 - b3cbd0260: 功能：服务地图最多可按 3 个额外的 SQL 分组表达式拆分（例如
   `ResourceAttributes['k8s.pod.name']`）。每个节点由服务及这些表达式的值共同确定，
@@ -23,7 +23,7 @@
 
 ## @hyperdx/common-utils@0.35.0
 
-### 次版本变更
+### 次要版本变更
 
 - 2d17de5d7: 功能：通过 ClickHouse 的 Prometheus HTTP API 查询 PromQL 标签
 
@@ -35,7 +35,7 @@
 
 ## @hyperdx/api@2.45.0
 
-### 次版本变更
+### 次要版本变更
 
 - 2d17de5d7: 功能：通过 ClickHouse 的 Prometheus HTTP API 查询 PromQL 标签
 
@@ -45,8 +45,8 @@
 
   一体化镜像和 Docker Compose 文件现在使用
   `clickhouse/clickhouse-server:26.10.3.7-alpine`。新建 TimeSeries 表默认采用
-  架构版本 8，将每条时间序列的时间范围存放在单独的内部表中。现有表保留原布局。
-  `system.metric_log` 切换为分桶架构，升级前的记录移至 `system.metric_log_0`。
+  Schema 版本 8，将每条时间序列的时间范围存放在单独的内部表中。现有表保留原布局。
+  `system.metric_log` 切换为分桶 Schema，升级前的记录移至 `system.metric_log_0`。
 
 ### 补丁变更
 
@@ -63,8 +63,8 @@
 - ac913ceb3: 功能：可选择 ClickHouse 上的 PromQL 数据源通过 Prometheus HTTP API 或 `prometheusQuery` 表函数执行查询，避免每次查询都探测服务器。未指定方式时仍会探测服务器，但结果会缓存 5 分钟。如果指定使用 HTTP API，而服务器未提供该接口，查询会失败并给出明确错误。引导配置检测到 PromQL 数据源时，如果服务器提供 HTTP API，就将该数据源固定为使用该接口。
 - 7cfd333ea: 修复（MCP）：移除 clickstack_service_health 的健康状态判定
 
-  该工具已停止为服务标注严重、降级或健康状态，也停止向智能体给出服务“无需处理”的判断。
-  每个服务仍保留阈值标记、评分和事实摘要，供智能体根据数值推理，避免服务级汇总数据导致误判。
+  该工具已停止为服务标注严重、降级或健康状态，也停止向 Agent 给出服务“无需处理”的判断。
+  每个服务仍保留阈值标记、评分和事实摘要，供 Agent 根据数值推理，避免服务级汇总数据导致误判。
   `summary.statusCounts` 改为 `summary.servicesFlagged`。Span 属性
   `mcp.service_health.critical_count` 和 `mcp.service_health.degraded_count`
   改为 `mcp.service_health.flagged_count`。

@@ -27,15 +27,15 @@ HyperDX app 2.44.0 统一使用 ClickStack 品牌，并同时发布 `clickhouse/
 
 - 团队成员可创建带说明和到期时间的团队 API 密钥，创建者离开后仍可使用。搜索和仪表板可按页面覆盖时区，SQL 数据源的仪表板临时筛选器可限制键和值的建议范围。
 - MCP 支持查询 PromQL 数据源和卡片、查看未注册为数据源的表，以及在 60 秒共享截止时间内并行运行最多 10 条独立 SQL 查询。
-- Collector 补齐旧浏览器 SDK 的 `session.id`，并为缺少严重级别文本的日志补齐级别。覆盖 `processors:` 的部署应加入 `transform/session_id`。新的会话列与跳数索引只自动应用于新建表。
+- 采集器补齐旧浏览器 SDK 的 `session.id`，并为缺少严重级别文本的日志补齐级别。覆盖 `processors:` 的部署应加入 `transform/session_id`。新的会话列与跳数索引只自动应用于新建表。
 
 ## Performance
 
 - 当所有选择器都指定了指标名，PromQL 标签查询只读取匹配指标的标签记录。行详情选项卡复用已查到的行，避免重复执行 `SELECT *`。
-- Collector 将 CORS 预检缓存延长到 10 分钟。新建表的初始结构采用 `ZSTD(3)`，以少量写入 CPU 开销换取更高压缩率，现有表不受影响。
+- 采集器将 CORS 预检缓存延长到 10 分钟。新建表的初始结构采用 `ZSTD(3)`，以少量写入 CPU 开销换取更高压缩率，现有表不受影响。
 
 ## Bugfix / Security
 
 - 更新 `systeminformation` 至 5.33.19，修复命令注入漏洞，包括 GHSA-5xpp-75jx-m839 和 GHSA-hvx9-hwr7-wjj9。API 在实际连接地址上检查 webhook 目标，防止 DNS 重绑定，并禁止通过 PATCH 改写仪表板或已保存搜索的团队和所有者。
 - 指标图表和告警跳过 Prometheus 标记为未记录值的数据点。会话回放按事件编号和完整精度时间戳分组，防止跨页面拼接。启用 FIPS 的 ClickHouse 部署使用 SHA256 查找 JSON 行详情。
-- 列元数据缓存 5 分钟后刷新。PromQL 标签查询兼容 ClickHouse 26.10 默认的 TimeSeries 架构版本 8。
+- 列元数据缓存 5 分钟后刷新。PromQL 标签查询兼容 ClickHouse 26.10 默认的 TimeSeries Schema 版本 8。

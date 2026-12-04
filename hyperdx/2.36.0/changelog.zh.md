@@ -1,274 +1,164 @@
-
-
 ## @hyperdx/app@2.36.0
 
-### 小改动
+### 次要版本变更
 
-- fb284465：保存的搜索和仪表板图块的警报表单现在可以发送到多个 webhook。添加或删除内联通知渠道（最多 10 个）；警报已选择的 Webhooks 在其他选择器中显示为灰色，因为重复项被拒绝。
-- b1d8dc14：公式现在适用于日志和跟踪源，而不仅仅是指标。事件源上的时间序列、表格和数字图表可以通过字母引用算术表达式（例如“A / B * 100”）定义派生序列，并使用以前仅在指标源上提供的相同编辑器控件（添加公式、系列字母徽章、显示输入序列）。事件公式内联编译到图表的单扫描 SELECT 中（无每系列查询扇出），具有与现有事件比率切换相同的缺失数据语义。
-- e153f46d：在图表编辑器中添加公制公式编辑。指标源图表（时间序列、表格、数字）获得“添加公式”行：图表系列上的字母引用算术表达式（“A”= 系列 1、“B”= 系列 2，...），例如“A / (A + B) * 100”，具有内联结构化验证（格式错误的表达式、未知系列引用）、每个公式别名和数字格式，以及“显示输入系列”切换以仅呈现公式列或与其旁边的公式操作数系列。系列行现在带有参考字母作为徽章。公式和“比例”切换是互斥的，并且公式保留在仪表板图块和独立图表上。
+- fb284465：已保存搜索和仪表盘磁贴的告警表单现在支持向多个 Webhook 发送通知。支持在表单内联添加或移除通知通道（最多 10 个）；已被当前告警选中的 Webhook 在其他选择器中会置灰显示，因为系统会拒绝重复选择。
+- b1d8dc14：图表公式现已支持日志和 Trace 数据源，而不仅限于指标。事件数据源上的时序图、表格图和数值图可通过字母引用的算术表达式（例如 `A / B * 100`）定义派生系列，并提供与指标数据源一致的编辑器控件（Add Formula、系列字母徽章、Show input series）。事件公式会内联编译到图表的单次扫描 SELECT 中——不会触发按系列的查询扇出——并与现有事件比率开关保持相同的缺失数据语义。
+- e153f46d：在图表编辑器中新增指标公式编辑能力。指标数据源图表（时序图、表格、数值图）新增“Add Formula”行：支持对图表系列编写字母引用算术表达式（`A` = 系列 1，`B` = 系列 2，以此类推，如 `A / (A + B) * 100`），提供内联结构化校验（语法错误、未知系列引用）、按公式配置别名与数字格式，以及用于控制仅渲染公式列或同时展示操作数系列的“Show input series”开关。各系列行现在会以徽章展示其引用字母。公式与“As Ratio”开关互斥，且公式可持久化保存于仪表盘磁贴及独立图表中。
 
-### 补丁更改
+### 补丁变更
 
+- 59b96e99：将会话回放播放器从 `rrweb@2.0.0-alpha.8` 升级至稳定版 `rrweb@2.1.1`，使回放器与当前 `@hyperdx/browser` 录制器所用的 rrweb 版本保持一致，并引入上游数年的回放修复（样式表处理、虚拟 DOM、adopted stylesheets）。已验证对 `rrweb@1.1.3`（旧版浏览器 SDK）和 `rrweb@2.1.1`（当前 SDK）录制的会话均具备良好回放保真度。
+- f31a1458：将 `CopySnippet` 的标题设为可选（省略 `label` 即可隐藏），并新增与 Tabler 兼容的 AI Notebook 自定义图标 `IconAiNotebook`。
+- 68d2ed20：功能：支持存在依赖关系的变量值查询。
+- 2eedfb26：功能：在图表构建器磁贴中支持替换仪表盘变量。
+- 1ce61c0c：功能：展开嵌套在宏参数中的仪表盘变量与宏。
+- 43f68566：支持直接在告警详情页编辑和删除告警。“Edit alert”操作会打开模态框用于修改告警阈值、评估间隔、计划周期、分组条件（已保存搜索告警）、通知 Webhook 与备注；“Delete”操作（带确认）可删除告警并返回告警列表。告警 API 响应现在包含通知通道的 Webhook ID 以及告警的名称/消息模板，使编辑操作能够完整往返保留这些字段。
+- 905d1941：在应用各处采用 React 19 的 Context 和 Ref API，并通过 ESLint 强制执行。直接渲染 `<Context>` 而非 `<Context.Provider>`，使用 `use` Hook 替代 `useContext`，以及将 `ref` 作为常规 prop 传递而不再用 `forwardRef` 包裹组件。对应的 `@eslint-react/no-context-provider`、`no-use-context` 和 `no-forward-ref` 规则提升为 `error`，同时降低 app 包的 `--max-warnings` 上限。运行行为不变。
+- b0b13806：将告警触发/恢复图表标记与实际评估的数据对齐：标记现在绘制于最新评估时间桶的起始点（与评估历史表及绘制的数据点一致），而非原先向右偏移一个桶的评估执行时刻。
+- 8be68100：修复复杂表达式导致仪表盘筛选器选中状态失效的问题。筛选器解析器（与搜索页共用）现在除引号深度外还会跟踪括号深度，因此诸如 `if(SeverityText = 'error' OR SeverityText = 'fatal', 'Errors', 'Non-errors')` 或 `if(SeverityText IN ('error', 'fatal'), 'Errors', 'Non-errors')` 等表达式筛选器存储的选中状态能够被正确解析，不再被丢弃或在嵌套运算符/关键字处被错误拆分。
+- 9c7742fa：修复混合浮点与整数聚合的多系列指标图表（例如直方图分位数 + 直方图计数）报错“No value columns found in result column metadata”的问题。组合后的 `UNION ALL` 查询现在将所有系列值归一化为 `Float64`，使合并后的列类型保持确定性，而不再因 ClickHouse 服务器的 `use_variant_as_common_type` 设置不同而报错 `NO_COMMON_TYPE` 或生成 `Variant(Float64, Int64)` 列。作为防御层，全数值型的 `Variant(...)` 结果列（例如来自原始 SQL 图表）现在也会被识别为数值列。
+- 75909ace：修复非 OTel Schema 下“Surrounding Context”筛选器失效的问题：将“Service”筛选改用数据源的 `serviceNameExpression`，不再硬编码查找 `ResourceAttributes`。同时新增快捷事件属性筛选，支持用户直接切换当前事件的属性以收窄上下文结果。
+- 7294944a：修复：通过可注入日志器路由单次查询的 SQL 调试日志 (#2416)
 
+  `BaseClickhouseClient` 此前在每次 ClickHouse 查询时都会绕过 pino 日志器、无条件将原始 SQL 输出到控制台，导致 API 日志被大量查询刷屏。
 
-- 59b96e99：将会话重放播放器从“rrweb@2.0.0-alpha.8”升级到稳定的“rrweb@2.1.1”，使重放器与当前“@hyperdx/browser”记录器使用的rrweb版本保持一致，并采用了几年的上游重放器修复（样式表处理、虚拟DOM、采用的样式表）。使用“rrweb@1.1.3”（旧版浏览器 SDK）和“rrweb@2.1.1”（当前 SDK）记录的会话的重播保真度已得到验证。
-- f31a1458：将“CopySnippet”标题设置为可选（省略“label”以隐藏它）并添加
- “IconAiNotebook”，一个与 Tabler 兼容的 AI 笔记本自定义图标。
-- 68d2ed20：壮举：支持因变量值查询
-- 2eedfb26：壮举：替换图表生成器图块中的仪表板变量
-- 1ce61c0c：功能：扩展仪表板变量和嵌套在宏参数中的宏
-- 43f68566：允许直接从警报详细信息页面编辑和删除警报。安
- “编辑警报”操作打开一个用于更改警报阈值的模式，
- 评估间隔、时间表、分组依据（已保存搜索警报）、通知
- webhook、注释和删除操作（需要确认）会删除警报
- 并返回警报列表。警报 API 响应现在包括
- 通知通道的 webhook id 和警报的名称/消息模板
- 编辑往返这些字段。
-- 905d1941：在应用程序中采用 React 19 上下文和 ref API，并通过 ESLint 强制执行。 
-直接渲染`&lt;Context&gt;`而不是`<Context.Provider>`，使用`use`钩子
- 而不是 `useContext`，并将 `ref` 作为常规 prop 传递而不是包装
- `forwardRef` 中的组件。对应的`@eslint-react/no-context-provider`，
- “no-use-context”和“no-forward-ref”规则被提升为“error”，并且
- 应用程序的“--max-warnings”上限被降低。行为没有改变。
-- b0b13806：将警报触发/恢复图表标记与评估的数据对齐：标记现在绘制在最新评估存储桶的开头（匹配评估历史记录表和绘制的数据点），而不是在评估时间（位于右侧一个存储桶）。
-- 8be68100：修复仪表板过滤器选择状态在复杂表达式上的破坏。的
- 过滤器解析器（与搜索页面共享）现在跟踪括号深度
- 除了报价深度之外，还为基于表达式的过滤器存储了选择，例如
- 如 `if(SeverityText = '错误' OR SeverityText = '致命', '错误', '非错误')`
- 或 `if(SeverityText IN ('error', 'fatal'), 'Errors', 'Non-errors')` 被解析
- 正确地而不是在嵌套的运算符/关键字上被删除或分割
- 的表达。
-- 9c7742fa：修复混合浮点和整数聚合的多系列指标图表（例如直方图分位数 + 直方图计数）失败并显示“在结果列元数据中找不到值列”。组合的 UNION ALL 查询现在将每个系列值标准化为 Float64，因此合并的列类型是确定性的，而不是因 NO_COMMON_TYPE 出错或根据 ClickHouse 服务器的 `use_variant_as_common_type` 设置生成 Variant(Float64, Int64) 列。作为防御层，全数字“Variant(...)”结果列（例如来自原始 SQL 图表）现在也被分类为数字。
-- 75909ace：通过使用源的 serviceNameExpression 作为“服务”过滤器而不是硬编码的 ResourceAttributes 查找，修复非 OTEL 模式的周围上下文过滤器。还添加了快速事件属性过滤器，使用户可以切换当前事件的属性以缩小周围的上下文结果。
-- 7294944a：修复：通过可注入记录器路由每个查询的 SQL 调试日志记录 (#2416)
+  查询日志现改为通过 `ClickhouseClientOptions` 上可选的按客户端 `customLogger` 以 `debug` 级别记录；未传入日志器时保持静默。API 会注入基于 pino 的日志器，使查询日志遵循现有的 `HYPERDX_LOG_LEVEL` 配置而不再写入 `console.debug`。浏览器客户端默认使用控制台日志器，将 SQL 格式化为单个多行代码块输出，确保所有构建版本中开发工具内的 SQL 日志都清晰可读，而不再挤成一长行。
 
- `BaseClickhouseClient` 在每个 ClickHouse 查询上将原始 SQL 转储到控制台，
- 无条件地在 pino 记录器之外，用查询垃圾邮件淹没 API 日志。 
+  API 的默认日志级别现改为 `info`（此前为 `debug`），因此除非显式设置 `HYPERDX_LOG_LEVEL=debug`，生产环境不会输出 SQL 日志。开发与 CI 环境文件已显式指定级别，不受影响。该默认值现在也适用于 `HYPERDX_LOG_LEVEL` 被设为空字符串的场景——当环境变量未设置时 Docker Compose 会传入空值，此前会导致 pino 启动时抛出异常。
 
-查询日志记录现在通过可选的每个客户端“customLogger”
- “ClickhouseClientOptions”，在“debug”处记录，并且在没有记录器时保持沉默
- 通过了。该 API 注入了一个由 pino 支持的记录器，因此查询日志记录遵循
- 现有的“HYPERDX_LOG_LEVEL”设置，而不是写入“console.debug”。的
- 浏览器客户端默认使用控制台记录器，它将 SQL 漂亮地打印为
- 单个多行块，因此查询 SQL 在 devtools 中保持可见和可读
- 所有构建而不是包装成一长行。
-
-
-
- The API's log level now defaults to `info` (was `debug`), so SQL logging is
- silent in production unless `HYPERDX_LOG_LEVEL=debug` is set.开发和 CI 环境
- 文件已经明确固定其级别并且不受影响。默认也
- 现在当“HYPERDX_LOG_LEVEL”设置但为空时适用 - 这就是 Compose 的内容
- 当变量在环境中未设置时通过，并且先前使
- pino 在启动时抛出。
-
-- 47fe0cd9：在直方图上使用分类图表调色板和共享工具提示（包括服务仪表板上的请求延迟），而不是硬编码的霓虹绿色填充和一次性工具提示。
-- 9f640a61：在团队设置 → API 和代理中为个人 API 访问密钥添加轮换操作。以前，个人访问密钥（外部 API v2 和 MCP 服务器的不记名令牌）在创建帐户时生成一次，并且永远无法更改，因此泄漏的密钥只能通过删除用户来修复。轮换会立即撤销之前的密钥，因此 MCP/AI 代理配置、外部 API v2 客户端、Terraform/IaC 提供程序以及使用旧密钥的 CI 脚本必须使用新密钥进行更新。浏览器会话不受影响。
-- c4dcab95：引入一个共享的“ChartCard”组件，该组件为独立图表提供相同的功能
- 卡片处理为自定义仪表板图块（有边框的表面+全出血标题
- 分频器）。当卡体滚动时，卡头保持固定（例如卡
- 包装一个长列表，如“前 20 个最耗时的查询”）：在卡片模式下
- 标题是固定行，可滚动列表内容有自己的内部
- 滚动区域，因此一旦您经过第一个区域，标题就不再滚动
- 内容的卡片高度。迁移服务
- 仪表板（HTTP、数据库、错误、端点和数据库查询侧面板）和
- ClickHouse 页面从旧的“ChartBox”包装器到“ChartCard”，以便图表显示
- 整个应用程序看起来一致。
-- adba65ab：修复：按字母顺序对 JSON 查看器键进行排序，以便宽地图列可扫描
-- 更新了依赖项 [8723d7af]
-- 更新了依赖项 [be26530f]
-- 更新了依赖项 [a4b2ad00]
-- 更新了依赖项 [c349a5dd]
-- 更新了依赖项 [d205a776]
-- 更新了依赖项 [68d2ed20]
-- 更新了依赖项 [2eedfb26]
-- 更新了依赖项 [1ce61c0c]
-- 更新了依赖项 [90da4097]
-- 更新了依赖项 [43f68566]
-- 更新了依赖项 [b1d8dc14]
-- 更新了依赖项 [40ec0858]
-- 更新了依赖项 [b0b13806]
-- 更新了依赖项 [a94d6da8]
-- 更新了依赖项 [8be68100]
-- 更新了依赖项 [c592207b]
-- 更新了依赖项 [9c7742fa]
-- 更新了依赖项 [dc29d57f]
-- 更新了依赖项 [e153f46d]
-- 更新了依赖项 [7294944a]
-- 更新了依赖项 [e60a7d30]
-- 更新了依赖项 [3ecf73c2]
-- 更新了依赖项 [3ecf73c2]
-- 更新了依赖项 [e153f46d]
-- 更新了依赖项 [9f640a61]
-- 更新了依赖项 [ea127077]
-- 更新了依赖项 [08e5b62f]
- - @hyperdx/api@2.36.0
- - @hyperdx/common-utils@0.27.0
+- 47fe0cd9：在直方图图表（包括 Services 仪表盘中的 Request Latency）上使用分类图表色板与共享工具提示，替代硬编码的霓虹绿填充和一次性工具提示。
+- 9f640a61：在“团队设置 → API & Agents”中为个人 API 访问密钥新增“Rotate（轮换）”操作。此前个人访问密钥——用于外部 API v2 和 MCP 服务器的 Bearer 令牌——在创建账号时一次性生成且永不可更改，密钥泄漏时只能通过删除用户来补救。轮换会立即撤销旧密钥，因此使用旧密钥的 MCP / AI Agent 配置、外部 API v2 客户端、Terraform / IaC Provider 和 CI 脚本均须更新为新密钥。浏览器会话不受影响。
+- c4dcab95：引入共享的 `ChartCard` 组件，使独立图表获得与自定义仪表盘磁贴一致的卡片外观（带边框表面 + 通栏标题分隔线）。卡片正文滚动时标题栏保持固定（例如包裹“Top 20 Most Time Consuming Queries”这类长列表的卡片）：在卡片模式下标题作为固定行，可滚动列表内容拥有独立的内部滚动区域，超过首屏高度后标题不再随内容滚出视野。已将服务仪表盘（HTTP、Database、Errors 以及端点和数据库查询侧边面板）与 ClickHouse 页面从旧的 `ChartBox` 包装器迁移至 `ChartCard`，统一全应用的图表卡片视觉风格。
+- adba65ab：修复：按字母顺序排列 JSON 查看器的键，便于快速浏览宽 Map 列。
+- 更新依赖 [8723d7af]
+- 更新依赖 [be26530f]
+- 更新依赖 [a4b2ad00]
+- 更新依赖 [c349a5dd]
+- 更新依赖 [d205a776]
+- 更新依赖 [68d2ed20]
+- 更新依赖 [2eedfb26]
+- 更新依赖 [1ce61c0c]
+- 更新依赖 [90da4097]
+- 更新依赖 [43f68566]
+- 更新依赖 [b1d8dc14]
+- 更新依赖 [40ec0858]
+- 更新依赖 [b0b13806]
+- 更新依赖 [a94d6da8]
+- 更新依赖 [8be68100]
+- 更新依赖 [c592207b]
+- 更新依赖 [9c7742fa]
+- 更新依赖 [dc29d57f]
+- 更新依赖 [e153f46d]
+- 更新依赖 [7294944a]
+- 更新依赖 [e60a7d30]
+- 更新依赖 [3ecf73c2]
+- 更新依赖 [3ecf73c2]
+- 更新依赖 [e153f46d]
+- 更新依赖 [9f640a61]
+- 更新依赖 [ea127077]
+- 更新依赖 [08e5b62f]
+  - @hyperdx/api@2.36.0
+  - @hyperdx/common-utils@0.27.0
 
 ## @hyperdx/otel-collector@2.36.0
 
-### 小改动
+### 次要版本变更
 
-- 395ae8d6：壮举：支持每个信号 ClickHouse 表 TTL 并协调现有表上的 TTL
+- 395ae8d6：功能：支持按信号类型配置 ClickHouse 表 TTL，并对存量表执行 TTL 对账。
 
- 添加“HYPERDX_OTEL_EXPORTER_LOGS_TTL”、“HYPERDX_OTEL_EXPORTER_TRACES_TTL”、“HYPERDX_OTEL_EXPORTER_METRICS_TTL”和“HYPERDX_OTEL_EXPORTER_SESSIONS_TTL”，每个都回退到现有的“HYPERDX_OTEL_EXPORTER_TABLES_TTL”，因此可以根据信号独立配置保留（例如保留日志）并跟踪 6 个月，而指标保留 30 天）。 
+  新增 `HYPERDX_OTEL_EXPORTER_LOGS_TTL`、`HYPERDX_OTEL_EXPORTER_TRACES_TTL`、`HYPERDX_OTEL_EXPORTER_METRICS_TTL` 和 `HYPERDX_OTEL_EXPORTER_SESSIONS_TTL`，各自均在未设置时回退到现有的 `HYPERDX_OTEL_EXPORTER_TABLES_TTL`，从而按信号独立配置数据保留期（例如将日志和 Trace 保留 6 个月，而指标保留 30 天）。
 
-当“HYPERDX_OTEL_EXPORTER_RECONCILE_TABLE_TTL=true”时，迁移工具还会将配置的 TTL 应用于已存在的表（“ALTER TABLE ... MODIFY TTL”），并进行差异保护，以便仅更改保留实际上不同的表。以前，更改的 TTL 仅影响新创建的表。 Extending a retention uses `materialize_ttl_after_modify=1` so data already on disk is kept for the new (longer) period; shrinking uses `=0` so a startup reconcile never triggers a bulk delete (existing parts age out under their old TTL).仅重写简单的“&lt;锚点&gt; + &lt;一个固定长度间隔&gt;”保留：报告复合策略（“TO VOLUME”/“TO DISK”分层、“RECOMPRESS”、“GROUP BY”汇总、多个规则）和日历单位保留（月/季度/年）并保持不变。默认关闭。实现 hyperdxio/hyperdx#1311。
+  当设置 `HYPERDX_OTEL_EXPORTER_RECONCILE_TABLE_TTL=true` 时，迁移工具也会将配置的 TTL 应用到已存在的表（`ALTER TABLE ... MODIFY TTL`），并通过差异检查确保仅变更保留期实际发生变化的表。此前修改 TTL 仅对新建表生效。延长保留期时使用 `materialize_ttl_after_modify=1`，使已在磁盘上的数据按新的更长周期保留；缩短保留期时使用 `=0`，避免启动对账触发大规模批量删除（现有数据片段按旧 TTL 自然过期）。仅对简单的 `<anchor> + <one fixed-length interval>` 保留规则执行改写：复合策略（`TO VOLUME`/`TO DISK` 分层、`RECOMPRESS`、`GROUP BY` Rollup 或多条规则）以及日历单位保留期（月/季/年）会上报并保持原样。该功能默认关闭。实现 hyperdxio/hyperdx#1311。
 
-### 补丁更改
+### 补丁变更
 
-
-
-- d205a776：允许配置 ClickHouse 导出器请求超时
- OpAMP 管理的收集器和独立收集器中的“HYPERDX_OTEL_EXPORTER_TIMEOUT”
- 模式。默认保留 5 秒。
+- d205a776：允许在 OpAMP 托管和独立采集器两种模式下通过 `HYPERDX_OTEL_EXPORTER_TIMEOUT` 配置 ClickHouse 导出器请求超时时间。默认值保持为 5 秒。
 
 ## @hyperdx/common-utils@0.27.0
 
-### 小改动
+### 次要版本变更
 
-- be26530f：添加复数警报通知通道模式：“zAlertChannels”（1-10 个条目）、“MAX_ALERT_CHANNELS”和共享“channel”/“channels”跨字段验证器，领先于 API 中的多通道警报支持。
-- b1d8dc14：公式现在适用于日志和跟踪源，而不仅仅是指标。事件源上的时间序列、表格和数字图表可以通过字母引用算术表达式（例如“A / B * 100”）定义派生序列，并使用以前仅在指标源上提供的相同编辑器控件（添加公式、系列字母徽章、显示输入序列）。事件公式内联编译到图表的单扫描 SELECT 中（无每系列查询扇出），具有与现有事件比率切换相同的缺失数据语义。
-- dc29d57f：现在每个保留或接受图表配置的 API 表面都支持图表公式。外部仪表板 API v2 和 MCP `save_dashboard` / `patch_dashboard` 工具接受 `formulas`（对图块的选择项进行字母引用算术，例如 `A / (A + B) * 100`）和在线、堆叠条形图、表格和数字构建器图块上的 `showOperandSeries`，通过 GET/PUT 往返它们，并验证写入时的表达式 - 未知系列引用，格式错误的语法、将公式与“asRatio”组合、数字图块上的多个公式以及无法使用公式的源类型（度量、对数或跟踪以外的任何内容）上的公式都将被拒绝，并出现可操作的错误。 MCP“query_tile”计算指标和日志/跟踪事件图块的公式列，查询指南提示记录了该功能，OpenAPI 规范包括新的“Formula”架构。 CLI 的仪表板图块管道现在将其数字/表配置转换委托给共享的 common-utils 实现，因此公式图块以与 Web 相同的操作数隐藏行为进行渲染。
-- 3ecf73c2：在组合的多系列指标查询中渲染指标公式（构建器图表配置上的“公式”）。像“A / (A + B + C) * 100”这样的字母引用表达式会编译成在转置的每系列列上的最终 SELECT 投影，并具有比率一致的缺失数据语义：缺失的操作数计为 0，而零或缺失的除法分母会产生 NULL（呈现的间隙）。 `showOperandSeries: false` 仅发出公式列。适用于分组和未分组的折线图、表格和数字图表以及带有公式的单系列图表，现在可通过组合查询路径进行路由。
-- 3ecf73c2：“转换为 SQL”现在支持多系列、比率和公式指标图表。组合的 UNION ALL + 枢轴查询作为基于宏的原始 SQL 模板发出，每个系列分支带有一个 `$__sourceTable(&lt;metricType&gt;)` 宏，而不是返回“无法自动转换”错误。非时间序列指标图表仍然不受支持，与现有的单系列限制相匹配。
+- be26530f：新增多通道告警通知 Schema：`zAlertChannels`（1–10 项）、`MAX_ALERT_CHANNELS`，以及共享的 `channel`/`channels` 跨字段校验器，为 API 的多通道告警支持做准备。
+- b1d8dc14：图表公式现已支持日志和 Trace 数据源，而不仅限于指标。事件数据源上的时序图、表格图和数值图可通过字母引用的算术表达式（例如 `A / B * 100`）定义派生系列，并提供与指标数据源一致的编辑器控件（Add Formula、系列字母徽章、Show input series）。事件公式会内联编译到图表的单次扫描 SELECT 中——不会触发按系列的查询扇出——并与现有事件比率开关保持相同的缺失数据语义。
+- dc29d57f：图表公式现已在所有持久化或接收图表配置的 API 接口上全面支持。External Dashboards API v2 以及 MCP 的 `save_dashboard` / `patch_dashboard` 工具现已接受折线、堆叠柱状、表格和数值构建器磁贴上的 `formulas`（基于磁贴选择项的字母引用算术表达式，如 `A / (A + B) * 100`）和 `showOperandSeries`，可通过 GET/PUT 完整往返，并在写入时校验表达式——未知系列引用、语法错误、将公式与 `asRatio` 混用、在数值磁贴上配置多个公式以及在不支持公式的数据源类型（指标、日志、Trace 之外的类型）上使用公式均会被拒绝并给出可操作的错误信息。MCP `query_tile` 可为指标与日志/Trace 事件磁贴计算公式列，query-guide Prompt 已补充相关说明，OpenAPI 规范亦加入新的 `Formula` Schema。CLI 的仪表盘磁贴管道现已将其数值/表格配置转换委托给 `@hyperdx/common-utils` 的共享实现，确保公式磁贴的操作数隐藏行为与 Web 端完全一致。
+- 3ecf73c2：在组合多系列指标查询中渲染指标公式（构建器图表配置中的 `formulas`）。诸如 `A / (A + B + C) * 100` 的字母引用表达式会编译进透视后逐系列列之上的最终 SELECT 投影，并采用与比率一致的缺失数据语义：缺失的操作数计为 0，而除数为 0 或缺失时返回 NULL（在图表中渲染为断点）。`showOperandSeries: false` 仅输出公式列。支持分组与未分组的折线图、表格图和数值图，包含公式的单系列图表现在也路由至组合查询路径。
+- 3ecf73c2：“Convert to SQL”现已支持多系列、比率和公式指标图表。组合后的 `UNION ALL` + 透视查询会导出为基于宏的原始 SQL 模板（每个系列分支包含一个 `$__sourceTable(<metricType>)` 宏），不再返回“cannot be auto-converted”错误。非时序指标图表仍保持不支持，与现有单系列限制一致。
 
-### 补丁更改
+### 补丁变更
 
+- c349a5dd：多系列指标图表上的 `HAVING`、`ORDER BY` 和 `LIMIT` 现已作用于最终联结结果，不再泄漏到各个单系列分支中。它们引用图表的输出列——操作数别名、公式名称/别名、比率列、分组列及时间桶——因此类似 `"err rate" > 0.5` 的 `HAVING` 会筛选联结后的行，`ORDER BY` 真正对结果排序（此前仅应用于各分支随后被联结丢弃），而 `LIMIT`/`OFFSET` 则在所有系列间对一致的分组集合分页。
+- 68d2ed20：功能：支持存在依赖关系的变量值查询。
+- 2eedfb26：功能：在图表构建器磁贴中支持替换仪表盘变量。
+- 1ce61c0c：功能：展开嵌套在宏参数中的仪表盘变量与宏。
+- 43f68566：支持直接在告警详情页编辑和删除告警。“Edit alert”操作会打开模态框用于修改告警阈值、评估间隔、计划周期、分组条件（已保存搜索告警）、通知 Webhook 与备注；“Delete”操作（带确认）可删除告警并返回告警列表。告警 API 响应现在包含通知通道的 Webhook ID 以及告警的名称/消息模板，使编辑操作能够完整往返保留这些字段。
+- 40ec0858：功能：为外部仪表盘 API 添加仪表盘变量属性。
+- b0b13806：将告警触发/恢复图表标记与实际评估的数据对齐：标记现在绘制于最新评估时间桶的起始点（与评估历史表及绘制的数据点一致），而非原先向右偏移一个桶的评估执行时刻。
+- a94d6da8：修复筛选器侧栏候选值在查询代理后消失的问题。批量分面值查询（KV Rollup 与 Map 文本索引查找）此前为每个键绑定一个查询参数；当键数量达到约 100 个时超出 ClickHouse Web 客户端的 URL 参数上限，请求会被静默升级为代理网关可能拒绝的 `multipart/form-data` 正文——导致所有 LowCardinality 列和 Map 属性筛选器在没有任何报错的情况下消失。现改为将键内联为经 SQL 转义的字面量，使查询以恒定参数数量通过 POST 正文发送。同时修复了一处运算符优先级 Bug，该 Bug 此前导致 KV Rollup 时间筛选（及 `notEmpty` 保护）仅作用于最后一个 OR 分支。
+- 8be68100：修复复杂表达式导致仪表盘筛选器选中状态失效的问题。筛选器解析器（与搜索页共用）现在除引号深度外还会跟踪括号深度，因此诸如 `if(SeverityText = 'error' OR SeverityText = 'fatal', 'Errors', 'Non-errors')` 或 `if(SeverityText IN ('error', 'fatal'), 'Errors', 'Non-errors')` 等表达式筛选器存储的选中状态能够被正确解析，不再被丢弃或在嵌套运算符/关键字处被错误拆分。
+- c592207b：修复 MCP 工具 Schema 被严格遵循 JSON Schema draft 2020-12 的客户端拒绝的问题。数值磁贴 `colorRules` 的 `between` 规则将 `value` 声明为 Zod 元组，而 `zod-to-json-schema` 会将其输出为 draft-07 的元组形式（`items: [ ... ]`）。draft 2020-12 要求 `items` 必须是单个 Schema 而非数组，因此 `clickstack_save_dashboard` 和 `clickstack_patch_dashboard` 校验失败——将 MCP 工具 Schema 直接转发给大模型提供方（例如 Anthropic API）的客户端会因 `tools.N.custom.input_schema: JSON schema is invalid` 拒绝整个工具列表，导致 MCP 服务器不可用。`value` 现改为固定长度数组，校验逻辑相同且序列化为同样的 `[min, max]` 传输格式。新增自动化测试针对 2020-12 元 Schema 校验每个 MCP 工具的输入 Schema 以防回归。
+- 9c7742fa：修复混合浮点与整数聚合的多系列指标图表（例如直方图分位数 + 直方图计数）报错“No value columns found in result column metadata”的问题。组合后的 `UNION ALL` 查询现在将所有系列值归一化为 `Float64`，使合并后的列类型保持确定性，而不再因 ClickHouse 服务器的 `use_variant_as_common_type` 设置不同而报错 `NO_COMMON_TYPE` 或生成 `Variant(Float64, Int64)` 列。作为防御层，全数值型的 `Variant(...)` 结果列（例如来自原始 SQL 图表）现在也会被识别为数值列。
+- 7294944a：修复：通过可注入日志器路由单次查询的 SQL 调试日志 (#2416)
 
+  `BaseClickhouseClient` 此前在每次 ClickHouse 查询时都会绕过 pino 日志器、无条件将原始 SQL 输出到控制台，导致 API 日志被大量查询刷屏。
 
-- c349a5dd：多系列指标图表上的 HAVING、ORDER BY 和 LIMIT 现在适用于最终连接结果，而不是泄漏到每个系列分支中。它们引用图表的输出列——操作数别名、公式名称/别名、比率列、分组依据列和时间段——因此像“错误率> 0.5”这样的 HAVING 会过滤连接的行，ORDER BY 实际上对结果进行排序（以前它是按分支应用的，然后被连接丢弃），LIMIT/OFFSET 对所有系列中的一个一致的组集进行分页。
-- 68d2ed20：壮举：支持因变量值查询
-- 2eedfb26：壮举：替换图表生成器图块中的仪表板变量
-- 1ce61c0c：功能：扩展仪表板变量和嵌套在宏参数中的宏
-- 43f68566：允许直接从警报详细信息页面编辑和删除警报。安
- “编辑警报”操作打开一个用于更改警报阈值的模式，
- 评估间隔、时间表、分组依据（已保存搜索警报）、通知
- webhook、注释和删除操作（需要确认）会删除警报
- 并返回警报列表。警报 API 响应现在包括
- 通知通道的 webhook id 和警报的名称/消息模板
- 编辑往返这些字段。
-- 40ec0858：壮举：将仪表板变量属性添加到外部仪表板 API
-- b0b13806：将警报触发/恢复图表标记与评估的数据对齐：标记现在绘制在最新评估存储桶的开头（匹配评估历史记录表和绘制的数据点），而不是在评估时间（位于右侧一个存储桶）。
-- a94d6da8：修复过滤器侧边栏值在查询代理后面消失的问题。批量面值
- 查询（KV汇总和地图文本索引查找）先前绑定一个查询
- 每个键的参数；大约有 100 个键，这超出了 ClickHouse Web 客户端的 URL
- 参数预算，默默地将请求提升到多部分/表单数据主体
- 代理网关可以拒绝 - 每个 LowCardinality 列和映射属性
- 然后过滤器消失，没有错误。键现在内联为 SQL 转义
- 文字，因此查询使用具有常量参数计数的 POST 正文。还有
- 修复了应用 KV 汇总时间过滤器的运算符优先级错误（以及
- notEmpty Guard）仅到最后一个 OR 分支。
-- 8be68100：修复仪表板过滤器选择状态在复杂表达式上的破坏。的
- 过滤器解析器（与搜索页面共享）现在跟踪括号深度
- 除了报价深度之外，还为基于表达式的过滤器存储了选择，例如
- 如 `if(SeverityText = '错误' OR SeverityText = '致命', '错误', '非错误')`
- 或 `if(SeverityText IN ('error', 'fatal'), 'Errors', 'Non-errors')` 被解析
- 正确地而不是在嵌套的运算符/关键字上被删除或分割
- 的表达。
-- c592207b：修复 MCP 工具架构被严格的 JSON 架构草案 2020-12 客户端拒绝的问题。 number-tile `colorRules` Between` 规则将其 `value` 声明为 Zod 元组，`zod-to-json-schema` 以 Draft-07 元组形式呈现 (`items: [ ... ]`)。 2020-12 草案要求“items”是架构而不是数组，因此“clickstack_save_dashboard”和“clickstack_patch_dashboard”验证失败 - 并且将 MCP 工具架构直接转发给 LLM 提供者（例如 Anthropic API）的客户端拒绝了整个工具列表，并显示“tools.N.custom.input_schema：JSON 架构无效”，从而使 MCP 服务器无法使用。 “value”现在是一个固定长度的数组，它进行相同的验证并序列化为相同的“[min, max]”有线格式。一项新测试根据 2020-12 元模式验证每个 MCP 工具的输入模式，因此不会出现倒退。
-- 9c7742fa：修复混合浮点和整数聚合的多系列指标图表（例如直方图分位数 + 直方图计数）失败并显示“在结果列元数据中找不到值列”。组合的 UNION ALL 查询现在将每个系列值标准化为 Float64，因此合并的列类型是确定性的，而不是因 NO_COMMON_TYPE 出错或根据 ClickHouse 服务器的 `use_variant_as_common_type` 设置生成 Variant(Float64, Int64) 列。作为防御层，全数字“Variant(...)”结果列（例如来自原始 SQL 图表）现在也被分类为数字。
-- 7294944a：修复：通过可注入记录器路由每个查询的 SQL 调试日志记录 (#2416)
+  查询日志现改为通过 `ClickhouseClientOptions` 上可选的按客户端 `customLogger` 以 `debug` 级别记录；未传入日志器时保持静默。API 会注入基于 pino 的日志器，使查询日志遵循现有的 `HYPERDX_LOG_LEVEL` 配置而不再写入 `console.debug`。浏览器客户端默认使用控制台日志器，将 SQL 格式化为单个多行代码块输出，确保所有构建版本中开发工具内的 SQL 日志都清晰可读，而不再挤成一长行。
 
- `BaseClickhouseClient` 在每个 ClickHouse 查询上将原始 SQL 转储到控制台，
- 无条件地在 pino 记录器之外，用查询垃圾邮件淹没 API 日志。
+  API 的默认日志级别现改为 `info`（此前为 `debug`），因此除非显式设置 `HYPERDX_LOG_LEVEL=debug`，生产环境不会输出 SQL 日志。开发与 CI 环境文件已显式指定级别，不受影响。该默认值现在也适用于 `HYPERDX_LOG_LEVEL` 被设为空字符串的场景——当环境变量未设置时 Docker Compose 会传入空值，此前会导致 pino 启动时抛出异常。
 
-
-
- 查询日志记录现在通过可选的每个客户端“customLogger”
- “ClickhouseClientOptions”，在“debug”处记录，并且在没有记录器时保持沉默
- 通过了。该 API 注入了一个由 pino 支持的记录器，因此查询日志记录遵循
- 现有的“HYPERDX_LOG_LEVEL”设置，而不是写入“console.debug”。的
- 浏览器客户端默认使用控制台记录器，它将 SQL 漂亮地打印为
- 单个多行块，因此查询 SQL 在 devtools 中保持可见和可读
- 所有构建而不是包装成一长行。 
-
-API 的日志级别现在默认为“info”（之前为“debug”），因此 SQL 日志记录为
- 除非设置了“HYPERDX_LOG_LEVEL=debug”，否则在生产中保持沉默。开发和 CI 环境
- 文件已经明确固定其级别并且不受影响。默认也
- 现在当“HYPERDX_LOG_LEVEL”设置但为空时适用 - 这就是 Compose 的内容
- 当变量在环境中未设置时通过，并且先前使
- pino 在启动时抛出。
-
-- e153f46d: Number charts on metric formula configs always hide their operand series: `convertToNumberChartConfig` forces `showOperandSeries: false` when formulas are present, so the number tile renders the formula column rather than the first raw operand — regardless of the tile's "Show input series" setting on other display types or when a formula chart is switched to the Number display type.
-- 9f640a61：在团队设置 → API 和代理中为个人 API 访问密钥添加轮换操作。以前，个人访问密钥（外部 API v2 和 MCP 服务器的不记名令牌）在创建帐户时生成一次，并且永远无法更改，因此泄漏的密钥只能通过删除用户来修复。轮换会立即撤销之前的密钥，因此 MCP/AI 代理配置、外部 API v2 客户端、Terraform/IaC 提供程序以及使用旧密钥的 CI 脚本必须使用新密钥进行更新。浏览器会话不受影响。
-- ea127077: Apply the Map KV text-index rewrite (`Map['k'] = 'v'` → `has(ItemsCol, concat('k', '=', 'v'))`, enabling ClickHouse's direct-read optimization) to SQL predicates in the top-level `where` (search box, saved searches, alerts) and to SQL `aggCondition`s copied into the WHERE clause — previously仅重写了“sql”类型的“filters[]”条目
+- e153f46d：指标公式配置下的数值图表始终隐藏其操作数系列：存在公式时 `convertToNumberChartConfig` 会强制设置 `showOperandSeries: false`，确保数值磁贴渲染公式列而非第一个原始操作数——无论磁贴在其他展示类型上的“Show input series”设置如何，也无论何时将公式图表切换为数值展示类型。
+- 9f640a61：在“团队设置 → API & Agents”中为个人 API 访问密钥新增“Rotate（轮换）”操作。此前个人访问密钥——用于外部 API v2 和 MCP 服务器的 Bearer 令牌——在创建账号时一次性生成且永不可更改，密钥泄漏时只能通过删除用户来补救。轮换会立即撤销旧密钥，因此使用旧密钥的 MCP / AI Agent 配置、外部 API v2 客户端、Terraform / IaC Provider 和 CI 脚本均须更新为新密钥。浏览器会话不受影响。
+- ea127077：将 Map KV 文本索引重写（`Map['k'] = 'v'` → `has(ItemsCol, concat('k', '=', 'v'))`，以启用 ClickHouse 的直接读取优化）应用至顶层 `where`（搜索框、已保存搜索、告警）中的 SQL 谓词，以及复制到 WHERE 子句中的 SQL `aggCondition`——此前仅对 `sql` 类型的 `filters[]` 条目执行该重写。
 
 ## @hyperdx/api@2.36.0
 
-### 小改动
+### 次要版本变更
 
-- 8723d7af: Alerts can be configured with multiple notification channels (up to 10 webhooks) via the new `channels` field on the v2 external API, internal API, and the MCP `clickstack_save_alert` tool.传统的单一“通道”字段仍然在输入中被接受并反映在响应中，因此现有集成保持不变。 
+- 8723d7af：告警现可通过 External API v2、内部 API 和 MCP `clickstack_save_alert` 工具的新增 `channels` 字段配置多个通知通道（最多 10 个 Webhook）。旧版单数 `channel` 字段仍支持输入并在响应中镜像返回，现有集成无需修改即可继续运行。
 
-请注意，警报更新是完全替换，而不是合并。 A client that sends only the legacy `channel` field when updating an alert that has several channels will reduce it to that one channel — fetch the alert and resend the complete `channels` array to preserve them.
+  请注意，告警更新采用整量替换而非合并。客户端若在更新已配置多个通道的告警时仅发送旧版 `channel` 字段，会将该告警缩减为仅剩这一个通道——请先拉取告警并重新发送完整的 `channels` 数组以保留全部通道。
 
+- a4b2ad00：API 现已支持在启动时 MongoDB 不可达的情况下自动恢复，并暴露感知 MongoDB 状态的就绪端点。此前首次连接失败后不会重试：进程继续监听端口而所有依赖 MongoDB 的请求全部超时，`/health` 却仍返回 200，导致 Kubernetes 无限期将 Pod 标记为 Ready——进而引发 OpAMP 500 错误和采集器崩溃循环。首次连接现在采用有上限的指数退避持续重试直至成功，且 API 与 OpAMP 服务器均新增 `GET /ready` 端点，仅在 MongoDB 已连接时返回成功，否则返回 503（请将 Kubernetes readiness probe 指向该端点；`/health` 继续作为纯存活检查）。
+- dc29d57f：图表公式现已在所有持久化或接收图表配置的 API 接口上全面支持。External Dashboards API v2 以及 MCP 的 `save_dashboard` / `patch_dashboard` 工具现已接受折线、堆叠柱状、表格和数值构建器磁贴上的 `formulas`（基于磁贴选择项的字母引用算术表达式，如 `A / (A + B) * 100`）和 `showOperandSeries`，可通过 GET/PUT 完整往返，并在写入时校验表达式——未知系列引用、语法错误、将公式与 `asRatio` 混用、在数值磁贴上配置多个公式以及在不支持公式的数据源类型（指标、日志、Trace 之外的类型）上使用公式均会被拒绝并给出可操作的错误信息。MCP `query_tile` 可为指标与日志/Trace 事件磁贴计算公式列，query-guide Prompt 已补充相关说明，OpenAPI 规范亦加入新的 `Formula` Schema。CLI 的仪表盘磁贴管道现已将其数值/表格配置转换委托给 `@hyperdx/common-utils` 的共享实现，确保公式磁贴的操作数隐藏行为与 Web 端完全一致。
 
+### 补丁变更
 
-- a4b2ad00：API 现在从启动时无法访问的 MongoDB 恢复，并公开 Mongo 感知的就绪端点。以前，失败的初始连接从未重试：当每个 Mongo 支持的请求超时时，进程会继续监听，“/health”报告 200，并且 Kubernetes 无限期地保持 Pod 就绪 — 级联到 OpAMP 500 和崩溃循环收集器中。现在使用上限指数退避重试初始连接，直到成功为止，并且 API 和 OpAMP 服务器都公开“GET /ready”，除非连接 MongoDB，否则返回 503（将 Kubernetes 就绪探针指向它；“/health”仍然是纯粹的活动检查）。
-- dc29d57f：现在每个保留或接受图表配置的 API 表面都支持图表公式。外部仪表板 API v2 和 MCP `save_dashboard` / `patch_dashboard` 工具接受 `formulas`（对图块的选择项进行字母引用算术，例如 `A / (A + B) * 100`）和在线、堆叠条形图、表格和数字构建器图块上的 `showOperandSeries`，通过 GET/PUT 往返它们，并验证写入时的表达式 - 未知系列引用，格式错误的语法、将公式与“asRatio”组合、数字图块上的多个公式以及无法使用公式的源类型（度量、对数或跟踪以外的任何内容）上的公式都将被拒绝，并出现可操作的错误。 MCP“query_tile”计算指标和日志/跟踪事件图块的公式列，查询指南提示记录了该功能，OpenAPI 规范包括新的“Formula”架构。 CLI 的仪表板图块管道现在将其数字/表配置转换委托给共享的 common-utils 实现，因此公式图块以与 Web 相同的操作数隐藏行为进行渲染。
+- d205a776：允许在 OpAMP 托管和独立采集器两种模式下通过 `HYPERDX_OTEL_EXPORTER_TIMEOUT` 配置 ClickHouse 导出器请求超时时间。默认值保持为 5 秒。
+- 90da4097：在 `check-alerts` worker 中禁用 mongoose `autoIndex`，防止出现 `MongoExpiredSessionError`。
+- 43f68566：支持直接在告警详情页编辑和删除告警。“Edit alert”操作会打开模态框用于修改告警阈值、评估间隔、计划周期、分组条件（已保存搜索告警）、通知 Webhook 与备注；“Delete”操作（带确认）可删除告警并返回告警列表。告警 API 响应现在包含通知通道的 Webhook ID 以及告警的名称/消息模板，使编辑操作能够完整往返保留这些字段。
+- 40ec0858：功能：为外部仪表盘 API 添加仪表盘变量属性。
+- b0b13806：将告警触发/恢复图表标记与实际评估的数据对齐：标记现在绘制于最新评估时间桶的起始点（与评估历史表及绘制的数据点一致），而非原先向右偏移一个桶的评估执行时刻。
+- c592207b：修复 MCP 工具 Schema 被严格遵循 JSON Schema draft 2020-12 的客户端拒绝的问题。数值磁贴 `colorRules` 的 `between` 规则将 `value` 声明为 Zod 元组，而 `zod-to-json-schema` 会将其输出为 draft-07 的元组形式（`items: [ ... ]`）。draft 2020-12 要求 `items` 必须是单个 Schema 而非数组，因此 `clickstack_save_dashboard` 和 `clickstack_patch_dashboard` 校验失败——将 MCP 工具 Schema 直接转发给大模型提供方（例如 Anthropic API）的客户端会因 `tools.N.custom.input_schema: JSON schema is invalid` 拒绝整个工具列表，导致 MCP 服务器不可用。`value` 现改为固定长度数组，校验逻辑相同且序列化为同样的 `[min, max]` 传输格式。新增自动化测试针对 2020-12 元 Schema 校验每个 MCP 工具的输入 Schema 以防回归。
+- e153f46d：配置了公式的指标图表上的磁贴告警现在评估公式计算值，而非最后一个原始操作数系列：此前告警任务重建磁贴图表配置时会丢弃 `formulas`/`showOperandSeries`，导致公式磁贴上的告警拿原始操作数（如字节数）而非派生值与阈值比较。分组比率磁贴告警现在也会遵循 `ratioMode`（此前 `share_of_total` 被误按 `per_group` 评估）。
+- 7294944a：修复：通过可注入日志器路由单次查询的 SQL 调试日志 (#2416)
 
-### 补丁更改
+  `BaseClickhouseClient` 此前在每次 ClickHouse 查询时都会绕过 pino 日志器、无条件将原始 SQL 输出到控制台，导致 API 日志被大量查询刷屏。
 
-- d205a776：允许配置 ClickHouse 导出器请求超时
- OpAMP 管理的收集器和独立收集器中的“HYPERDX_OTEL_EXPORTER_TIMEOUT”
- 模式。默认保留 5 秒。
-- 90da4097：在检查警报工作人员中禁用 mongoose autoIndex 以防止 MongoExpiredSessionError
-- 43f68566：允许直接从警报详细信息页面编辑和删除警报。安
- “编辑警报”操作打开一个用于更改警报阈值的模式，
- 评估间隔、时间表、分组依据（已保存搜索警报）、通知
- webhook、注释和删除操作（需要确认）会删除警报
- 并返回警报列表。警报 API 响应现在包括
- 通知通道的 webhook id 和警报的名称/消息模板
- 编辑往返这些字段。
-- 40ec0858：壮举：将仪表板变量属性添加到外部仪表板 API
-- b0b13806：将警报触发/恢复图表标记与评估的数据对齐：标记现在绘制在最新评估存储桶的开头（匹配评估历史记录表和绘制的数据点），而不是在评估时间（位于右侧一个存储桶）。
-- c592207b：修复 MCP 工具架构被严格的 JSON 架构草案 2020-12 客户端拒绝的问题。 number-tile `colorRules` Between` 规则将其 `value` 声明为 Zod 元组，`zod-to-json-schema` 以 Draft-07 元组形式呈现 (`items: [ ... ]`)。 2020-12 草案要求“items”是架构而不是数组，因此“clickstack_save_dashboard”和“clickstack_patch_dashboard”验证失败 - 并且将 MCP 工具架构直接转发给 LLM 提供者（例如 Anthropic API）的客户端拒绝了整个工具列表，并显示“tools.N.custom.input_schema：JSON 架构无效”，从而使 MCP 服务器无法使用。 “value”现在是一个固定长度的数组，它进行相同的验证并序列化为相同的“[min, max]”有线格式。一项新测试根据 2020-12 元模式验证每个 MCP 工具的输入模式，因此不会出现倒退。
-- e153f46d：带有公式的指标图表上的平铺警报现在评估公式值，而不是最后一个原始操作数系列：警报任务之前在重建平铺图表配置时删除了“公式”/“showOperandSeries”，因此公式平铺上的警报将阈值与原始操作数（例如字节）而不是派生值进行比较。分组比率图块警报现在也支持“ratioMode”（“share_of_total”之前评估为“per_group”）。
-- 7294944a：修复：通过可注入记录器路由每个查询的 SQL 调试日志记录 (#2416)
+  查询日志现改为通过 `ClickhouseClientOptions` 上可选的按客户端 `customLogger` 以 `debug` 级别记录；未传入日志器时保持静默。API 会注入基于 pino 的日志器，使查询日志遵循现有的 `HYPERDX_LOG_LEVEL` 配置而不再写入 `console.debug`。浏览器客户端默认使用控制台日志器，将 SQL 格式化为单个多行代码块输出，确保所有构建版本中开发工具内的 SQL 日志都清晰可读，而不再挤成一长行。
 
- `BaseClickhouseClient` 在每个 ClickHouse 查询上将原始 SQL 转储到控制台，
- 无条件地在 pino 记录器之外，用查询垃圾邮件淹没 API 日志。
+  API 的默认日志级别现改为 `info`（此前为 `debug`），因此除非显式设置 `HYPERDX_LOG_LEVEL=debug`，生产环境不会输出 SQL 日志。开发与 CI 环境文件已显式指定级别，不受影响。该默认值现在也适用于 `HYPERDX_LOG_LEVEL` 被设为空字符串的场景——当环境变量未设置时 Docker Compose 会传入空值，此前会导致 pino 启动时抛出异常。
 
-
-
- 查询日志记录现在通过可选的每个客户端“customLogger”
- “ClickhouseClientOptions”，在“debug”处记录，并且在没有记录器时保持沉默
- 通过了。该 API 注入了一个由 pino 支持的记录器，因此查询日志记录遵循
- 现有的“HYPERDX_LOG_LEVEL”设置，而不是写入“console.debug”。的
- 浏览器客户端默认使用控制台记录器，它将 SQL 漂亮地打印为
- 单个多行块，因此查询 SQL 在 devtools 中保持可见和可读
- 所有构建而不是包装成一长行。 
-
-API 的日志级别现在默认为“info”（之前为“debug”），因此 SQL 日志记录为
- 除非设置了“HYPERDX_LOG_LEVEL=debug”，否则在生产中保持沉默。开发和 CI 环境
- 文件已经明确固定其级别并且不受影响。默认也
- 现在当“HYPERDX_LOG_LEVEL”设置但为空时适用 - 这就是 Compose 的内容
- 当变量在环境中未设置时通过，并且先前使
- pino 在启动时抛出。
-
-- e60a7d30：修复：在失败的 MCP 工具调用上填充范围 StatusMessage，以便错误文本在跟踪中可见
-- 9f640a61：在团队设置 → API 和代理中为个人 API 访问密钥添加轮换操作。以前，个人访问密钥（外部 API v2 和 MCP 服务器的不记名令牌）在创建帐户时生成一次，并且永远无法更改，因此泄漏的密钥只能通过删除用户来修复。轮换会立即撤销之前的密钥，因此 MCP/AI 代理配置、外部 API v2 客户端、Terraform/IaC 提供程序以及使用旧密钥的 CI 脚本必须使用新密钥进行更新。浏览器会话不受影响。
-- 08e5b62f：停止外部仪表板 API 返回聚合无法携带的聚合参数：分位数聚合留下的“level”，或计数留下的“valueExpression”。渲染时两者都会被忽略，但输入模式会拒绝它们，因此无法将 GET 主体放回，并且将仪表板导入 Terraform 失败，并显示“Level can only be used with quantile Aggregation function”。
-- 更新了依赖项 [be26530f]
-- 更新了依赖项 [c349a5dd]
-- 更新了依赖项 [68d2ed20]
-- 更新了依赖项 [2eedfb26]
-- 更新了依赖项 [1ce61c0c]
-- 更新了依赖项 [43f68566]
-- 更新了依赖项 [b1d8dc14]
-- 更新了依赖项 [40ec0858]
-- 更新了依赖项 [b0b13806]
-- 更新了依赖项 [a94d6da8]
-- 更新了依赖项 [8be68100]
-- 更新了依赖项 [c592207b]
-- 更新了依赖项 [9c7742fa]
-- 更新了依赖项 [dc29d57f]
-- 更新了依赖项 [7294944a]
-- 更新了依赖项 [3ecf73c2]
-- 更新了依赖项 [3ecf73c2]
-- 更新了依赖项 [e153f46d]
-- 更新了依赖项 [9f640a61]
-- 更新了依赖项 [ea127077]
- - @hyperdx/common-utils@0.27.0
-
+- e60a7d30：修复：在 MCP 工具调用失败时填充 Span 的 `StatusMessage`，使错误文本在 Trace 中可见。
+- 9f640a61：在“团队设置 → API & Agents”中为个人 API 访问密钥新增“Rotate（轮换）”操作。此前个人访问密钥——用于外部 API v2 和 MCP 服务器的 Bearer 令牌——在创建账号时一次性生成且永不可更改，密钥泄漏时只能通过删除用户来补救。轮换会立即撤销旧密钥，因此使用旧密钥的 MCP / AI Agent 配置、外部 API v2 客户端、Terraform / IaC Provider 和 CI 脚本均须更新为新密钥。浏览器会话不受影响。
+- 08e5b62f：外部仪表盘 API 不再返回与聚合类型不兼容的残留聚合参数：例如分位数聚合遗留的 `level`，或计数聚合遗留的 `valueExpression`。渲染时会忽略这些字段，但输入 Schema 会拒绝它们，此前导致 GET 响应体无法直接 PUT 回写，且导入仪表盘至 Terraform 时报错“Level can only be used with quantile aggregation function”。
+- 更新依赖 [be26530f]
+- 更新依赖 [c349a5dd]
+- 更新依赖 [68d2ed20]
+- 更新依赖 [2eedfb26]
+- 更新依赖 [1ce61c0c]
+- 更新依赖 [43f68566]
+- 更新依赖 [b1d8dc14]
+- 更新依赖 [40ec0858]
+- 更新依赖 [b0b13806]
+- 更新依赖 [a94d6da8]
+- 更新依赖 [8be68100]
+- 更新依赖 [c592207b]
+- 更新依赖 [9c7742fa]
+- 更新依赖 [dc29d57f]
+- 更新依赖 [7294944a]
+- 更新依赖 [3ecf73c2]
+- 更新依赖 [3ecf73c2]
+- 更新依赖 [e153f46d]
+- 更新依赖 [9f640a61]
+- 更新依赖 [ea127077]
+  - @hyperdx/common-utils@0.27.0

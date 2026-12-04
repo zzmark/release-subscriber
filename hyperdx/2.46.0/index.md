@@ -18,7 +18,7 @@ HyperDX 2.46.0 支持从事件模式纳入或排除匹配事件，并新增可�
 
 ## Breaking Change
 
-- 自定义 OpAMP supervisor 配置需移除 `reports_remote_config`，现由 `accepts_remote_config` 涵盖其用途。Collector 默认使用稳定版 Kubernetes 属性名，包括 `label.*`、`annotation.*` 和 `container.image.tags`。依赖旧属性名的查询迁移期间，可使用原始 Changelog 中的 feature gate 同时输出两套名称。
+- 自定义 OpAMP supervisor 配置需移除 `reports_remote_config`，现由 `accepts_remote_config` 涵盖其用途。采集器默认使用稳定版 Kubernetes 属性名，包括 `label.*`、`annotation.*` 和 `container.image.tags`。依赖旧属性名的查询迁移期间，可使用原始 Changelog 中的 feature gate 同时输出两套名称。
 - 直接调用 `goose` 的自定义入口点需改用 `migrate`，并沿用原 schema 目录。
 - 调用 MCP 工具 `clickstack_trace_top_time_consuming_operations` 的客户端需改用 `clickstack_trace_top_time_consuming_ops`。
 
