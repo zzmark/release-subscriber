@@ -32,5 +32,6 @@ features:
 | HyperDX | 2.47.0 | [查看](./hyperdx/) |
 | ClickHouse | 26.10 | [查看](./clickhouse/) |
 | Gitea | 28.4.0 | [查看](./gitea/) |
+| Metabase | 65.8 | [查看](./metabase/) |
 | Gitea Runner | 6.1.0 | [查看](./gitea-runner/) |
 | Chrome | 159 | [查看](./chrome/) |

@@ -96,6 +96,7 @@ export default defineConfig({
       { text: 'HyperDX', link: '/hyperdx/' },
       { text: 'ClickHouse', link: '/clickhouse/' },
       { text: 'Gitea', link: '/gitea/' },
+      { text: 'Metabase', link: '/metabase/' },
       { text: 'Gitea Runner', link: '/gitea-runner/' },
       { text: 'Chrome', link: '/chrome/' },
       { text: 'GitHub', link: repository }
@@ -124,6 +125,10 @@ export default defineConfig({
       '/gitea/': [
         { text: 'Gitea', link: '/gitea/' },
         ...releaseItems('gitea')
+      ],
+      '/metabase/': [
+        { text: 'Metabase', link: '/metabase/' },
+        ...releaseItems('metabase')
       ],
       '/gitea-runner/': [
         { text: 'Gitea Runner', link: '/gitea-runner/' },

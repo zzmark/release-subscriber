@@ -52,7 +52,7 @@ def candidates(config, entries, existing):
     rules = config["selection"]
     minimum = tuple(map(int, rules["minimum_version"].split(".")))
     unit = config["processing"]["release_unit"]
-    prefix = {"app": "@hyperdx/app@", "github_release": "v?"}[unit]
+    prefix = {"app": "@hyperdx/app@", "github_release": "v?", "metabase_release": "v[01]\\."}[unit]
     for release in entries:
         tag = release["tagName"]
         if release["isDraft"] and not rules["include_drafts"]:
@@ -63,6 +63,13 @@ def candidates(config, entries, existing):
             continue
         if unit == "app" and not tag.startswith(prefix):
             continue
+        if unit == "metabase_release":
+            # Both editions share a changelog. Compare the release train, not the edition digit.
+            major = re.match(r"v[01]\.(\d+)", tag)
+            if not major or int(major[1]) < minimum[0]:
+                continue
+            if not re.fullmatch(r"v[01]\.\d+\.\d+(?:\.\d+)?", tag):
+                continue
         match = re.fullmatch(prefix + r"(\d+(?:\.\d+){0,2})(-[\w.-]+)?", tag)
         if not match:
             # Surface unfamiliar tags for review without fetching any body.

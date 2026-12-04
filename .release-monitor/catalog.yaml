@@ -25,3 +25,6 @@ software:
   - slug: gitea
     status: active
     config: software/gitea.yaml
+  - slug: metabase
+    status: active
+    config: software/metabase.yaml

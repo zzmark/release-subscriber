@@ -1,0 +1,38 @@
+schema_version: 1
+
+software:
+  slug: metabase
+  display_name: Metabase
+  status: active
+  output_directory: metabase
+
+source:
+  type: github_release
+  repository: metabase/metabase
+  releases_url: https://github.com/metabase/metabase/releases
+  documentation_url: https://www.metabase.com/docs/latest/
+  changelog_url: https://www.metabase.com/changelog
+
+selection:
+  minimum_version: "61"
+  minimum_inclusive: true
+  include_drafts: false
+  include_prereleases: false
+
+processing:
+  release_unit: metabase_release
+  changelog_mode: extract_matching_official_website_section
+
+notes:
+  - GitHub Release 决定是否发布及 UTC 发布时间。0 表示开源版，1 表示商业版；比较版本前去掉渠道位。
+  - 目录沿用官网共享版本号（如 65.8），保留明确的数字修订位；下载标签中的 .x 不代表独立发布。
+  - 按版本精确匹配官网 Changelog 的章节并保留两个渠道的下载信息。
+
+history:
+  initial_backfill_status: completed
+  initial_backfill_cutoff_utc: "2026-12-04T06:38:50Z"
+  existing_versions_are_immutable: true
+
+theme:
+  strategy: pending
+  accent: null
