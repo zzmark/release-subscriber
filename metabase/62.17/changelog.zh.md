@@ -14,13 +14,13 @@
 - Docker 镜像： [`metabase/metabase-enterprise:v1.62.17.x`](https://hub.docker.com/r/metabase/metabase-enterprise/tags)
 - [下载 JAR](https://downloads.metabase.com/enterprise/v1.62.17.x/metabase.jar)
 
-## 版本说明 | 62.17
+## 发布说明 | 62.17
 
 本版重点加强 Metabase 的安全性。其中许多改动已经包含在此前仅以 JAR 和 Docker 镜像发布的小版本中。
 
-部分安全措施要求我们对 Metabase 做出不兼容变更。
+部分安全措施要求我们对 Metabase 做出破坏性变更。
 
-**不兼容变更**包括：
+**破坏性变更**包括：
 
 - 不再支持以未记入文档的方式调用 Metabase API，也不再支持前端并非严格需要的调用方式
   - 一项较显著的 API 变更是，`/api/card/{card-id}/query/{export-format}` 端点现在要求 `parameters` 数组内每个参数都有非空的 `id`。可从卡片参数数组条目取得该 ID：GET /api/card/{card-id} 返回的 parameters 数组中，每个条目均含 id（UUID）、slug 和 target，可将筛选器名称映射到 ID 后重复使用。
@@ -36,23 +36,23 @@
 
 ### 数据库
 
-- SQL Server：当报表时区不是 UTC 时，在 `datetimeoffset` 列上使用“今天”相对日期筛选器会返回错误的行 [#78612](https://github.com/metabase/metabase/issues/78612)
-- 新增 warehouse-allowed-hosts 设置，控制 Metabase 可以连接的网络 [#79181](https://github.com/metabase/metabase/pull/79181)
-- 大规模 Databricks 部署启用多个目录时，IN 元组比较拖慢字段同步，每个模式约需 3.5 分钟 [#79504](https://github.com/metabase/metabase/issues/79504)
-- 在没有模式的数据库（Mongo/MariaDB）上，/browse/databases/:id 会卡死并提示“Maximum update depth exceeded” [#73928](https://github.com/metabase/metabase/issues/73928)
-- BigQuery：查询长度超过 1 MB 时会直接显示底层数据库的技术错误，缺乏易懂的提示 [#79019](https://github.com/metabase/metabase/issues/79019)
+- SQL Server：修复当报表时区非 UTC 时，在 `datetimeoffset` 列上使用“今天”相对日期筛选器返回错误行的问题 [#78612](https://github.com/metabase/metabase/issues/78612)
+- 修复缺少连接网络限制控制的问题，新增 `warehouse-allowed-hosts` 设置以控制 Metabase 可连接的网络 [#79181](https://github.com/metabase/metabase/pull/79181)
+- 修复大规模 Databricks 部署启用多个目录时，因 IN 元组比较拖慢字段同步导致每个 Schema 耗时约 3.5 分钟的问题 [#79504](https://github.com/metabase/metabase/issues/79504)
+- 修复 Mongo、MariaDB 等无 Schema 层级的数据库访问 /browse/databases/:id 页面时卡死并提示“Maximum update depth exceeded”的问题 [#73928](https://github.com/metabase/metabase/issues/73928)
+- BigQuery：修复查询长度超过 1 MB 时直接暴露底层数据库技术错误而缺乏友好提示的问题 [#79019](https://github.com/metabase/metabase/issues/79019)
 
 ### 嵌入
 
-- 允许嵌入式应用将内容复制到剪贴板 [#80067](https://github.com/metabase/metabase/issues/80067)
-- 嵌入 SDK：在仪表板中调整表格列宽会导致卡片崩溃，并提示“Maximum update depth exceeded”（ResizeObserver 与 setState 构成循环） [#78557](https://github.com/metabase/metabase/issues/78557)
+- 修复嵌入式应用中无法将内容复制到剪贴板的问题 [#80067](https://github.com/metabase/metabase/issues/80067)
+- Embedding SDK：修复在仪表板中调整表格列宽导致卡片崩溃并提示“Maximum update depth exceeded”（ResizeObserver 与 setState 循环）的问题 [#78557](https://github.com/metabase/metabase/issues/78557)
 
 ### 运维
 
-- v1.63 的依赖回填任务会导致大型实例每小时因内存耗尽而崩溃 [#79362](https://github.com/metabase/metabase/issues/79362)
+- 修复 v1.63 依赖回填任务导致大型实例每小时因内存耗尽而崩溃的问题 [#79362](https://github.com/metabase/metabase/issues/79362)
 
 ### 查询
 
-- 查询超时后 Metabase 会显示含义不明的错误“query_processor.middleware.cache Error processing query: Assert failed: (some? %)” [#66655](https://github.com/metabase/metabase/issues/66655)
-- Customer RCLS 权限组的用户无法使用指标 [#76044](https://github.com/metabase/metabase/issues/76044)
-- 修复更新卡片后查询缓存停止提供缓存结果的问题。 [#78689](https://github.com/metabase/metabase/pull/78689)
+- 修复查询超时后 Metabase 显示不明确错误“query_processor.middleware.cache Error processing query: Assert failed: (some? %)”的问题 [#66655](https://github.com/metabase/metabase/issues/66655)
+- 修复 Customer RCLS 权限组的用户无法使用指标的问题 [#76044](https://github.com/metabase/metabase/issues/76044)
+- 修复更新卡片后查询缓存停止提供缓存结果的问题 [#78689](https://github.com/metabase/metabase/pull/78689)

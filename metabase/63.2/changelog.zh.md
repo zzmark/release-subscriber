@@ -18,9 +18,9 @@
 
 **嵌入**
 
-- 模块化嵌入：修复 CollectionBrowser 显示仪表板问题的情况（[#77905](https://github.com/metabase/metabase/issues/77905)）。
+- 模块化嵌入：修复 CollectionBrowser 显示仪表板问题的情况 ([#77905](https://github.com/metabase/metabase/issues/77905))
 
 **其他**
 
-- 修复使用自定义最小值和最大值时，色阶条件格式不再对超出范围的值使用端点颜色的问题（[#77957](https://github.com/metabase/metabase/issues/77957)）。
-- 修正不合适的升级促销提示（[#77822](https://github.com/metabase/metabase/issues/77822)）。
+- 修复使用自定义最小值和最大值时，色阶条件格式不再对超出范围的值使用端点颜色的问题 ([#77957](https://github.com/metabase/metabase/issues/77957))
+- 修复升级促销提示显示不当的问题 ([#77822](https://github.com/metabase/metabase/issues/77822))

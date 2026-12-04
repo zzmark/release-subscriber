@@ -37,21 +37,21 @@
 
 **管理**
 
-- 安全中心的测试通知被发送至无效地址 ([#73693](https://github.com/metabase/metabase/issues/73693))
-- AI 设置自动重新加载时闪烁并失去焦点 ([#73489](https://github.com/metabase/metabase/issues/73489))
+- 修复安全中心的测试通知被发送至无效地址的问题 ([#73693](https://github.com/metabase/metabase/issues/73693))
+- 修复 AI 设置自动重新加载时界面闪烁并失去焦点的问题 ([#73489](https://github.com/metabase/metabase/issues/73489))
 
 **嵌入**
 
-- 前端错误总是被发送至无效端点 ([#74599](https://github.com/metabase/metabase/issues/74599))
-- 嵌入向导 SSO 流程第三步的内边距过大 ([#74342](https://github.com/metabase/metabase/issues/74342))
-- 从 InteractiveDashboard 导航到另一个仪表板后样式错乱 ([#74312](https://github.com/metabase/metabase/issues/74312))
-- 模块化嵌入的 Metabase-Browser 组件中新建问题与新建仪表板的保存选项不一致 ([#72917](https://github.com/metabase/metabase/issues/72917))
+- 修复前端错误总是被发送至无效端点的问题 ([#74599](https://github.com/metabase/metabase/issues/74599))
+- 修复嵌入向导 SSO 流程第三步内边距过大的问题 ([#74342](https://github.com/metabase/metabase/issues/74342))
+- 修复从 InteractiveDashboard 导航到另一个仪表板后样式错乱的问题 ([#74312](https://github.com/metabase/metabase/issues/74312))
+- 修复模块化嵌入的 Metabase-Browser 组件中新建问题与新建仪表板保存选项不一致的问题 ([#72917](https://github.com/metabase/metabase/issues/72917))
 
 **查询**
 
-- 对 UUID 类型的列使用搜索框筛选器，并在筛选器配置中将值映射为标签，会返回 500 错误 ([#74766](https://github.com/metabase/metabase/issues/74766))
-- 从 v59 直接升级到 v61 时迁移失败 ([#74443](https://github.com/metabase/metabase/issues/74443))
+- 修复对 UUID 类型列使用搜索框筛选器且在筛选器配置中将值映射为标签时返回 500 错误的问题 ([#74766](https://github.com/metabase/metabase/issues/74766))
+- 修复从 v59 直接升级到 v61 时迁移失败的问题 ([#74443](https://github.com/metabase/metabase/issues/74443))
 
 **其他**
 
-- render-minibar 抛出 NullPointerException，导致 Slack 和邮件通知失败 ([#74007](https://github.com/metabase/metabase/issues/74007))
+- 修复 render-minibar 抛出 NullPointerException 导致 Slack 和邮件通知失败的问题 ([#74007](https://github.com/metabase/metabase/issues/74007))

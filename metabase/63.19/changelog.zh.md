@@ -19,11 +19,11 @@
 ### 管理
 
 - 当自托管实例使用存在严重漏洞的 Metabase 版本时，向管理员显示“立即升级”横幅。 [#82214](https://github.com/metabase/metabase/pull/82214)
-- 在使用情况分析中记录操作的执行情况。 [#82257](https://github.com/metabase/metabase/pull/82257)
+- 在使用情况分析中记录数据操作（Action）的执行情况。 [#82257](https://github.com/metabase/metabase/pull/82257)
 
 ### 嵌入
 
-- 嵌入 SDK 会提醒仍使用 React 18 的宿主应用，后续将要求使用 React 19。 [#82432](https://github.com/metabase/metabase/pull/82432)
+- Embedding SDK 会提醒仍使用 React 18 的宿主应用，后续将要求使用 React 19。 [#82432](https://github.com/metabase/metabase/pull/82432)
 
 ## 错误修复 | 63.19
 
@@ -32,7 +32,7 @@
 - 修复远程同步，使重命名或移动已同步集合时更新其全部内容的仓库路径，而不仅更新集合文件。 [#82865](https://github.com/metabase/metabase/pull/82865)
 - 修复嵌套卡片参数的 values_source_config.card_id 可能泄露用户无权读取的私有卡片数据的权限绕过问题。 [#82600](https://github.com/metabase/metabase/pull/82600)
 - 修复非管理员用户无法创建提醒的问题。 [#78101](https://github.com/metabase/metabase/issues/78101)
-- 在注销请求中包含 `SessionIndex`，修复 Auth0 的 SAML 单点注销。 [#77837](https://github.com/metabase/metabase/issues/77837)
+- 修复 Auth0 的 SAML 单点注销问题，在注销请求中包含 `SessionIndex`。 [#77837](https://github.com/metabase/metabase/issues/77837)
 
 ### 数据库
 
@@ -40,7 +40,7 @@
 - 修复解析用户自定义数据类型别名时使用别名而非底层类型的问题。 [#62335](https://github.com/metabase/metabase/issues/62335)
 - 修复已删除或已归档的表遗留外键关系、阻塞 Data Studio 查找和替换的问题。 [#82615](https://github.com/metabase/metabase/issues/82615)
 
-### 运行维护
+### 运维
 
 - 修复自适应缓存策略忽略“最短查询时长”、将每次查询都缓存的问题。 [#78340](https://github.com/metabase/metabase/issues/78340)
 - 修复预先刷新缓存按历史累计热度而非近期热度预热参数组合的问题。 [#78341](https://github.com/metabase/metabase/issues/78341)
@@ -58,8 +58,8 @@
 
 ### 查询
 
-- 错误消息中的受限表 ID 现在显示为普通数字，移除错误添加的千位分隔符。 [#82772](https://github.com/metabase/metabase/pull/82772)
-- 修复大型模式下 SQL 编辑器按键响应约比 54 版之前的 Ace 编辑器慢一倍、显示查询结果时更慢的问题。 [#77377](https://github.com/metabase/metabase/issues/77377)
+- 修复错误消息中受限表 ID 被错误添加千位分隔符的问题，现显示为普通数字。 [#82772](https://github.com/metabase/metabase/pull/82772)
+- 修复大型 Schema 下 SQL 编辑器按键响应约比 54 版之前的 Ace 编辑器慢一倍、显示查询结果时更慢的问题。 [#77377](https://github.com/metabase/metabase/issues/77377)
 
 ### 可视化
 
@@ -72,4 +72,4 @@
 
 ### 未分类
 
-- 修正文档侧栏中“Agent-driven development”的链接，避免重定向并正确高亮。 [#82910](https://github.com/metabase/metabase/pull/82910)
+- 修复文档侧栏中“Agent-driven development”链接发生重定向且未正确高亮的问题。 [#82910](https://github.com/metabase/metabase/pull/82910)

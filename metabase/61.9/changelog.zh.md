@@ -24,4 +24,4 @@
 
 **查询**
 
-- 高级行级安全（RLS）规则使用只选择部分字段的问题时，重新映射失效 ([#78187](https://github.com/metabase/metabase/issues/78187))
+- 修复高级行级安全（RLS）规则使用仅选择部分字段的问题时重新映射失效的问题 ([#78187](https://github.com/metabase/metabase/issues/78187))

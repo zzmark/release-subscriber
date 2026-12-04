@@ -22,4 +22,4 @@
 
 ## 错误修复 | 62.7
 
-- Metabot 同比增长查询失败，提示聚合需要数值 ([#78494](https://github.com/metabase/metabase/issues/78494))
+- 修复 Metabot 同比增长查询失败并提示聚合需要数值的问题 ([#78494](https://github.com/metabase/metabase/issues/78494))

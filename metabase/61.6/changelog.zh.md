@@ -18,8 +18,8 @@
 
 **管理**
 
-- 数据库同步时内存耗尽：set-default-table-permissions! 会加载该数据库的整个 data_permissions 表 ([#76077](https://github.com/metabase/metabase/issues/76077))
+- 修复数据库同步时因 `set-default-table-permissions!` 加载该数据库整张 `data_permissions` 表而导致内存耗尽的问题 ([#76077](https://github.com/metabase/metabase/issues/76077))
 
 **数据库**
 
-- 保存基于 SQLite 数据库的问题后未保留自定义列的类型 ([#75604](https://github.com/metabase/metabase/issues/75604))
+- 修复保存基于 SQLite 数据库的问题后未保留自定义列类型的问题 ([#75604](https://github.com/metabase/metabase/issues/75604))

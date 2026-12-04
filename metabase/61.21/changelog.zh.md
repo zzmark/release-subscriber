@@ -27,7 +27,7 @@
 
 ### 嵌入
 
-- 允许将嵌入 SDK 设为 SAML 弹窗的目标 [#80479](https://github.com/metabase/metabase/pull/80479)
+- 允许将 Embedding SDK 设为 SAML 弹窗的目标 [#80479](https://github.com/metabase/metabase/pull/80479)
 
 ### 运维
 
@@ -35,42 +35,42 @@
 
 ### 查询
 
-- 所有目标模式均已明确指定名称时，在服务端筛选 [#81250](https://github.com/metabase/metabase/pull/81250)
+- 所有目标 Schema 均已明确指定名称时，在服务端筛选 [#81250](https://github.com/metabase/metabase/pull/81250)
 
 ## 错误修复 | 61.21
 
 ### 管理
 
 - 修复数据库元数据端点中按表查询权限的问题 [#81397](https://github.com/metabase/metabase/pull/81397)
-- 探测初始连接时不再使用应用数据库连接池 [#81232](https://github.com/metabase/metabase/issues/81232)
-- 还原修订时，根据恢复后定义所指向的表检查权限 [#80553](https://github.com/metabase/metabase/pull/80553)
-- 根据 bug-reporting-enabled 设置决定是否允许 Slack 问题报告；非匿名报告必须归属于当前会话用户 [#80467](https://github.com/metabase/metabase/pull/80467)
-- 同步成员关系时按字符串精确匹配 SSO 组名 [#80615](https://github.com/metabase/metabase/pull/80615)
+- 修复探测初始连接时错误占用应用数据库连接池的问题 [#81232](https://github.com/metabase/metabase/issues/81232)
+- 修复还原修订时未按恢复后定义所指向的表检查权限的问题 [#80553](https://github.com/metabase/metabase/pull/80553)
+- 修复 Slack 问题报告未受 `bug-reporting-enabled` 设置控制，以及非匿名报告未强制归属于当前会话用户的问题 [#80467](https://github.com/metabase/metabase/pull/80467)
+- 修复同步成员关系时未按字符串精确匹配 SSO 组名的问题 [#80615](https://github.com/metabase/metabase/pull/80615)
 
 ### 数据库
 
-- 处理日期时考虑 ClickHouse 的分桶规则 [#79648](https://github.com/metabase/metabase/issues/79648)
-- BigQuery：在查询参数中将 java.math.BigInteger 映射为 INT64 [#78844](https://github.com/metabase/metabase/pull/78844)
+- 修复处理日期时未考虑 ClickHouse 分桶规则的问题 [#79648](https://github.com/metabase/metabase/issues/79648)
+- BigQuery：修复查询参数未将 java.math.BigInteger 映射为 INT64 的问题 [#78844](https://github.com/metabase/metabase/pull/78844)
 
 ### 嵌入
 
-- 在公开和嵌入端点中，将 :param_fields 限制为公开的 Field 列及已启用的参数 [#81383](https://github.com/metabase/metabase/pull/81383)
-- 检查嵌入式 SAML 弹窗的来源 [#80494](https://github.com/metabase/metabase/pull/80494)
+- 修复在公开和嵌入端点中，未将 `:param_fields` 限制为公开的 Field 列及已启用参数的问题 [#81383](https://github.com/metabase/metabase/pull/81383)
+- 修复未校验嵌入式 SAML 弹窗来源的问题 [#80494](https://github.com/metabase/metabase/pull/80494)
 
 ### 运维
 
-- 渲染通知邮件时转义参数和标题文本 [#80055](https://github.com/metabase/metabase/pull/80055)
-- 导出目标 ID 不存在时，返回说明如何处理的错误信息 [#80809](https://github.com/metabase/metabase/pull/80809)
-- 通知 API 遵循 HTTP PUT 规范 [#79821](https://github.com/metabase/metabase/pull/79821)
+- 修复渲染通知邮件时未转义参数和标题文本的问题 [#80055](https://github.com/metabase/metabase/pull/80055)
+- 修复导出目标 ID 不存在时未返回可操作错误信息的问题 [#80809](https://github.com/metabase/metabase/pull/80809)
+- 修复通知 API 未遵循 HTTP PUT 规范的问题 [#79821](https://github.com/metabase/metabase/pull/79821)
 
 ### 内容组织
 
-- 限制通知 Markdown 链接可用的协议，并按邮箱地址比较定时推送的收件人差异 [#80597](https://github.com/metabase/metabase/pull/80597)
+- 修复未限制通知 Markdown 链接可用协议，以及未按邮箱地址比较订阅收件人差异的问题 [#80597](https://github.com/metabase/metabase/pull/80597)
 
 ### 查询
 
-- 在 Postgres 的筛选条件中，按转换后的时区编译当前时间 [#80155](https://github.com/metabase/metabase/issues/80155)
-- 浏览没有模式的数据库中的表时跳过字段 [#79101](https://github.com/metabase/metabase/pull/79101)
+- 修复在 Postgres 筛选条件中未按转换后的时区编译当前时间的问题 [#80155](https://github.com/metabase/metabase/issues/80155)
+- 修复浏览无 Schema 层级的数据库中的表时未跳过字段的问题 [#79101](https://github.com/metabase/metabase/pull/79101)
 
 ### 报表
 

@@ -18,9 +18,9 @@
 
 **AI**
 
-- 在 AI 使用情况分析中显示缓存的 token ([#76847](https://github.com/metabase/metabase/issues/76847))
+- 在 AI 使用情况分析中显示缓存的 Token ([#76847](https://github.com/metabase/metabase/issues/76847))
 - Metabot 不再在 Markdown 回复中渲染图片 ([#76280](https://github.com/metabase/metabase/issues/76280))
-- 改进 `read_resource` 工具说明，使 AI 代理能更可靠地使用该工具 ([#76609](https://github.com/metabase/metabase/issues/76609))
+- 改进 `read_resource` 工具说明，使 AI Agent 能更可靠地使用该工具 ([#76609](https://github.com/metabase/metabase/issues/76609))
 
 **其他**
 
@@ -30,14 +30,14 @@
 
 **数据库**
 
-- v0.62.3.x 在 MySQL 上执行迁移 `task_run_notification_id` 时失败，提示“Truncated incorrect INTEGER value: ‘null’” ([#76465](https://github.com/metabase/metabase/issues/76465))
-- 重新处理 v0.62.3（以及 v0.62.2）无法在 MySQL 8.4 上成功迁移的问题 ([#76510](https://github.com/metabase/metabase/issues/76510))
+- 修复 v0.62.3.x 在 MySQL 上执行迁移 `task_run_notification_id` 失败并提示“Truncated incorrect INTEGER value: ‘null’”的问题 ([#76465](https://github.com/metabase/metabase/issues/76465))
+- 修复 v0.62.3（以及 v0.62.2）无法在 MySQL 8.4 上成功迁移的问题（二次修复） ([#76510](https://github.com/metabase/metabase/issues/76510))
 
 **嵌入**
 
-- SDK：受控的 `parameters` 属性被传入下钻目标仪表板，导致点击行为设置的筛选值丢失 ([#76511](https://github.com/metabase/metabase/issues/76511))
-- 编辑 React 模块化嵌入 SDK 渲染的原生 SQL 问题的列标题时发生致命错误 ([#76455](https://github.com/metabase/metabase/issues/76455))
+- SDK：修复受控的 `parameters` 属性泄漏至下钻目标仪表板、导致点击行为设置的筛选值丢失的问题 ([#76511](https://github.com/metabase/metabase/issues/76511))
+- 修复编辑 React 模块化 Embedding SDK 渲染的原生 SQL 问题列标题时发生致命错误的问题 ([#76455](https://github.com/metabase/metabase/issues/76455))
 
 **AI**
 
-- Metabot 生成无效的笔记本查询 ([#73676](https://github.com/metabase/metabase/issues/73676))
+- 修复 Metabot 生成无效笔记本查询的问题 ([#73676](https://github.com/metabase/metabase/issues/73676))

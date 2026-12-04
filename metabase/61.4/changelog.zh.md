@@ -18,7 +18,7 @@
 
 - 从 `/api/session/properties` 响应中移除 `setup-token` ([#72908](https://github.com/metabase/metabase/issues/72908))
 - 连接 Databricks 时检查 VolumeOperationAllowedLocalPaths ([#74375](https://github.com/metabase/metabase/issues/74375))
-- 数据参考应遵循沙箱限制 ([#74902](https://github.com/metabase/metabase/issues/74902))
+- 数据参考遵循沙箱限制 ([#74902](https://github.com/metabase/metabase/issues/74902))
 - 为 MCP 服务器的 create_query 工具增加权限检查 ([#74869](https://github.com/metabase/metabase/issues/74869))
 - 性能改进 ([#74326](https://github.com/metabase/metabase/issues/74326), [#74406](https://github.com/metabase/metabase/issues/74406), [#74706](https://github.com/metabase/metabase/issues/74706), [#74325](https://github.com/metabase/metabase/issues/74325))
 
@@ -26,15 +26,15 @@
 
 **查询**
 
-- 对时间戳列使用自定义表达式 `between` 时未包含上界 ([#74860](https://github.com/metabase/metabase/issues/74860))
-- 图形界面问题按自定义表达式排序时，某些日文名称引发错误；目前仅在 BigQuery 中发现 ([#75117](https://github.com/metabase/metabase/issues/75117))
-- 原生查询模板标签的维度使用 pMBQL 字段引用格式时，POST /api/card 失败并返回 HTTP 500 ([#74615](https://github.com/metabase/metabase/issues/74615))
+- 修复对时间戳列使用自定义表达式 `between` 时未包含上界的问题 ([#74860](https://github.com/metabase/metabase/issues/74860))
+- 修复图形界面问题按自定义表达式排序时部分日文名称引发错误的问题（目前仅在 BigQuery 中发现） ([#75117](https://github.com/metabase/metabase/issues/75117))
+- 修复原生查询模板标签的维度使用 pMBQL 字段引用格式时 POST /api/card 失败并返回 HTTP 500 的问题 ([#74615](https://github.com/metabase/metabase/issues/74615))
 
 **可视化**
 
-- 从 55 升级到 57 会导致透视表设置异常 ([#74950](https://github.com/metabase/metabase/issues/74950))
+- 修复从 55 升级到 57 后透视表设置异常的问题 ([#74950](https://github.com/metabase/metabase/issues/74950))
 
 **其他**
 
-- MCP 服务器处理带联接的问题时存在困难 ([#73781](https://github.com/metabase/metabase/issues/73781))
-- 通过邮件发送仪表板订阅时，.xlsx 中的货币列缺少 $ 符号 ([#73610](https://github.com/metabase/metabase/issues/73610))
+- 修复 MCP 服务器处理带联接的问题时出现异常的问题 ([#73781](https://github.com/metabase/metabase/issues/73781))
+- 修复通过邮件发送仪表板订阅时，.xlsx 附件中货币列缺少 $ 符号的问题 ([#73610](https://github.com/metabase/metabase/issues/73610))

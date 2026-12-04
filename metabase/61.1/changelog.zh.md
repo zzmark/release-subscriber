@@ -46,18 +46,18 @@
 
 - **AI 权限控制与用量限制**（Pro/Enterprise）
   - 配置各用户组可以使用的 AI 工具，例如 AI 聊天和 SQL 生成，也可不给予任何工具权限。
-  - 设置全局和各用户组的 token 或消息数量上限。
+  - 设置全局和各用户组的 Token 或消息数量上限。
   - 前往**管理 > AI > 使用权限**进行设置。
 - **AI 使用情况分析**（Pro/Enterprise）
-  - 按日期和用户组监测 token 用量。
+  - 按日期和用户组监测 Token 用量。
 - **自定义 Metabot AI**（Pro/Enterprise）
-  - 可设置 Metabase 内置 AI 代理的名称和图标。
+  - 可设置 Metabase 内置 AI Agent 的名称和图标。
   - 前往**管理 > AI > 自定义**进行设置。
 - **添加自己的系统提示词**（Pro/Enterprise）
   - 为 Metabot 的常规聊天、自然语言查询和 SQL 生成工具分别预设指令，作为对应工具的系统提示词。
   - 前往**管理 > AI > 系统提示词**进行设置。
 - **改进 Metabot 的查询能力**
-  - Metabot 现在可以在查询构建器中使用自定义表达式、创建自定义列、进行表连接和构建多步骤查询等。
+  - Metabot 现在可以在查询构建器中使用自定义表达式、创建自定义列、使用联接和构建多步骤查询等。
 
 ## 新功能 | 61.1
 
@@ -69,7 +69,7 @@
   - 在指标浏览器中可以对来自不同表和数据库的指标执行算术运算。例如，无论数据源如何，都可以用 `Revenue / Daily Active Users` 计算 `Revenue Per User`。
   - 打开一个指标，在顶部栏输入表达式即可开始。
 
-## 值得关注的界面变化 | 61.1
+## 重要界面变更 | 61.1
 
 - 在指标浏览器中查看指标时，现使用*单击鼠标左键*打开分组菜单，原先需*单击鼠标右键*。
 - 在指标浏览器顶部栏添加多个指标时，输入逗号，添加下一个指标并按 Enter。此操作取代了从列表中选择指标的方式。
@@ -112,7 +112,7 @@
 
 - 为 Anthropic 模型添加提示词缓存 ([#72851](https://github.com/metabase/metabase/issues/72851))
 - 为 AI 分析、控制、自定义和提示词区域添加升级提示 ([#73515](https://github.com/metabase/metabase/issues/73515))
-- 将 MCP 和代理 API 移到独立的设置页面 ([#73838](https://github.com/metabase/metabase/issues/73838))
+- 将 MCP 和 Agent API 移至独立的设置页面 ([#73838](https://github.com/metabase/metabase/issues/73838))
 - 为 API 中的工具添加标题，以符合 Claude Connector 的要求 ([#73725](https://github.com/metabase/metabase/issues/73725))
 - 改进多项 AI 搜索和查询工具功能 ([#73304](https://github.com/metabase/metabase/issues/73304))
 - 在管理界面中为 MCP 设置添加直达 Cursor 的按钮 ([#72890](https://github.com/metabase/metabase/issues/72890))
@@ -134,53 +134,53 @@
 
 **管理**
 
-- 远程同步加载文档时修订事件失败 ([#72293](https://github.com/metabase/metabase/issues/72293))
-- 在数据库或架构视图中，所有表均已禁止访问的数据库或架构仍显示为设置了细粒度权限 ([#73520](https://github.com/metabase/metabase/issues/73520))
-- 含 UUID 列的 Snowflake 表同步失败，并提示“no Fields associated with it” ([#71595](https://github.com/metabase/metabase/issues/71595))
-- SQLite 的外键关系无法同步 ([#45788](https://github.com/metabase/metabase/issues/45788))
+- 修复远程同步加载文档时修订事件失败的问题 ([#72293](https://github.com/metabase/metabase/issues/72293))
+- 修复在数据库或 Schema 视图中，所有表均已禁止访问的数据库或 Schema 仍显示为已设置细粒度权限的问题 ([#73520](https://github.com/metabase/metabase/issues/73520))
+- 修复含 UUID 列的 Snowflake 表同步失败并提示“no Fields associated with it”的问题 ([#71595](https://github.com/metabase/metabase/issues/71595))
+- 修复 SQLite 外键关系无法同步的问题 ([#45788](https://github.com/metabase/metabase/issues/45788))
 
 **数据库**
 
-- 使用 Metabase 字段筛选器查询 Athena 数据时发生字段匹配错误 ([#47003](https://github.com/metabase/metabase/issues/47003))
-- 提示函数 floor(money) 不存在 ([#32068](https://github.com/metabase/metabase/issues/32068))
+- 修复使用 Metabase 字段筛选器查询 Athena 数据时发生字段匹配错误的问题 ([#47003](https://github.com/metabase/metabase/issues/47003))
+- 修复查询报错提示函数 floor(money) 不存在的问题 ([#32068](https://github.com/metabase/metabase/issues/32068))
 
 **嵌入**
 
-- 身份验证嵌入流程中的竞态条件阻止了商业版翻译端点的设置 ([#73927](https://github.com/metabase/metabase/issues/73927))
-- Embedding SDK 的身份验证状态钩子在初次加载后一直为 null，直到路由变化才更新 ([#73608](https://github.com/metabase/metabase/issues/73608))
-- 在模块化嵌入的面包屑导航中选择“新建探索”时显示的提示不清楚 ([#72918](https://github.com/metabase/metabase/issues/72918))
-- 模块化嵌入导出 PDF 时缺少进度指示 ([#72771](https://github.com/metabase/metabase/issues/72771))
-- 商业版实例上的访客嵌入设置了错误的内容翻译端点 ([#71279](https://github.com/metabase/metabase/issues/71279))
-- 在静态嵌入视图中，使用“包含”筛选运算符的联动下拉筛选器失效 ([#57028](https://github.com/metabase/metabase/issues/57028))
-- SDK 的样式影响了宿主应用 ([#72956](https://github.com/metabase/metabase/issues/72956))
-- 模块化嵌入导出 PDF 时缺少进度指示 ([#72771](https://github.com/metabase/metabase/issues/72771))
-- 管理员无法在问题选择器中浏览共享集合 ([#71936](https://github.com/metabase/metabase/issues/71936))
+- 修复身份验证嵌入流程中的竞态条件导致无法设置商业版翻译端点的问题 ([#73927](https://github.com/metabase/metabase/issues/73927))
+- 修复 Embedding SDK 的身份验证状态钩子在初次加载后一直为 null、直到路由变化才更新的问题 ([#73608](https://github.com/metabase/metabase/issues/73608))
+- 修复在模块化嵌入的面包屑导航中选择“新建探索”时提示信息不清晰的问题 ([#72918](https://github.com/metabase/metabase/issues/72918))
+- 修复模块化嵌入导出 PDF 时缺少进度指示的问题 ([#72771](https://github.com/metabase/metabase/issues/72771))
+- 修复商业版实例上访客嵌入设置错误内容翻译端点的问题 ([#71279](https://github.com/metabase/metabase/issues/71279))
+- 修复在静态嵌入视图中，基于“包含”筛选运算符的联动下拉筛选器失效的问题 ([#57028](https://github.com/metabase/metabase/issues/57028))
+- 修复 SDK 样式泄漏并影响宿主应用的问题 ([#72956](https://github.com/metabase/metabase/issues/72956))
+- 修复模块化嵌入导出 PDF 时缺少进度指示的问题 ([#72771](https://github.com/metabase/metabase/issues/72771))
+- 修复管理员无法在问题选择器中浏览共享集合的问题 ([#71936](https://github.com/metabase/metabase/issues/71936))
 
 **内容组织**
 
-- 对于 MongoDB、MariaDB 等没有架构的数据库，/browse/databases/:id 页面卡死，并提示“Maximum update depth exceeded” ([#73928](https://github.com/metabase/metabase/issues/73928))
-- 保存文档时，对话框默认选中已停用的资料库 ([#73538](https://github.com/metabase/metabase/issues/73538))
-- 文档加载提示未居中 ([#73442](https://github.com/metabase/metabase/issues/73442))
-- 新创建的问题需要再次打开才会出现在最近使用列表中 ([#70014](https://github.com/metabase/metabase/issues/70014))
-- 点击侧边栏中已展开的集合时画面闪烁 ([#73291](https://github.com/metabase/metabase/issues/73291))
+- 修复 MongoDB、MariaDB 等无 Schema 层级的数据库访问 /browse/databases/:id 页面时卡死并提示“Maximum update depth exceeded”的问题 ([#73928](https://github.com/metabase/metabase/issues/73928))
+- 修复保存文档时对话框默认选中已停用 Library 的问题 ([#73538](https://github.com/metabase/metabase/issues/73538))
+- 修复文档加载状态提示未居中的问题 ([#73442](https://github.com/metabase/metabase/issues/73442))
+- 修复新创建的问题需再次打开才会出现在最近使用列表中的问题 ([#70014](https://github.com/metabase/metabase/issues/70014))
+- 修复点击侧边栏中已展开集合时界面闪烁的问题 ([#73291](https://github.com/metabase/metabase/issues/73291))
 
 **查询**
 
-- 嵌套问题包含 JSON 字段时，Metabase 构建的查询有误 ([#73776](https://github.com/metabase/metabase/issues/73776))
-- 使用 MCP 时，生成的 SQL Server 2019 查询会将 TOP 与 OFFSET/FETCH 合用，导致语法错误 ([#73483](https://github.com/metabase/metabase/issues/73483))
-- 范围字段筛选器为空时发送 null 参数，导致运行按钮上的遮罩一直显示 ([#70311](https://github.com/metabase/metabase/issues/70311))
-- 已聚合的查询指标仍返回 `drill-thru/distribution` ([#34341](https://github.com/metabase/metabase/issues/34341))
+- 修复嵌套问题包含 JSON 字段时 Metabase 构建查询有误的问题 ([#73776](https://github.com/metabase/metabase/issues/73776))
+- 修复使用 MCP 时生成的 SQL Server 2019 查询将 TOP 与 OFFSET/FETCH 混用导致语法错误的问题 ([#73483](https://github.com/metabase/metabase/issues/73483))
+- 修复范围字段筛选器为空时发送 null 参数导致运行按钮遮罩一直显示的问题 ([#70311](https://github.com/metabase/metabase/issues/70311))
+- 修复已聚合的查询指标仍返回 `drill-thru/distribution` 下钻选项的问题 ([#34341](https://github.com/metabase/metabase/issues/34341))
 
 **报表**
 
-- 在仪表板上编辑数值卡片的标题时，标题出现在“条件颜色”设置中 ([#73070](https://github.com/metabase/metabase/issues/73070))
-- 仪表板中的问题无法保存到仪表板所在的集合 ([#71047](https://github.com/metabase/metabase/issues/71047))
-- 某些情况下，切换选项卡会意外重新运行查询 ([#70534](https://github.com/metabase/metabase/issues/70534))
+- 修复在仪表板上编辑数值卡片标题时，标题出现在“条件颜色”设置中的问题 ([#73070](https://github.com/metabase/metabase/issues/73070))
+- 修复无法将仪表板中的问题保存到仪表板所在集合的问题 ([#71047](https://github.com/metabase/metabase/issues/71047))
+- 修复某些情况下切换选项卡会意外重新运行查询的问题 ([#70534](https://github.com/metabase/metabase/issues/70534))
 
 **其他**
 
-- 从 60 升级到 61 beta 失败 ([#74047](https://github.com/metabase/metabase/issues/74047))
-- 启用 Slack 中的 Metabot 后，登录页会显示“使用 SSO 登录”([#73672](https://github.com/metabase/metabase/issues/73672))
-- 在深色模式下打开数据工作室时会短暂显示浅色模式 ([#72487](https://github.com/metabase/metabase/issues/72487))
-- “让 Metabot 修复”会重置 SQL 变量配置 ([#68991](https://github.com/metabase/metabase/issues/68991))
-- Slack 频道改名后，仪表板订阅应可继续使用 ([#19496](https://github.com/metabase/metabase/issues/19496))
+- 修复从 60 升级到 61 beta 失败的问题 ([#74047](https://github.com/metabase/metabase/issues/74047))
+- 修复启用 Slack 中的 Metabot 后，登录页错误显示“使用 SSO 登录”的问题 ([#73672](https://github.com/metabase/metabase/issues/73672))
+- 修复在深色模式下打开 Data Studio 时短暂闪现浅色模式的问题 ([#72487](https://github.com/metabase/metabase/issues/72487))
+- 修复使用“让 Metabot 修复”时重置 SQL 变量配置的问题 ([#68991](https://github.com/metabase/metabase/issues/68991))
+- 修复 Slack 频道改名后仪表板订阅无法继续使用的问题 ([#19496](https://github.com/metabase/metabase/issues/19496))

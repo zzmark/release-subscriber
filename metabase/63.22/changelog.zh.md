@@ -18,31 +18,31 @@
 
 ### 管理
 
-- 从沙箱响应中移除列指纹。 [#83366](https://github.com/metabase/metabase/pull/83366)
-- 处理数据仓库与 RLCS 配合使用的边界情况。 [#85440](https://github.com/metabase/metabase/issues/85440)
-- Docker 镜像不再信任 emSign ECC Root CA - G3。 [#85066](https://github.com/metabase/metabase/pull/85066)
-- 加强请求头校验。 [#82509](https://github.com/metabase/metabase/pull/82509)
-- 改进对 metabase.PREMIUM_FEATURES_LAST_UPDATED Cookie 的处理。 [#82514](https://github.com/metabase/metabase/pull/82514)
+- 修复沙箱响应包含列指纹的问题，现予以移除。 [#83366](https://github.com/metabase/metabase/pull/83366)
+- 修复数据仓库与 RLCS 配合使用时的边界情况问题。 [#85440](https://github.com/metabase/metabase/issues/85440)
+- 修复 Docker 镜像信任 emSign ECC Root CA - G3 根证书的安全问题，现不再信任该证书。 [#85066](https://github.com/metabase/metabase/pull/85066)
+- 修复 HTTP 请求头校验不足的问题。 [#82509](https://github.com/metabase/metabase/pull/82509)
+- 修复 metabase.PREMIUM_FEATURES_LAST_UPDATED Cookie 处理不当的问题。 [#82514](https://github.com/metabase/metabase/pull/82514)
 
 ### 数据库
 
-- 将 ClickHouse 相关版本更新至 26.9 / 0.11.0。 [#82869](https://github.com/metabase/metabase/issues/82869)
-- 在 JAR 清单中加入 Add-Opens。 [#85226](https://github.com/metabase/metabase/pull/85226)
-- 连接失败后关闭空连接池。 [#84206](https://github.com/metabase/metabase/issues/84206)
-- Databricks 驱动支持按配置使用 Thrift 客户端。 [#79840](https://github.com/metabase/metabase/issues/79840)
+- 修复 ClickHouse 兼容性问题，将相关版本更新至 26.9 / 0.11.0。 [#82869](https://github.com/metabase/metabase/issues/82869)
+- 修复 JAR 清单缺少 Add-Opens 项的问题。 [#85226](https://github.com/metabase/metabase/pull/85226)
+- 修复数据库连接失败后未关闭空连接池的问题。 [#84206](https://github.com/metabase/metabase/issues/84206)
+- 修复 Databricks 驱动无法按配置使用 Thrift 客户端的问题。 [#79840](https://github.com/metabase/metabase/issues/79840)
 
 ### 查询
 
-- 加强对代码片段引用的检查。 [#83685](https://github.com/metabase/metabase/pull/83685)
+- 修复代码片段引用检查不足的问题。 [#83685](https://github.com/metabase/metabase/pull/83685)
 
 ### 仪表板
 
-- 使用半连接应用一对多连接后的链式筛选约束。 [#83955](https://github.com/metabase/metabase/pull/83955)
+- 修复一对多连接后链式筛选约束处理异常的问题，改为使用半连接应用约束。 [#83955](https://github.com/metabase/metabase/pull/83955)
 
 ### 内容组织
 
-- 发送 POST /oauth/authorize/decision 请求时省略 Referer 请求头。 [#76305](https://github.com/metabase/metabase/issues/76305)
+- 修复发送 POST /oauth/authorize/decision 请求时携带 Referer 请求头的问题，现予以省略。 [#76305](https://github.com/metabase/metabase/issues/76305)
 
 ### 其他
 
-- 将 Metabot 的结构化查询以 MBQL 5 格式发送给前端。 [#83113](https://github.com/metabase/metabase/issues/83113)
+- 修复 Metabot 结构化查询传递给前端的格式问题，改为以 MBQL 5 格式发送。 [#83113](https://github.com/metabase/metabase/issues/83113)

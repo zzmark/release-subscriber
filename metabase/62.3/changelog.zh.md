@@ -33,9 +33,9 @@
 
 **管理**
 
-- MySQL/PlanetScale：升级到 1.62 会将所有表标记为非活动状态，导致图形界面问题失败 ([#75929](https://github.com/metabase/metabase/issues/75929))
-- 62 版中无法正常创建和浏览租户子集合 ([#75968](https://github.com/metabase/metabase/issues/75968))
+- MySQL/PlanetScale：修复升级到 1.62 时将所有表标记为非活动状态导致图形界面问题失败的问题 ([#75929](https://github.com/metabase/metabase/issues/75929))
+- 修复 62 版中无法正常创建和浏览租户子集合的问题 ([#75968](https://github.com/metabase/metabase/issues/75968))
 
 **内容组织**
 
-- 近期改动导致搜索结果排序质量下降 ([#76174](https://github.com/metabase/metabase/issues/76174))
+- 修复近期改动导致搜索结果排序质量下降的问题 ([#76174](https://github.com/metabase/metabase/issues/76174))

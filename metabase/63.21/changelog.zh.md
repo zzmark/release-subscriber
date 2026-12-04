@@ -30,26 +30,26 @@
 
 ### 管理
 
-- 加强沙箱配置校验。 [#84315](https://github.com/metabase/metabase/pull/84315)
-- 改进 API 中 ex-info 数据的跟踪。 [#83774](https://github.com/metabase/metabase/pull/83774)
-- load-from-h2 和 dump-to-h2 不再复制会话。 [#83914](https://github.com/metabase/metabase/pull/83914)
-- 加强对 SQLite 序列化数据的校验。 [#83791](https://github.com/metabase/metabase/pull/83791)
-- 改进 result_metadata 的处理。 [#84195](https://github.com/metabase/metabase/pull/84195)
-- 无论相关功能是否可用，都报告沙箱和身份模拟策略。 [#83788](https://github.com/metabase/metabase/pull/83788)
-- 修复在获授权的特定模式中上传 CSV 后丢失后续上传权限的问题。 [#70292](https://github.com/metabase/metabase/issues/70292)
+- 修复沙箱配置校验不足的问题。 [#84315](https://github.com/metabase/metabase/pull/84315)
+- 修复 API 中 ex-info 异常数据的跟踪与处理问题。 [#83774](https://github.com/metabase/metabase/pull/83774)
+- 修复 load-from-h2 和 dump-to-h2 复制会话的问题，现不再复制会话。 [#83914](https://github.com/metabase/metabase/pull/83914)
+- 修复 SQLite 序列化数据校验不足的问题。 [#83791](https://github.com/metabase/metabase/pull/83791)
+- 修复 result_metadata 处理不当的问题。 [#84195](https://github.com/metabase/metabase/pull/84195)
+- 修复相关功能状态不可用时未报告沙箱和身份模拟策略的问题，现无论功能是否可用均予以报告。 [#83788](https://github.com/metabase/metabase/pull/83788)
+- 修复在获授权的特定 Schema 中上传 CSV 后丢失后续上传权限的问题。 [#70292](https://github.com/metabase/metabase/issues/70292)
 
 ### 数据库
 
-- 从已索引实体的搜索结果中过滤掉经过路由的用户。 [#82702](https://github.com/metabase/metabase/pull/82702)
+- 修复已索引实体搜索结果未排除数据库路由用户的问题。 [#82702](https://github.com/metabase/metabase/pull/82702)
 
 ### 查询
 
-- 筛选从列传递给聚合的元数据。 [#83416](https://github.com/metabase/metabase/issues/83416)
-- 改进查询错误响应和日志。 [#84585](https://github.com/metabase/metabase/pull/84585)
-- 如果查询已有汇总，returned-columns 会忽略 :fields。 [#83820](https://github.com/metabase/metabase/issues/83820)
-- 在查询中间件中跟踪敏感列。 [#83593](https://github.com/metabase/metabase/pull/83593)
-- 在不需要 native_form 时从查询响应中移除它。 [#83807](https://github.com/metabase/metabase/pull/83807)
-- 限制数据透视表分组字段的组合数。 [#83882](https://github.com/metabase/metabase/pull/83882)
+- 修复从列传递给聚合的元数据未做筛选的问题。 [#83416](https://github.com/metabase/metabase/issues/83416)
+- 修复查询错误响应与日志处理不当的问题。 [#84585](https://github.com/metabase/metabase/pull/84585)
+- 修复查询已有汇总时，returned-columns 未忽略 :fields 的问题。 [#83820](https://github.com/metabase/metabase/issues/83820)
+- 修复查询中间件未跟踪敏感列的问题。 [#83593](https://github.com/metabase/metabase/pull/83593)
+- 修复不需要 native_form 时查询响应仍保留该字段的问题。 [#83807](https://github.com/metabase/metabase/pull/83807)
+- 修复数据透视表分组字段组合数未受限制的问题。 [#83882](https://github.com/metabase/metabase/pull/83882)
 
 ### 可视化
 

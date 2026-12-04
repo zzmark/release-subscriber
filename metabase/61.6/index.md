@@ -14,12 +14,12 @@ description: Metabase 开源版和商业版 61.6 的中文更新总结及双语 
 
 ## 概览
 
-本版修复数据库同步占用过多内存，以及 SQLite 问题保存后丢失自定义列类型的问题。 [官网 Changelog](https://www.metabase.com/changelog/61#metabase-616)
+Metabase 61.6 修复数据库同步过程中因全表加载权限数据导致的内存耗尽问题，并解决 SQLite 问题保存后丢失自定义列类型的故障。 [官网 Changelog](https://www.metabase.com/changelog/61#metabase-616)
 
 ## Performance
 
-- 同步默认表权限时，避免加载该数据库的整张 data_permissions 表而耗尽内存。
+- **避免同步默认表权限时内存耗尽（OSS / Pro / Enterprise）**：修复 `set-default-table-permissions!` 在数据库同步期间加载该数据库整张 `data_permissions` 表导致的 OOM 问题 (#76077)。
 
 ## Bugfix / Security
 
-- 修复保存基于 SQLite 的问题后，自定义列类型没有保留的问题。
+- **SQLite 自定义列类型持久化修复（OSS / Pro / Enterprise）**：修复保存基于 SQLite 数据库的问题后，自定义列类型未被保留的问题 (#75604)。

@@ -37,8 +37,8 @@
 ### 数据库
 
 - 新增 warehouse-allowed-hosts 设置，用于控制 Metabase 可连接的网络。 [#79181](https://github.com/metabase/metabase/pull/79181)
-- 优化无固定模式数据库的元数据端点响应载荷。 [#73928](https://github.com/metabase/metabase/issues/73928)
-- BigQuery：在客户端拒绝过大的查询，并返回易于理解的错误消息（#79020）。 [#79019](https://github.com/metabase/metabase/issues/79019)
+- 优化无 Schema 层级的数据库的元数据端点响应载荷。 [#73928](https://github.com/metabase/metabase/issues/73928)
+- BigQuery：在客户端拒绝过大的查询，并返回易于理解的错误消息 (#79020)。 [#79019](https://github.com/metabase/metabase/issues/79019)
 
 ### 嵌入
 
@@ -53,7 +53,7 @@
 
 - 提升字段值处理性能。 [#79132](https://github.com/metabase/metabase/pull/79132)
 
-### 报告
+### 报表
 
 - 从仪表板新建问题时，查询构建器会利用可用屏幕空间，改善显示拥挤的问题。 [#77270](https://github.com/metabase/metabase/pull/77270)
 
@@ -74,17 +74,17 @@
 
 ### 数据库
 
-- 修复大型 Databricks 实例启用多个目录时，IN 元组比较拖慢字段同步、每个模式约耗时 3.5 分钟的问题。 [#79504](https://github.com/metabase/metabase/issues/79504)
-- [Snowflake] 修复模式名含下划线时，同步过程中日志大量输出“Failed to check if table is dynamic”堆栈跟踪的问题。 [#78541](https://github.com/metabase/metabase/issues/78541)
+- 修复大型 Databricks 实例启用多个目录时，IN 元组比较拖慢字段同步、每个 Schema 约耗时 3.5 分钟的问题。 [#79504](https://github.com/metabase/metabase/issues/79504)
+- [Snowflake] 修复 Schema 名称含下划线时，同步过程中日志大量输出“Failed to check if table is dynamic”堆栈跟踪的问题。 [#78541](https://github.com/metabase/metabase/issues/78541)
 
 ### 嵌入
 
-- 嵌入 SDK：修复在仪表板中调整表列宽度时，ResizeObserver → setState 循环触发“Maximum update depth exceeded”并使卡片崩溃的问题。 [#78557](https://github.com/metabase/metabase/issues/78557)
-- SDK：修复设置 targetCollection=“tenant”后保存目标被悄悄改为“Our Analytics”、导致租户用户根本无法保存的问题。 [#77709](https://github.com/metabase/metabase/issues/77709)
+- Embedding SDK：修复在仪表板中调整表列宽度时，ResizeObserver → setState 循环触发“Maximum update depth exceeded”并使卡片崩溃的问题。 [#78557](https://github.com/metabase/metabase/issues/78557)
+- SDK：修复设置 `targetCollection="tenant"` 后保存目标静默回退至默认根集合“Our Analytics”、导致租户用户根本无法保存的问题。 [#77709](https://github.com/metabase/metabase/issues/77709)
 - 修复嵌入式 editableDashboard 在“编辑问题”后失去返回导航的问题。 [#76796](https://github.com/metabase/metabase/issues/76796)
 
 ### 查询
 
-- SQL Server：修复报告时区不是 UTC 时，在 `datetimeoffset` 列使用“今天”相对日期筛选器返回错误行的问题。 [#78612](https://github.com/metabase/metabase/issues/78612)
+- SQL Server：修复报表时区不是 UTC 时，在 `datetimeoffset` 列使用“今天”相对日期筛选器返回错误行的问题。 [#78612](https://github.com/metabase/metabase/issues/78612)
 - 修复查询超时后只显示难以理解的 Metabase 错误“query_processor.middleware.cache Error processing query: Assert failed: (some? %)”的问题。 [#66655](https://github.com/metabase/metabase/issues/66655)
 - 修复解析含大型 IN/ARRAY 字面量列表的 SQL 查询时，可能错误改写查询（例如更改 null 值）的问题。 [#74284](https://github.com/metabase/metabase/issues/74284)

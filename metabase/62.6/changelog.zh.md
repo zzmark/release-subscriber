@@ -33,4 +33,4 @@
 
 **其他**
 
-- 移除字符串筛选器的默认值后，订阅无法发送 ([#76854](https://github.com/metabase/metabase/issues/76854))
+- 修复移除字符串筛选器默认值后订阅无法发送的问题 ([#76854](https://github.com/metabase/metabase/issues/76854))

@@ -33,7 +33,7 @@
 
 - 在开源版 Data Studio 中显示数据应用的升级提示。 [#85821](https://github.com/metabase/metabase/pull/85821)
 
-### 人工智能
+### AI
 
 - 对 MB_PGVECTOR_DB_URL 设置执行更严格的校验，拒绝格式错误的 URL，并在错误信息中省略被拒绝的值。 [#85900](https://github.com/metabase/metabase/pull/85900)
 - Metabot 的只读 SQL 检查现在拒绝通过 IDENTIFIER(…) 调用 Snowflake 函数；仍可将 IDENTIFIER(‘t’) 用作表名或列名。 [#85605](https://github.com/metabase/metabase/pull/85605)
@@ -60,30 +60,30 @@
 
 ### 其他
 
-- 生成数据应用的端点对无效查询或操作定义返回 400，并移除不支持的批量隐式操作类型。 [#86020](https://github.com/metabase/metabase/pull/86020)
+- 生成数据应用的端点对无效查询或数据操作（Action）定义返回 400，并移除不支持的批量隐式数据操作（Action）类型。 [#86020](https://github.com/metabase/metabase/pull/86020)
 
 ## 错误修复 | 65.3
 
 ### 管理
 
-- MB_TRACING_ENABLED 在 63.21.1 上无效 [#85691](https://github.com/metabase/metabase/issues/85691)
-- “通知管理员通过 SSO 创建了新用户”设置（MB_SEND_NEW_SSO_USER_ADMIN_EMAIL）未生效：启用后也不发送邮件 [#85094](https://github.com/metabase/metabase/issues/85094)
+- 修复 MB_TRACING_ENABLED 在 63.21.1 上不生效的问题 [#85691](https://github.com/metabase/metabase/issues/85691)
+- 修复“通知管理员通过 SSO 创建了新用户”设置（MB_SEND_NEW_SSO_USER_ADMIN_EMAIL）未生效、启用后不发送邮件的问题 [#85094](https://github.com/metabase/metabase/issues/85094)
 
 ### 数据库
 
-- ClickHouse：安装 0.64.4 补丁后只读连接失败，提示 `Cannot modify 'max_execution_time' setting in readonly mode` [#85850](https://github.com/metabase/metabase/issues/85850)
-- 身份模拟查询的校验使每次查询额外耗时 10 至 40 秒 [#85833](https://github.com/metabase/metabase/issues/85833)
+- ClickHouse：修复安装 0.64.4 补丁后只读连接失败并提示 `Cannot modify 'max_execution_time' setting in readonly mode` 的问题 [#85850](https://github.com/metabase/metabase/issues/85850)
+- 修复身份模拟查询校验使每次查询额外耗时 10 至 40 秒的问题 [#85833](https://github.com/metabase/metabase/issues/85833)
 
 ### 嵌入
 
-- 在已提供服务的数据应用中隐藏 React 18 警告 [#85678](https://github.com/metabase/metabase/pull/85678)
+- 修复已提供服务的数据应用中显示 React 18 警告的问题（现已隐藏该警告） [#85678](https://github.com/metabase/metabase/pull/85678)
 
-### 人工智能
+### AI
 
-- `construct_notebook_query` 因缺少必需键 `:lib/uuid` 而拒绝对已分组连接列的引用后，Metabot 返回空白并停止 [#83294](https://github.com/metabase/metabase/issues/83294)
-- 无权使用 AI 功能的用户仍会在“新建 +”下看到 AI 探索 [#85780](https://github.com/metabase/metabase/issues/85780)
-- Metabot 不再向无法运行原生查询的用户提供 SQL 工具，包括仍残留原生查询授权的沙箱用户。 [#85609](https://github.com/metabase/metabase/pull/85609)
+- 修复 `construct_notebook_query` 因缺少必需键 `:lib/uuid` 拒绝对已分组连接列的引用后，Metabot 返回空白并停止的问题 [#83294](https://github.com/metabase/metabase/issues/83294)
+- 修复无权使用 AI 功能的用户仍在“新建 +”菜单下看到 AI 探索的问题 [#85780](https://github.com/metabase/metabase/issues/85780)
+- 修复 Metabot 向无法运行原生查询的用户（包括残留原生查询授权的沙箱用户）提供 SQL 工具的问题。 [#85609](https://github.com/metabase/metabase/pull/85609)
 
 ### 其他
 
-- 远程同步没有将已有 Library 标记为已同步 [#85723](https://github.com/metabase/metabase/issues/85723)
+- 修复远程同步未将已有 Library 标记为已同步的问题 [#85723](https://github.com/metabase/metabase/issues/85723)

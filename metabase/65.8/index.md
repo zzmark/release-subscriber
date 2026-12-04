@@ -14,14 +14,13 @@ description: Metabase 开源版和商业版 65.8 的中文更新总结及双语 
 
 ## 概览
 
-65.8 修复了序列化导入、安全公告检查、Postgres 查询性能和旧问题修订记录四类问题。[官网 Changelog](https://www.metabase.com/changelog/65#metabase-658) 同时提供开源版 `v0.65.8.x` 和商业版 `v1.65.8.x` 的镜像及 JAR。
+Metabase 65.8（开源版 `v0.65.8.x` 与 Pro/Enterprise 商业版 `v1.65.8.x`）是一个聚焦稳定性与性能回归的补丁版本，修复了 Postgres CTE 查询性能回归、安全中心公告检查状态更新、序列化导入与旧问题修订记录 500 错误四类问题。[官网 Changelog](https://www.metabase.com/changelog/65#metabase-658)
 
 ## Performance
 
-- 修复 Postgres 分阶段查询使用 CTE 时的性能回归。
+- **Postgres 分阶段 CTE 查询性能回归（OSS & Pro/Enterprise）**：修复 v65 引入的 Postgres 分阶段查询公用表表达式（CTE）性能回归 (#87946)。
 
 ## Bugfix / Security
 
-- 修复取消隐藏表后序列化导入失败的问题。
-- 修复安全中心获取公告失败时仍更新最后检查时间的问题。
-- 修复保存带有旧修订记录的问题时无法创建新修订，以及读取修订记录返回 HTTP 500 的问题。
+- **安全中心与序列化修复**：修复安全中心获取安全公告失败时仍更新 `last_checked_at` 且忽略失败的问题 (#86907，OSS & Pro/Enterprise)；修复取消隐藏数据表后导致序列化导入失败的问题 (#77628，Pro/Enterprise)。
+- **旧问题修订记录修复（OSS & Pro/Enterprise）**：修复保存带有旧修订记录的问题时未生成新修订且 `GET /api/revision` 因修订快照 `card_schema` 升级返回 HTTP 500 的问题 (#86251)。

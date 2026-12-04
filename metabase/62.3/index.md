@@ -14,13 +14,14 @@ description: Metabase 开源版和商业版 62.3 的中文更新总结及双语 
 
 ## 概览
 
-本版提供解释搜索结果的调试 API，修复 MySQL、PlanetScale 升级后数据表不再可用，以及租户子集合故障。 [官网 Changelog](https://www.metabase.com/changelog/62#metabase-623)
+Metabase 62.3 新增搜索调试 API 并优化了 MCP 可视化选项、根集合创建与 SQL 防护技能调用，重点修复 MySQL/PlanetScale 升级至 62 后表被置为非活动状态的故障、租户子集合异常以及搜索排序退化问题。 [官网 Changelog](https://www.metabase.com/changelog/62#metabase-623)
 
 ## New Feature
 
-- 可通过调试 API 查询某实体未出现在搜索结果中的原因。
+- **搜索调试与 MCP 增强（OSS / Pro / Enterprise）**：新增搜索调试 API 以解释实体未出现在搜索结果中的原因 (#76233)；MCP 创建内容支持遵循显式传入的 `null` `collection_id` (#75727)，修正 MCP Apps 可视化选项 (#75876) 并重命名内联图表开关 (#75859)；管理员通知改按通知 ID 分组 (#75928)。
+- **AI 防护技能优化（Pro/Enterprise）**：默认始终启用 SQL 防护技能以减少冗余工具调用 (#76176)，并修正转换功能升级页面的文案 (#74938)。
 
 ## Bugfix / Security
 
-- 修复升级到 1.62 后 MySQL 或 PlanetScale 中所有表被标记为非活动状态、导致图形界面问题失败的情况。
-- 修复租户子集合的创建和浏览问题，以及近期变更导致的搜索排序质量下降。
+- **MySQL/PlanetScale 升级与搜索修复（OSS / Pro / Enterprise）**：修复升级至 1.62 后 MySQL/PlanetScale 所有表被标记为非活动状态导致图形界面问题失败的问题 (#75929)，以及近期变更导致的搜索结果排序质量下降 (#76174)。
+- **多租户子集合修复（Pro/Enterprise）**：修复 62 版中无法正常创建和浏览租户子集合的问题 (#75968)。

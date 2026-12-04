@@ -4,7 +4,7 @@
 
 ## 本版有哪些更新？ | 62.1
 
-- [不兼容变更](https://www.metabase.com/changelog/62#breaking-changes--621)
+- [破坏性变更](https://www.metabase.com/changelog/62#breaking-changes--621)
 - [AI 更新](https://www.metabase.com/changelog/62#ai-updates--621)
 - [嵌入式分析更新](https://www.metabase.com/changelog/62#embedded-analytics-updates--621)
 - [新功能](https://www.metabase.com/changelog/62#new-features--621)
@@ -23,7 +23,7 @@
 - Docker 镜像： [`metabase/metabase-enterprise:v1.62.1.x`](https://hub.docker.com/r/metabase/metabase-enterprise/tags)
 - [下载 JAR](https://downloads.metabase.com/enterprise/v1.62.1.x/metabase.jar)
 
-## 不兼容变更 | 62.1
+## 破坏性变更 | 62.1
 
 我们[将旧版 Druid 驱动标记为已弃用](https://github.com/metabase/metabase/pull/75142)。请改用 Druid JDBC 连接器。
 
@@ -48,7 +48,7 @@
   - 配置了 SSO 时，默认使用需要身份验证的嵌入方式
   - 选择嵌入类型的同时选择要嵌入的实体
   - 以及其他改进
-  - 打开命令面板并输入“New embed”即可试用
+  - 打开命令面板并输入“新建嵌入”即可试用
 
 ## 新功能 | 62.1
 
@@ -57,28 +57,28 @@
   - 定义自己的可视化设置
   - 与 Metabase 下钻、工具提示和其他图表工具集成
   - 从这个[示例](https://github.com/metabase/custom-viz-thumbs)开始
-- **模式查看器**（仅限 Pro/Enterprise） ([#25956](https://github.com/metabase/metabase/issues/25956))
-  - 显示数据库中各模式的实体关系图（ERD）
+- **Schema 查看器**（仅限 Pro/Enterprise） ([#25956](https://github.com/metabase/metabase/issues/25956))
+  - 显示数据库中各 Schema 的实体关系图（ERD）
   - 查看关联表、字段和类型，也可聚焦特定表
-  - 前往 **Data Studio > Schema viewer** 试用
+  - 前往 **Data Studio > Schema 查看器**试用
 - **Metabase CLI**
   - 建立在 Metabase API 上的命令行界面
   - 可操作任意 Metabase 实体，包括创建仪表板、转换、指标等
-  - 针对与 AI 代理配合使用而设计
+  - 专为与 AI Agent 配合使用而设计
   - 在 npm 上查看 [Metabase CLI](https://www.npmjs.com/package/@metabase/cli)
-- **集中管理提醒**
-  - 可在一个位置管理整个实例的所有提醒，查找失去所属对象或发生错误的提醒，并可批量编辑或删除
-  - 目前仅支持提醒；订阅管理即将推出！
-  - 前往 **Admin > Tools > Alerts management**
+- **集中管理告警**
+  - 可在一个位置管理整个实例的所有告警，查找失去所属对象或发生错误的告警，并可批量编辑或删除
+  - 目前仅支持告警；订阅管理即将推出！
+  - 前往**管理 > 工具 > 告警管理**
 - **图片的内容安全策略**
   - 新增管理设置，用于配置仪表板、记录显示、工具提示等位置允许加载图片的 URL
   - 此前允许任意 URL
   - 使用自定义可视化时需要设置图片 CSP
-- **资料库中的子集合**（仅限 Pro/Enterprise）
+- **Library 中的子集合**（仅限 Pro/Enterprise）
   - 将表和指标整理到“市场营销”“销售”等子集合中
   - 适用集合权限规则
 
-## 值得关注的界面变化 | 62.1
+## 重要界面变更 | 62.1
 
 - 自定义主页和着陆页两项管理设置合并为一个主页设置
 - 将指标标签页的缓存配置移入 **…** 菜单
@@ -89,7 +89,7 @@
 - 为 ID 筛选器提供下拉选择和搜索输入
 - 移除已有活跃订阅的仪表板筛选器时显示警告
 - 运行转换只需要该转换的读取权限
-- 提高资料库集合项目的搜索排名
+- 提高 Library 集合项目的搜索排名
 - 在完整搜索页新增文档筛选器
 - 不再向尚未接受邀请的管理员用户发邮件
 
@@ -158,105 +158,105 @@
 
 **管理**
 
-- 从首页永久删除指标会让应用进入用户难以处理的状态 ([#74462](https://github.com/metabase/metabase/issues/74462))
-- 无法永久删除租户集合 ([#74461](https://github.com/metabase/metabase/issues/74461))
-- MongoDB 忽略 X.509 身份验证，即使使用 additional-options 也总是回退至 SCRAM-SHA-1 ([#73748](https://github.com/metabase/metabase/issues/73748))
-- 使用情况分析的活动日志中，与远程同步有关的条目版本始终为 null ([#73329](https://github.com/metabase/metabase/issues/73329))
-- 编辑字段可见性设置可能导致页面卡死 ([#72916](https://github.com/metabase/metabase/issues/72916))
-- 未填写访问令牌就保存远程同步设置后，无法编辑已选集合 ([#72745](https://github.com/metabase/metabase/issues/72745))
-- 通过配置文件启用 SCIM 但尚未生成令牌时，界面存在错误 ([#72236](https://github.com/metabase/metabase/issues/72236))
-- 要测试或轮换远程同步使用的 PAT，原先必须重新配置全部设置 ([#71149](https://github.com/metabase/metabase/issues/71149))
-- 在同一会话中删除数据库后，编辑组权限失败 ([#68793](https://github.com/metabase/metabase/issues/68793))
-- 管理设置“外观 > 品牌”中的“加载消息”翻译有误 ([#67513](https://github.com/metabase/metabase/issues/67513))
-- 在 MySQL 中为慢视图计算指纹不会超时，且每次同步都会重试 ([#65912](https://github.com/metabase/metabase/issues/65912))
-- 即使没有更改，每处理一个字段都会更新 metabase_table 中的 updated_at ([#44946](https://github.com/metabase/metabase/issues/44946))
+- 修复从首页永久删除指标后应用进入异常状态的问题 ([#74462](https://github.com/metabase/metabase/issues/74462))
+- 修复无法永久删除租户集合的问题 ([#74461](https://github.com/metabase/metabase/issues/74461))
+- 修复 MongoDB 忽略 X.509 身份验证（即使使用 additional-options 仍总是回退至 SCRAM-SHA-1）的问题 ([#73748](https://github.com/metabase/metabase/issues/73748))
+- 修复使用情况分析活动日志中远程同步相关条目的版本始终为 null 的问题 ([#73329](https://github.com/metabase/metabase/issues/73329))
+- 修复编辑字段可见性设置可能导致页面卡死的问题 ([#72916](https://github.com/metabase/metabase/issues/72916))
+- 修复未填写访问令牌即保存远程同步设置后无法编辑已选集合的问题 ([#72745](https://github.com/metabase/metabase/issues/72745))
+- 修复通过配置文件启用 SCIM 但尚未生成令牌时的界面错误 ([#72236](https://github.com/metabase/metabase/issues/72236))
+- 修复测试或轮换远程同步 PAT 时必须重新配置全部设置的问题 ([#71149](https://github.com/metabase/metabase/issues/71149))
+- 修复在同一会话中删除数据库后编辑组权限失败的问题 ([#68793](https://github.com/metabase/metabase/issues/68793))
+- 修复管理设置“外观 > 品牌”中“加载消息”翻译有误的问题 ([#67513](https://github.com/metabase/metabase/issues/67513))
+- 修复 MySQL 慢视图指纹计算不会超时且每次同步都会重试的问题 ([#65912](https://github.com/metabase/metabase/issues/65912))
+- 修复即使字段没有更改，每处理一个字段仍更新 metabase_table 中 updated_at 的问题 ([#44946](https://github.com/metabase/metabase/issues/44946))
 
 **数据库**
 
-- Mongo 驱动在 CI 中产生大量重复日志 ([#73514](https://github.com/metabase/metabase/issues/73514))
-- 启用 partial_revokes 时，MySQL 可编辑表检查失败 ([#73276](https://github.com/metabase/metabase/issues/73276))
-- Datediff 无法工作 ([#62148](https://github.com/metabase/metabase/issues/62148))
-- 在 Metabase 中使用 Athena 时，复杂正则表达式处理异常 ([#33878](https://github.com/metabase/metabase/issues/33878))
-- Apache Hive 不支持 Metabase 生成的含 ORDER BY 子句的 SQL ([#10973](https://github.com/metabase/metabase/issues/10973))
+- 修复 Mongo 驱动在 CI 中产生大量重复日志的问题 ([#73514](https://github.com/metabase/metabase/issues/73514))
+- 修复启用 partial_revokes 时 MySQL 可编辑表检查失败的问题 ([#73276](https://github.com/metabase/metabase/issues/73276))
+- 修复 Datediff 无法正常工作的问题 ([#62148](https://github.com/metabase/metabase/issues/62148))
+- 修复在 Metabase 中使用 Athena 时复杂正则表达式处理异常的问题 ([#33878](https://github.com/metabase/metabase/issues/33878))
+- 修复 Metabase 为 Apache Hive 生成不受支持的含 ORDER BY 子句 SQL 的问题 ([#10973](https://github.com/metabase/metabase/issues/10973))
 
 **嵌入**
 
-- `useExistingSession` 身份验证错误指向了错误的文档页 ([#74341](https://github.com/metabase/metabase/issues/74341))
-- 站点 URL 配置有误时，嵌入向导预览始终无法加载 ([#74340](https://github.com/metabase/metabase/issues/74340))
-- 将嵌入仪表板中的问题转换为 SQL 时给出警告 ([#74171](https://github.com/metabase/metabase/issues/74171))
-- SDK 开发模式记录 React 在渲染期间调用 setState 的警告 ([#73943](https://github.com/metabase/metabase/issues/73943))
+- 修复 `useExistingSession` 身份验证错误指向错误文档页的问题 ([#74341](https://github.com/metabase/metabase/issues/74341))
+- 修复站点 URL 配置有误时嵌入向导预览始终无法加载的问题 ([#74340](https://github.com/metabase/metabase/issues/74340))
+- 修复将嵌入仪表板中的问题转换为 SQL 时缺少警告提示的问题 ([#74171](https://github.com/metabase/metabase/issues/74171))
+- 修复 SDK 开发模式在渲染期间调用 setState 触发 React 警告日志的问题 ([#73943](https://github.com/metabase/metabase/issues/73943))
 
 **运维**
 
-- 登录请求日志没有记录登录者身份 ([#74017](https://github.com/metabase/metabase/issues/74017))
-- 推送远程同步更改可能失败，提示“No remote-syncable content available” ([#73880](https://github.com/metabase/metabase/issues/73880))
+- 修复登录请求日志未记录登录者身份的问题 ([#74017](https://github.com/metabase/metabase/issues/74017))
+- 修复推送远程同步更改可能失败并提示“No remote-syncable content available”的问题 ([#73880](https://github.com/metabase/metabase/issues/73880))
 
 **内容组织**
 
-- 在“浏览数据库”页面中，表的工具提示溢出 ([#74433](https://github.com/metabase/metabase/issues/74433))
-- 从回收站还原文档没有效果 ([#74243](https://github.com/metabase/metabase/issues/74243))
-- 搜索并点击“查看并筛选结果”后，无法更改搜索词 ([#71248](https://github.com/metabase/metabase/issues/71248))
-- CSV 数值识别存在问题 ([#57145](https://github.com/metabase/metabase/issues/57145))
-- 关闭侧栏时集合不显示面包屑导航 ([#46512](https://github.com/metabase/metabase/issues/46512))
-- 还原卡片或仪表板时在前端显示错误 ([#45070](https://github.com/metabase/metabase/issues/45070))
-- 点击事件弹窗中溢出菜单的外部区域时应关闭菜单 ([#41617](https://github.com/metabase/metabase/issues/41617))
+- 修复“浏览数据库”页面中表工具提示溢出的问题 ([#74433](https://github.com/metabase/metabase/issues/74433))
+- 修复从回收站还原文档无效的问题 ([#74243](https://github.com/metabase/metabase/issues/74243))
+- 修复搜索并点击“查看并筛选结果”后无法修改搜索词的问题 ([#71248](https://github.com/metabase/metabase/issues/71248))
+- 修复 CSV 数值识别存在异常的问题 ([#57145](https://github.com/metabase/metabase/issues/57145))
+- 修复关闭侧栏时集合不显示面包屑导航的问题 ([#46512](https://github.com/metabase/metabase/issues/46512))
+- 修复还原卡片或仪表板失败时前端未显示错误信息的问题 ([#45070](https://github.com/metabase/metabase/issues/45070))
+- 修复点击事件弹窗中溢出菜单外部区域时未能关闭菜单的问题 ([#41617](https://github.com/metabase/metabase/issues/41617))
 
 **查询**
 
-- 点击“持久化模型数据”开关后状态未更新 ([#74449](https://github.com/metabase/metabase/issues/74449))
-- 提高 SQL 编辑器自动补全建议的对比度 ([#74313](https://github.com/metabase/metabase/issues/74313))
-- Oracle：应用多个“包含”筛选器时，“此问题的 SQL”输出错误的 SQL ([#74086](https://github.com/metabase/metabase/issues/74086))
-- Prometheus 未记录 SQL 解析超时 ([#73180](https://github.com/metabase/metabase/issues/73180))
-- 透视表下钻错误地筛选了上一个日期区间 ([#71147](https://github.com/metabase/metabase/issues/71147))
-- 对模型列进行汇总时未遵循其格式元数据 ([#68692](https://github.com/metabase/metabase/issues/68692))
-- 网格地图的放大功能失效 ([#46916](https://github.com/metabase/metabase/issues/46916))
+- 修复点击“持久化模型数据”开关后状态未更新的问题 ([#74449](https://github.com/metabase/metabase/issues/74449))
+- 修复 SQL 编辑器自动补全建议对比度偏低的问题 ([#74313](https://github.com/metabase/metabase/issues/74313))
+- Oracle：修复应用多个“包含”筛选器时，“此问题的 SQL”输出错误 SQL 的问题 ([#74086](https://github.com/metabase/metabase/issues/74086))
+- 修复 Prometheus 未记录 SQL 解析超时的问题 ([#73180](https://github.com/metabase/metabase/issues/73180))
+- 修复透视表下钻错误筛选上一个日期区间的问题 ([#71147](https://github.com/metabase/metabase/issues/71147))
+- 修复对模型列汇总时未遵循其格式元数据的问题 ([#68692](https://github.com/metabase/metabase/issues/68692))
+- 修复网格地图放大功能失效的问题 ([#46916](https://github.com/metabase/metabase/issues/46916))
 
 **报表**
 
-- 筛选器下拉框中出现两条垂直滚动条 ([#74394](https://github.com/metabase/metabase/issues/74394))
-- 在 master 分支渲染仪表板卡片时，浏览器控制台充斥“Error getting setting graph.tooltip_columns”类型错误 ([#74132](https://github.com/metabase/metabase/issues/74132))
-- 堆叠系列的时间线事件工具提示无效 ([#74005](https://github.com/metabase/metabase/issues/74005))
-- “移动筛选器”下拉框中选中项的文字颜色错误 ([#73932](https://github.com/metabase/metabase/issues/73932))
-- [0.56.6] 柱状图忽略“更新仪表板筛选器”点击行为，转而触发跨筛选器下钻 ([#73448](https://github.com/metabase/metabase/issues/73448))
-- 桑基图的点击筛选器无法映射到来源、目标和值以外的列 ([#72932](https://github.com/metabase/metabase/issues/72932))
-- 替换数据源后未更新参数值来源的 card_id ([#72280](https://github.com/metabase/metabase/issues/72280))
-- 某些散点图中的框选筛选功能失效 ([#71073](https://github.com/metabase/metabase/issues/71073))
-- MySQL 表含 DATE 列时，可编辑表无法添加新行 ([#70647](https://github.com/metabase/metabase/issues/70647))
+- 修复筛选器下拉框中出现两条垂直滚动条的问题 ([#74394](https://github.com/metabase/metabase/issues/74394))
+- 修复在 master 分支渲染仪表板卡片时，浏览器控制台充斥“Error getting setting graph.tooltip_columns”类型错误的问题 ([#74132](https://github.com/metabase/metabase/issues/74132))
+- 修复堆叠系列的时间线事件工具提示失效的问题 ([#74005](https://github.com/metabase/metabase/issues/74005))
+- 修复“移动筛选器”下拉框中选中项文字颜色错误的问题 ([#73932](https://github.com/metabase/metabase/issues/73932))
+- [0.56.6] 修复柱状图忽略“更新仪表板筛选器”点击行为、转而触发跨筛选器下钻的问题 ([#73448](https://github.com/metabase/metabase/issues/73448))
+- 修复桑基图点击筛选器无法映射到来源、目标和值以外的列的问题 ([#72932](https://github.com/metabase/metabase/issues/72932))
+- 修复替换数据源后未更新参数值来源 card_id 的问题 ([#72280](https://github.com/metabase/metabase/issues/72280))
+- 修复部分散点图中框选筛选功能失效的问题 ([#71073](https://github.com/metabase/metabase/issues/71073))
+- 修复 MySQL 表含 DATE 列时可编辑表无法添加新行的问题 ([#70647](https://github.com/metabase/metabase/issues/70647))
 
 **可视化**
 
-- 仪表板中表格卡片的底部圆角显示异常 ([#74639](https://github.com/metabase/metabase/issues/74639))
-- Y 轴设置的“格式”区域出现多余的滚动条 ([#74530](https://github.com/metabase/metabase/issues/74530))
-- 按一天中的小时透视时，表头包含了当前日期 ([#74525](https://github.com/metabase/metabase/issues/74525))
-- 在 Cursor 中使用 MCP Apps 时图片无法加载 ([#74493](https://github.com/metabase/metabase/issues/74493))
-- 浅色模式下事件工具提示文字呈深色 ([#73664](https://github.com/metabase/metabase/issues/73664))
-- 瀑布图总计柱的工具提示显示了转换后的值 ([#72696](https://github.com/metabase/metabase/issues/72696))
-- 趋势卡片中主数值旁的下标文字被截断 ([#72443](https://github.com/metabase/metabase/issues/72443))
-- 同时含折线与柱形的堆叠柱状图中，横轴零值与柱标签重叠 ([#71396](https://github.com/metabase/metabase/issues/71396))
-- 启用自定义行数上限后，所填的值被重置 ([#71276](https://github.com/metabase/metabase/issues/71276))
-- 按系列拆分的条形图显示错误格式 ([#70230](https://github.com/metabase/metabase/issues/70230))
-- 数值以链接形式显示时未应用正确格式 ([#56876](https://github.com/metabase/metabase/issues/56876))
-- 更新透视表可视化的数据时出现显示异常 ([#56235](https://github.com/metabase/metabase/issues/56235))
+- 修复仪表板中表格卡片底部圆角显示异常的问题 ([#74639](https://github.com/metabase/metabase/issues/74639))
+- 修复 Y 轴设置“格式”区域出现多余滚动条的问题 ([#74530](https://github.com/metabase/metabase/issues/74530))
+- 修复按一天中的小时透视时表头包含当前日期的问题 ([#74525](https://github.com/metabase/metabase/issues/74525))
+- 修复在 Cursor 中使用 MCP Apps 时图片无法加载的问题 ([#74493](https://github.com/metabase/metabase/issues/74493))
+- 修复浅色模式下事件工具提示文字呈深色的问题 ([#73664](https://github.com/metabase/metabase/issues/73664))
+- 修复瀑布图总计柱工具提示显示转换后数值的问题 ([#72696](https://github.com/metabase/metabase/issues/72696))
+- 修复趋势卡片中主数值旁下标文字被截断的问题 ([#72443](https://github.com/metabase/metabase/issues/72443))
+- 修复同时含折线与柱形的堆叠柱状图中，横轴零值与柱标签重叠的问题 ([#71396](https://github.com/metabase/metabase/issues/71396))
+- 修复启用自定义行数上限后所填数值被重置的问题 ([#71276](https://github.com/metabase/metabase/issues/71276))
+- 修复按系列拆分的条形图显示错误格式的问题 ([#70230](https://github.com/metabase/metabase/issues/70230))
+- 修复数值以链接形式显示时未应用正确格式的问题 ([#56876](https://github.com/metabase/metabase/issues/56876))
+- 修复更新透视表可视化数据时出现显示异常的问题 ([#56235](https://github.com/metabase/metabase/issues/56235))
 
 **其他**
 
 <details>
 <summary>查看其他错误修复</summary>
 
-- 无法在 Claude Web 或 Claude Code 中使用 MCP ([#75084](https://github.com/metabase/metabase/issues/75084))
-- MCP：代理为 create_dashboard 的响应编造了链接 ([#74385](https://github.com/metabase/metabase/issues/74385))
-- 从 60 升级到 61 测试版再次失败 ([#74124](https://github.com/metabase/metabase/issues/74124))
-- 统计查询构建器需要点击两次“数据” ([#74115](https://github.com/metabase/metabase/issues/74115))
-- 在命令面板搜索静态操作时，首批结果延迟 500 毫秒出现 ([#73856](https://github.com/metabase/metabase/issues/73856))
-- 修订历史中显示集合 ID，取代 `null` ([#73681](https://github.com/metabase/metabase/issues/73681))
-- 通用 Select 组件不支持键入时匹配选项 ([#73546](https://github.com/metabase/metabase/issues/73546))
-- 对使用扩展拉丁字母的语言，备用字体显示效果不佳 ([#73544](https://github.com/metabase/metabase/issues/73544))
-- 设置为“自定义”时，调度器组件可能错位 ([#73343](https://github.com/metabase/metabase/issues/73343))
-- Python 转换界面中的组件相互重叠 ([#73290](https://github.com/metabase/metabase/issues/73290))
-- 编辑已保存的问题时出现累计布局偏移（CLS） ([#72599](https://github.com/metabase/metabase/issues/72599))
-- 切换数据库会清除正在编写的内联 SQL 提示词 ([#72372](https://github.com/metabase/metabase/issues/72372))
-- 保存转换弹窗打开时，未保存更改警告失效 ([#68355](https://github.com/metabase/metabase/issues/68355))
-- “删除订阅”确认弹窗的翻译不完整 ([#59667](https://github.com/metabase/metabase/issues/59667))
-- 问题设置弹窗会破坏导航 ([#53826](https://github.com/metabase/metabase/issues/53826))
+- 修复无法在 Claude Web 或 Claude Code 中使用 MCP 的问题 ([#75084](https://github.com/metabase/metabase/issues/75084))
+- MCP：修复 AI Agent 为 create_dashboard 响应编造链接的问题 ([#74385](https://github.com/metabase/metabase/issues/74385))
+- 修复从 60 升级到 61 测试版再次失败的问题 ([#74124](https://github.com/metabase/metabase/issues/74124))
+- 修复统计查询构建器需要点击两次“数据”的问题 ([#74115](https://github.com/metabase/metabase/issues/74115))
+- 修复在命令面板搜索静态操作时首批结果延迟 500 毫秒才出现的问题 ([#73856](https://github.com/metabase/metabase/issues/73856))
+- 修复修订历史中显示 `null` 而未显示集合 ID 的问题 ([#73681](https://github.com/metabase/metabase/issues/73681))
+- 修复通用 Select 组件不支持键入时匹配选项的问题 ([#73546](https://github.com/metabase/metabase/issues/73546))
+- 修复使用扩展拉丁字母的语言备用字体显示效果不佳的问题 ([#73544](https://github.com/metabase/metabase/issues/73544))
+- 修复设置为“自定义”时调度器组件可能错位的问题 ([#73343](https://github.com/metabase/metabase/issues/73343))
+- 修复 Python 转换界面中组件相互重叠的问题 ([#73290](https://github.com/metabase/metabase/issues/73290))
+- 修复编辑已保存的问题时出现累计布局偏移（CLS）的问题 ([#72599](https://github.com/metabase/metabase/issues/72599))
+- 修复切换数据库会清除正在编写的内联 SQL 提示词的问题 ([#72372](https://github.com/metabase/metabase/issues/72372))
+- 修复保存转换弹窗打开时未保存更改警告失效的问题 ([#68355](https://github.com/metabase/metabase/issues/68355))
+- 修复“删除订阅”确认弹窗翻译不完整的问题 ([#59667](https://github.com/metabase/metabase/issues/59667))
+- 修复问题设置弹窗破坏导航的问题 ([#53826](https://github.com/metabase/metabase/issues/53826))
 
 </details>

@@ -38,33 +38,33 @@
 
 ### 管理
 
-- 沙箱用户、模拟身份用户和数据库路由用户不再使用持久化模型的缓存，防止通过引用模型卡片绕过沙箱限制。 [#82579](https://github.com/metabase/metabase/pull/82579)
+- 修复沙箱用户、身份模拟用户和数据库路由用户误用持久化模型缓存，从而可能通过引用模型卡片绕过沙箱限制的问题。 [#82579](https://github.com/metabase/metabase/pull/82579)
 - 修复 mb git-sync 导出冲突。远程同步不再将冲突任务视为上次成功同步，重试时仍会检测并合并远端更改。 [#83683](https://github.com/metabase/metabase/pull/83683)
 
 ### 数据库
 
 - 修复 Postgres 展开 JSON 时因连接用户没有列的 SELECT 权限而报“permission denied”，并跳过整张表字段同步的问题。 [#83790](https://github.com/metabase/metabase/issues/83790)
-- 同步时，_metabase_metadata 表只能设置描述性元数据属性。 [#83886](https://github.com/metabase/metabase/pull/83886)
+- 修复同步时 _metabase_metadata 表可修改非描述性属性的问题，现仅允许设置描述性元数据属性。 [#83886](https://github.com/metabase/metabase/pull/83886)
 
-### 运行维护
+### 运维
 
 - 修复删除仪表板会永久删除订阅的问题。 [#81667](https://github.com/metabase/metabase/issues/81667)
-- 移除邮件提醒和订阅中表格摘要的链接，整张表已经是链接。 [#34165](https://github.com/metabase/metabase/issues/34165)
+- 修复邮件提醒和订阅中表格摘要重复带链接的问题，现已移除该链接（整张表本身已是链接）。 [#34165](https://github.com/metabase/metabase/issues/34165)
 - 修复远程同步中创建公开链接后仪表板未标记为已更改的问题。 [#83004](https://github.com/metabase/metabase/issues/83004)
 
 ### 查询
 
-- 修复从 0.55 升级后 api/card/:card-id/query/export-format 返回 500 的问题。 [#81323](https://github.com/metabase/metabase/issues/81323)
+- 修复从 0.55 升级后，api/card/:card-id/query/export-format 返回 500 的问题。 [#81323](https://github.com/metabase/metabase/issues/81323)
 
 ### 仪表板
 
-- 修复更新问题时显示与移动问题有关的误导性错误消息。 [#82617](https://github.com/metabase/metabase/issues/82617)
-- 修复“更新仪表板筛选器”的点击行为影响表格所有行而非选定列、从而阻止在其他列上钻取或分组的问题。 [#82956](https://github.com/metabase/metabase/issues/82956)
+- 修复更新问题时显示与移动问题有关的误导性错误消息的问题。 [#82617](https://github.com/metabase/metabase/issues/82617)
+- 修复“更新仪表板筛选器”的点击行为影响表格所有行而非选定列、从而阻止在其他列上下钻或分组的问题。 [#82956](https://github.com/metabase/metabase/issues/82956)
 
 ### 文档
 
-- 修复没有根集合整理权限时，在现有文档中新建图表无法保存的问题。 [#81837](https://github.com/metabase/metabase/issues/81837)
+- 修复没有根集合 Curate 管理权限时，在现有文档中新建图表无法保存的问题。 [#81837](https://github.com/metabase/metabase/issues/81837)
 
-### 界面细节
+### 界面调整
 
-- 修正缓存失效策略框的顶部间距。 [#83884](https://github.com/metabase/metabase/issues/83884)
+- 修复缓存失效策略框顶部间距异常的问题。 [#83884](https://github.com/metabase/metabase/issues/83884)

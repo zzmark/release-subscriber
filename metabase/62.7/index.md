@@ -14,12 +14,12 @@ description: Metabase 开源版和商业版 62.7 的中文更新总结及双语 
 
 ## 概览
 
-本版主要降低权限请求和数据库健康检查的成本，并修复 Metabot 同比增长查询。 [官网 Changelog](https://www.metabase.com/changelog/62#metabase-627)
+Metabase 62.7 重点优化权限请求的内存开销与处理效率，降低数据库健康检查频次，并修复 Metabot 同比增长查询报错问题。 [官网 Changelog](https://www.metabase.com/changelog/62#metabase-627)
 
 ## Performance
 
-- 降低权限请求的内存占用，减少每个数据库运行健康检查的总次数。
+- **权限处理与健康检查优化（OSS / Pro / Enterprise）**：降低权限请求的内存占用 (#78723)、改进权限处理逻辑 (#78811)，并减少每个数据库执行健康检查的总次数 (#78813)。
 
 ## Bugfix / Security
 
-- 修复 Metabot 同比增长查询在聚合时报告“需要数值”的问题。
+- **Metabot 同比增长查询修复（Pro/Enterprise）**：修复 Metabot 执行同比增长查询时报错“expects a number in aggregation”（聚合需要数值）的问题 (#78494)。

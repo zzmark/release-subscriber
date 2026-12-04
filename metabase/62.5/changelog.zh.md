@@ -22,8 +22,8 @@
 
 **管理**
 
-- 权限图较大时，创建数据库连接可能耗尽内存 ([#76644](https://github.com/metabase/metabase/issues/76644))
+- 修复权限图较大时创建数据库连接可能导致内存耗尽的问题 ([#76644](https://github.com/metabase/metabase/issues/76644))
 
 **报表**
 
-- 可视化编辑器：仪表板卡片的可视化设置无法保存，重新加载后会还原 ([#76819](https://github.com/metabase/metabase/issues/76819))
+- 可视化编辑器：修复仪表板卡片可视化设置无法保存、重新加载后还原的问题 ([#76819](https://github.com/metabase/metabase/issues/76819))

@@ -18,7 +18,7 @@
 
 ### 管理
 
-- 通过 API 创建原生查询操作需要原生查询权限 [#80612](https://github.com/metabase/metabase/pull/80612)
+- 通过 API 创建原生查询数据操作（Action）需要原生查询权限 [#80612](https://github.com/metabase/metabase/pull/80612)
 - 为测试订阅的端点增加权限检查 [#80136](https://github.com/metabase/metabase/pull/80136)
 
 ### 数据库
@@ -33,7 +33,7 @@
 
 ### 管理
 
-- 发送通知和使用内联渠道需要写入权限 [#80069](https://github.com/metabase/metabase/pull/80069)
+- 修复发送通知和使用内联渠道缺少写入权限校验的问题 [#80069](https://github.com/metabase/metabase/pull/80069)
 
 ### 数据库
 
@@ -41,7 +41,7 @@
 
 ### 运维
 
-- 将序列化数据导入旧版 Metabase 可能在没有警告的情况下损坏内容 [#78849](https://github.com/metabase/metabase/issues/78849)
+- 修复将序列化数据导入旧版 Metabase 时可能在无警告情况下损坏内容的问题 [#78849](https://github.com/metabase/metabase/issues/78849)
 
 ### 查询
 
@@ -49,4 +49,4 @@
 
 ### 未分类
 
-- 切换到组级权限时，未清除“所有租户用户”的 Metabot 访问权限 [#80394](https://github.com/metabase/metabase/issues/80394)
+- 修复切换到组级权限时未清除“所有租户用户”的 Metabot 访问权限的问题 [#80394](https://github.com/metabase/metabase/issues/80394)

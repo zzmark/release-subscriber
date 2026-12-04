@@ -31,9 +31,9 @@
 
 **管理**
 
-- 无法在界面中使用 SQL 问题配置沙箱 ([#74290](https://github.com/metabase/metabase/issues/74290))
-- 点击“Install in Cursor”只会切换开关，无法启动安装 ([#74258](https://github.com/metabase/metabase/issues/74258))
+- 修复无法在界面中使用 SQL 问题配置沙箱的问题 ([#74290](https://github.com/metabase/metabase/issues/74290))
+- 修复点击“Install in Cursor”只会切换开关而无法启动安装的问题 ([#74258](https://github.com/metabase/metabase/issues/74258))
 
 **嵌入**
 
-- 笔记本编辑器中的保存按钮错误地左对齐 ([#73835](https://github.com/metabase/metabase/issues/73835))
+- 修复笔记本编辑器中的保存按钮错误左对齐的问题 ([#73835](https://github.com/metabase/metabase/issues/73835))

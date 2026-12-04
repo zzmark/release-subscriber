@@ -14,12 +14,12 @@
 - Docker 镜像：[`metabase/metabase-enterprise:v1.64.5.x`](https://hub.docker.com/r/metabase/metabase-enterprise/tags)
 - [下载 JAR](https://downloads.metabase.com/enterprise/v1.64.5.x/metabase.jar)
 
-## 功能增强 | 64.5
+## 改进 | 64.5
 
 ### 管理
 
 - 新增 MB_SQL_PARSING_TIMEOUT_MS 环境设置，可配置 SQL 解析超时时间（默认 30 秒）。 [#86085](https://github.com/metabase/metabase/pull/86085)
-- 以模拟身份执行的原生查询现在按原始文本进行校验，拒绝隐藏在超长列表中的额外语句，并检查每个原生查询阶段（含连接数据源）。 [#84202](https://github.com/metabase/metabase/pull/84202)
+- 以身份模拟执行的原生查询现在按原始文本进行校验，拒绝隐藏在超长列表中的额外语句，并检查每个原生查询阶段（含连接数据源）。 [#84202](https://github.com/metabase/metabase/pull/84202)
 - 自托管实例和开源版实例默认向 Metabase Track 发送匿名分析数据，并遵循匿名跟踪设置。 [#84252](https://github.com/metabase/metabase/pull/84252)
 
 ### 数据库
@@ -48,14 +48,14 @@
 
 ### 管理
 
-- 远程同步不再将发生冲突的同步记为上次同步；重试时仍会检测并合并远程更改。 [#83684](https://github.com/metabase/metabase/pull/83684)
-- MB_TRACING_ENABLED 在 63.21.1 中不生效。 [#85691](https://github.com/metabase/metabase/issues/85691)
+- 修复远程同步将发生冲突的同步记为上次同步的问题，重试时仍会检测并合并远程更改。 [#83684](https://github.com/metabase/metabase/pull/83684)
+- 修复 MB_TRACING_ENABLED 在 63.21.1 中不生效的问题。 [#85691](https://github.com/metabase/metabase/issues/85691)
 
 ### 数据库
 
-- ClickHouse：安装 0.64.4 补丁后，只读连接失败（`Cannot modify 'max_execution_time' setting in readonly mode`）。 [#85850](https://github.com/metabase/metabase/issues/85850)
-- 身份模拟查询的验证会使每次查询增加 10–40 秒。 [#85833](https://github.com/metabase/metabase/issues/85833)
+- ClickHouse：修复安装 0.64.4 补丁后只读连接失败（`Cannot modify 'max_execution_time' setting in readonly mode`）的问题。 [#85850](https://github.com/metabase/metabase/issues/85850)
+- 修复身份模拟查询验证导致每次查询增加 10–40 秒延迟的问题。 [#85833](https://github.com/metabase/metabase/issues/85833)
 
 ### AI
 
-- 当 `construct_notebook_query` 拒绝对分组连接列的引用时（`:lib/uuid` 缺少必需键），Metabot 返回空白响应并停止。 [#83294](https://github.com/metabase/metabase/issues/83294)
+- Metabot：修复 `construct_notebook_query` 拒绝对分组连接列的引用（`:lib/uuid` 缺少必需键）后返回空白响应并停止的问题。 [#83294](https://github.com/metabase/metabase/issues/83294)

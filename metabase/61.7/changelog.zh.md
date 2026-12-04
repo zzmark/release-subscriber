@@ -29,8 +29,8 @@
 
 **管理**
 
-- 升级后使用情况分析可能失效 ([#76421](https://github.com/metabase/metabase/issues/76421))
+- 修复升级后使用情况分析可能失效的问题 ([#76421](https://github.com/metabase/metabase/issues/76421))
 
 **内容组织**
 
-- 提及另一张图表时无法向文档添加评论 ([#70536](https://github.com/metabase/metabase/issues/70536))
+- 修复提及另一张图表时无法向文档添加评论的问题 ([#70536](https://github.com/metabase/metabase/issues/70536))
