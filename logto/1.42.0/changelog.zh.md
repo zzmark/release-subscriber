@@ -1,118 +1,112 @@
-
-
-
 <img width="4240" height="2384" alt="logto-changelog-2026" src="https://github.com/user-attachments/assets/d1886510-f18d-4144-b3a2-6852eb88d84c" />
 
-## 亮点
+## 更新亮点
 
-- **自定义域验证文件**：从活动自定义域提供小文本或 JSON 验证文件，因此按文件验证域所有权的第三方服务不再需要单独的主机。
-- **电子邮件访问规则**：新的电子邮件允许列表加上通配符地址和域模式使租户可以精确控制可以注册或链接的电子邮件。
-- **重置密码魔术链接**：重置密码登陆页面现在可以验证一次性令牌魔术链接。
-- **OIDC 提供程序升级到 node-oidc-provider v9**：撤销不透明访问令牌现在会撤销整个授权，并且 RFC 8414 授权服务器元数据端点可用。
-- **强化的出站请求**：OIDC 提供商 SSRF 保护现在默认启用 - 到达专用网络依赖方的自托管部署必须明确选择退出。
+- **自定义域名验证文件**：直接通过已生效的自定义域名提供小型文本或 JSON 验证文件，需通过文件验证域名所有权的第三方服务不再需要额外托管主机。
+- **邮箱访问规则**：新增邮箱允许列表以及地址和域名通配符模式，让租户能够精细控制允许注册或关联的邮箱。
+- **密码重置 Magic Link**：密码重置落地页现已支持验证一次性令牌 Magic Link。
+- **OIDC 提供方升级至 node-oidc-provider v9**：撤销不透明访问令牌现会同步撤销整个授权，同时新增 RFC 8414 授权服务器元数据端点。
+- **出站请求加固**：OIDC 提供方 SSRF 防护现已默认启用——需要访问私有网络中依赖方的自托管部署必须显式选择关闭。
 
-## 新功能和增强功能
+## 新功能与增强
 
-### 自定义域验证文件
+### 自定义域名验证文件
 
-管理员现在可以从控制台 -> 租户设置 -> 域将小型验证文件附加到活动的自定义域，而 Logto 无需对任何特定于提供商的行为进行建模。
+管理员现可在“控制台 -> 租户设置 -> 域名”中为已生效的自定义域名附加小型验证文件，无需 Logto 为各服务提供方单独建模。
 
-每个文件有：
+每个文件满足以下规范：
 
-- 路径可以是带有扩展名的根级文件名（例如“/verify.txt”），也可以是“/.well-known/”下的路径。
-- `text/plain` 或 `application/json` 的内容类型。 JSON 内容在保存时进行验证。
-- 内容最多 16 KB。
+- 路径为根目录下带扩展名的文件名（例如 `/verify.txt`）或位于 `/.well-known/` 下的路径。
+- 内容类型为 `text/plain` 或 `application/json`，保存时会校验 JSON 内容合法性。
+- 文件内容大小上限为 16 KB。
 
-每个域最多可以配置 10 个文件，并且路径必须是唯一的。 Logto 提供与配置的内容类型和响应强化精确匹配的“GET”和“HEAD”；现有 Logto 路由始终优先于同一路径中的验证文件。控制台体验已针对所有支持的语言进行了本地化。
+每个域名最多可配置 10 个文件，且路径必须唯一。Logto 对精确匹配的 `GET` 和 `HEAD` 请求按配置的内容类型返回响应并实施响应安全加固；若同一路径存在既有 Logto 路由，Logto 路由始终优先。控制台界面已完成所有受支持语言的本地化。
 
-### 电子邮件访问规则：白名单和通配符模式
+### 邮箱访问规则：允许列表与通配符模式
 
-电子邮件阻止列表策略已扩展为更完整的电子邮件访问规则集。
+邮箱阻止列表策略已扩展为更完整的邮箱访问规则。
 
-- **自定义电子邮件白名单**：配置电子邮件地址、域或通配符模式的白名单。设置后，在电子邮件注册和帐户电子邮件更新中，新注册和新链接的电子邮件仅接受匹配的电子邮件。
-- **通配符模式**：允许列表和阻止列表都接受通配符电子邮件地址和域模式，例如“foo*@example.com”、“*@example.com”和“@*.example.com”，以及确切的地址（“bar@example.com”）和域（“@example.com”）。
-- **冲突警告**：当允许列表条目也与阻止规则匹配、当允许列表条目在电子邮件子寻址被阻止时使用加号以及当组合规则根本不允许任何新电子邮件通过时，控制台会发出警告。
+- **自定义邮箱允许列表**：支持配置由邮箱地址、域名或通配符模式组成的允许列表。设置后，无论是邮箱注册还是账户邮箱更新，仅匹配允许列表的邮箱才可完成新注册或新关联。
+- **通配符模式**：允许列表和阻止列表除精确地址（`bar@example.com`）与域名（`@example.com`）外，现均支持邮箱地址和域名通配符模式，例如 `foo*@example.com`、`*@example.com` 和 `@*.example.com`。
+- **冲突警告**：当允许列表条目同时命中阻止规则、禁用邮箱子地址时允许列表条目包含加号，或组合规则会导致所有新邮箱都被拦截时，控制台会给出警告提示。
 
-这两个功能均在控制台 -> 安全 -> 电子邮件阻止列表中配置。匹配和验证逻辑现在通过“@logto/core-kit”中的可重用帮助程序共享。
+两项功能均在“控制台 -> 安全 -> 邮箱阻止列表”中配置。匹配与校验逻辑现已通过 `@logto/core-kit` 中的可复用工具函数共享。
 
-### 重置密码魔法链接
+### 密码重置 Magic Link
 
-体验应用程序现在支持密码重置流程，除了验证码之外，还可以直接从重置密码登录页面验证一次性令牌魔术链接。
+登录体验应用现除验证码外，还支持直接在密码重置落地页验证一次性令牌 Magic Link 以完成密码重置流程。
 
-### `Grant.LimitExceeded` webhook 事件
+### `Grant.LimitExceeded` Webhook 事件
 
-当 OIDC 授权因应用程序超出其允许的最大授权限制而被逐出时，Logto 现在会触发“Grant.LimitExceeded” Webhook 事件，该事件可以像任何其他事件一样在控制台 Webhook 设置中进行选择。
+当应用超出最大并发授权上限并驱逐 OIDC 授权时，Logto 现会触发 `Grant.LimitExceeded` Webhook 事件，可像其他事件一样在控制台 Webhook 设置中选择订阅。
 
-有效负载报告“userId”、“applicationId”、“revokedGrantIds”、“maxAllowedGrants”和“preRecationActiveGrantCount”。调度是即发即忘的：失败将记录为“TriggerHook.Grant.LimitExceeded”审核日志条目，并且永远不会阻止身份验证响应。
+事件载荷包含 `userId`、`applicationId`、`revokedGrantIds`、`maxAllowedGrants` 和 `preRevocationActiveGrantCount`。投递采用即发即弃（fire-and-forget）方式：投递失败会记录为 `TriggerHook.Grant.LimitExceeded` 审计日志条目，绝不阻塞认证响应。
 
-### OIDC 提供商升级到 node-oidc-provider v9
+### OIDC 提供方升级至 node-oidc-provider v9
 
-**安全**
+**安全性**
 
-- 撤销不透明访问令牌现在也会撤销同一授权下的每个令牌，包括刷新令牌。在 v8 中，刷新令牌在撤销后仍然可用，并且可以继续请求新的访问令牌。
+- 撤销不透明访问令牌现会同步撤销同一授权下的所有令牌，包括刷新令牌。在 v8 中，刷新令牌在访问令牌被撤销后仍可继续使用并请求新的访问令牌。
 
-**更新**
+**更新内容**
 
-- 撤销端点现在拒绝带有“unsupported_token_type”的 JWT 访问令牌，而不是像 v8 那样返回成功响应而不实际撤销任何内容。
-- 添加了 RFC 8414 授权服务器元数据端点 (`/oidc/.well-known/oauth-authorization-server`)。
-- 从令牌端点颁发的 ID 令牌中删除了冗余的“at_hash”声明。
-- ID 令牌不再包含可选的“typ:“JWT””标头。 OpenID Connect 将 ID 令牌定义为 JWT，并且不需要客户端验证此标头。
+- 令牌撤销端点现会以 `unsupported_token_type` 拒绝 JWT 访问令牌，而不再像 v8 那样在未实际撤销任何内容的情况下返回成功响应。
+- 新增 RFC 8414 授权服务器元数据端点（`/oidc/.well-known/oauth-authorization-server`）。
+- 移除令牌端点签发的 ID 令牌中冗余的 `at_hash` 声明。
+- ID 令牌不再包含可选的 `typ: "JWT"` 请求头。OpenID Connect 规范已将 ID 令牌定义为 JWT，并不要求客户端校验该头字段。
 
-**自定义 ID 令牌验证所需的操作**
+**自定义 ID 令牌验证需要执行的操作**
 
+如果使用官方 Logto SDK，则无需任何操作。如果你的集成自行执行了自定义 ID 令牌验证：
 
+- 若验证逻辑要求令牌端点返回的 ID 令牌必须包含 `at_hash` 声明，请更新逻辑以允许该声明缺省。
+- 若验证逻辑要求必须包含 `typ: "JWT"` 请求头，请更新逻辑以允许该头字段缺省。
 
-使用官方 Logto SDK 时无需执行任何操作。如果您的集成执行自定义 ID 令牌验证：
+### HTTP 框架升级至 Koa 3
 
-- 如果它需要对令牌端点返回的 ID 令牌进行“at_hash”声明，请更新它以允许声明不存在。
-- 如果需要 `typ: "JWT"` 标头，请更新它以允许标头不存在。
+Logto 现已运行于 Koa 3——该活跃维护版本线会优先获得 Koa 的安全修复。预期不会带来任何行为变更：所有端点、OIDC 流程和 API 响应均与此前完全一致。
 
-### HTTP框架升级至Koa 3
+## 错误修复与稳定性
 
-Logto 现在运行在 Koa 3 上，这是一个积极维护的版本系列，首先接收 Koa 的安全修复程序。预计行为不会发生变化：所有端点、OIDC 流和 API 响应的行为与以前完全相同。
+### 安全与 API 加固
 
-## 错误修复和稳定性
+- 管理 API 不再暴露内部应用密钥。
+- 公开的登录体验响应不再返回邮箱阻止列表策略。
+- 通过账户 API 获取已存储的第三方提供方访问令牌现要求具备 `identities` 用户作用域，与其他社交和企业 SSO 身份端点保持一致。
+- 账户 API 不再向被阻止的邮箱地址发送验证码。
+- 邮箱和邮箱域名校验现要求完整匹配，并执行更严格的域名标签检查。
 
-### 安全性和 API 强化
+### 登录体验与账户中心
 
-- 内部应用程序机密不再通过管理 API 公开。
-- 公共登录体验响应中不再返回电子邮件阻止列表策略。
-- 现在，通过帐户 API 检索存储的第三方提供商访问令牌需要“身份”用户范围，以匹配其他社交和企业 SSO 身份端点。
-- 帐户 API 验证码不再发送到被阻止的电子邮件地址。
-- 电子邮件和电子邮件域验证现在匹配完整的值并强制执行更严格的域标签。
+- 当社交或 SSO 注册流程被邮箱访问规则拒绝时，用户确认错误后现会返回 Logto 登录页面，而不再跳回外部身份提供方。
+- 用户通过账户 API 绑定验证因素后，现会自动启用 MFA。
 
-### 体验与账户中心
+### 数据完整性与存储
 
-- 当社交或 SSO 注册流程被电子邮件访问规则拒绝时，确认错误现在会将用户返回到 Logto 登录页面，而不是导航回外部身份提供商。
-- 用户通过帐户 API 绑定因素后，现在会自动启用 MFA。
-
-### 数据完整性和存储
-
-- 创建新的电子邮件或短信连接器现在可以在单个数据库事务中运行旧连接器的插入和清理。以前，两个语句之间的崩溃可能会留下重复的连接器。
-- Redis 集群凭据现在采用百分比解码，因此当用户名或密码包含 URL 保留字符时连接会成功。
-- 现在可以为使用“rediss”协议的 Redis 集群连接正确启用 TLS。
+- 创建新的邮件或短信连接器时，插入新记录与清理旧连接器现于同一数据库事务中执行，避免此前两条语句间发生崩溃导致残留重复连接器的问题。
+- Redis 集群凭据现会进行 URL 百分号解码，因此用户名或密码包含 URL 保留字符时也可正常连接。
+- 使用 `rediss` 协议的 Redis 集群连接现已正确启用 TLS。
 
 ## 连接器
 
-- **jose v6**：Apple、Google、OAuth 和 OIDC 连接器现在使用 jose 6，它在 Web Crypto API 而不是 Node 的加密模块上运行。令牌签名和 ID 令牌验证的行为与以前完全相同。
-- **GitLab**：删除了未使用的“jose”依赖项，因此安装连接器不再拉入从未导入的包。
-- **阿里云短信**：香港电话号码现在被视为海外号码。
-- **阿里云短信验证服务（MAS）**：签名现在以自由文本形式输入，而不是下拉列表，因此如果阿里云再次轮换签名，签名仍然有效。
+- **jose v6**：Apple、Google、OAuth 和 OIDC 连接器现已升级使用基于 Web Crypto API（替代 Node.js crypto 模块）的 jose 6。令牌签名与 ID 令牌验证行为与此前保持一致。
+- **GitLab**：移除未使用的 `jose` 依赖，安装该连接器时不再拉取从未导入的包。
+- **阿里云短信**：香港手机号码现按海外号码处理。
+- **阿里云短信认证服务（MAS）**：签名改为自由文本输入而非下拉菜单，避免阿里云再次调整签名时导致配置失效。
 
-## 自托管和 OSS 注释
+## 自托管与 OSS 说明
 
-- **需要采取行动 - OIDC 提供商 SSRF 保护**：出站请求安全性得到加强，并且现在默认启用 SSRF 保护。需要到达专用网络上受信任的依赖方端点的自托管部署必须在启动 Logto 之前设置“OIDC_PROVIDER_SSRF_PROTECTION_DISABLED=true”；否则保持变量未设置。
-- **需要数据库迁移**：此版本附带架构变更（自定义域验证文件，以及内部索引和表）。升级后，在启动新版本之前运行数据库变更命令（“@logto/cli”/core 映像中的“npm run alterdeploy”，或“logto db alterdeploy”）。请参阅[升级指南](https://docs.logto.io/logto-oss/upgrading-oss-version)。
-- **自定义 ID 令牌验证**：请参阅上面的 node-oidc-provider v9 部分，了解“at_hash”和“typ”标头更改。
+- **需要操作 — OIDC 提供方 SSRF 防护**：出站请求安全性已加强，SSRF 防护现已默认启用。需要访问私有网络中受信任依赖方端点的自托管部署，必须在启动 Logto 前设置 `OIDC_PROVIDER_SSRF_PROTECTION_DISABLED=true`；否则请保持该变量未设置。
+- **需要数据库迁移**：本版本包含数据库结构变更（自定义域名验证文件以及内部索引和表）。升级后、启动新版本之前，请运行数据库变更命令（在 `@logto/cli`/core 镜像中执行 `npm run alteration deploy`，或执行 `logto db alteration deploy`）。参见[升级指南](https://docs.logto.io/logto-oss/upgrading-oss-version)。
+- **自定义 ID 令牌验证**：关于 `at_hash` 和 `typ` 请求头的变更，请参见上方的 node-oidc-provider v9 章节。
 
 ## 贡献者
 
-非常感谢在此版本中提供工作的社区成员：
+衷心感谢以下社区成员，他们的工作已随本版本发布：
 
-- [@Kathircpe](https://github.com/Kathircpe) - `Grant.LimitExceeded` webhook 事件 ([#9230](https://github.com/logto-io/logto/pull/9230)) 和交易无密码连接器替换 ([#9277](https://github.com/logto-io/logto/pull/9277))
-- [@d4nyll](https://github.com/d4nyll) - Redis 集群凭证解码 ([#9145](https://github.com/logto-io/logto/pull/9145)) 和 `rediss` TLS 修复 ([#9144](https://github.com/logto-io/logto/pull/9144))
+- [@Kathircpe](https://github.com/Kathircpe) - `Grant.LimitExceeded` Webhook 事件 ([#9230](https://github.com/logto-io/logto/pull/9230)) 以及事务性无密码连接器替换 ([#9277](https://github.com/logto-io/logto/pull/9277))
+- [@d4nyll](https://github.com/d4nyll) - Redis 集群凭据解码 ([#9145](https://github.com/logto-io/logto/pull/9145)) 以及 `rediss` TLS 修复 ([#9144](https://github.com/logto-io/logto/pull/9144))
 - [@sjh9714](https://github.com/sjh9714) - 阿里云短信香港号码处理 ([#9111](https://github.com/logto-io/logto/pull/9111))
-- [@CertStone](https://github.com/CertStone) - 自由文本阿里云 SMS MAS 签名 ([#9228](https://github.com/logto-io/logto/pull/9228))
+- [@CertStone](https://github.com/CertStone) - 阿里云短信认证（MAS）自由文本签名 ([#9228](https://github.com/logto-io/logto/pull/9228))
 
-有关更改的完整列表，请参阅[完整更改日志](https://github.com/logto-io/logto/blob/master/packages/core/CHANGELOG.md)。
-
+完整的变更列表请参见[完整 Changelog](https://github.com/logto-io/logto/blob/master/packages/core/CHANGELOG.md)。

@@ -23,19 +23,19 @@
 
 ### API 资源查询优化
 
-- **线性时间的作用域匹配**：在 `GET /api/resources?includeScopes=true` 中，使用 `Map.groupBy` 和 PostgreSQL 数组绑定（`= ANY(...)`）将作用域匹配到 API 资源，现在以线性时间完成。这消除了二次时间复杂度导致的速度下降，并解决了资源超过 65,535 个的租户遇到的失败问题（[#9715](https://github.com/logto-io/logto/pull/9715)）。
-- **排除管理 API 资源**：`GET /api/resources` 现在接受 `excludeManagementApis` 查询参数，在数据库层面筛除内部 Logto 管理 API 资源。第三方应用、动态应用、组织角色和用户角色的控制台权限选择器现在使用这一筛选条件，不再将所有资源加载到浏览器中，从而避免资源较多的租户遇到界面超时（[#9716](https://github.com/logto-io/logto/pull/9716)）。
+- **线性时间的作用域匹配**：在 `GET /api/resources?includeScopes=true` 中，使用 `Map.groupBy` 和 PostgreSQL 数组绑定（`= ANY(...)`）将作用域匹配到 API 资源，现在以线性时间完成。这消除了二次时间复杂度导致的速度下降，并解决了资源超过 65,535 个的租户遇到的失败问题 ([#9715](https://github.com/logto-io/logto/pull/9715))。
+- **排除管理 API 资源**：`GET /api/resources` 现在接受 `excludeManagementApis` 查询参数，在数据库层面筛除内部 Logto 管理 API 资源。第三方应用、动态应用、组织角色和用户角色的控制台权限选择器现在使用这一筛选条件，不再将所有资源加载到浏览器中，从而避免资源较多的租户遇到界面超时 ([#9716](https://github.com/logto-io/logto/pull/9716))。
 
 ## 错误修复与稳定性
 
 ### 文档
 
-- **Next.js App Router 指南**：更新 Next.js App Router 快速入门中的 `app/page.tsx` 示例，将 `Home` 声明为 `async` 组件，修复 TypeScript 错误 `TS1308`（[#9692](https://github.com/logto-io/logto/pull/9692)）。感谢 [@timokoethe](https://github.com/timokoethe)。
+- **Next.js App Router 指南**：更新 Next.js App Router 快速入门中的 `app/page.tsx` 示例，将 `Home` 声明为 `async` 组件，修复 TypeScript 错误 `TS1308` ([#9692](https://github.com/logto-io/logto/pull/9692))。感谢 [@timokoethe](https://github.com/timokoethe)。
 
 ## 贡献者
 
 衷心感谢在本次发布中贡献代码的社区成员：
 
-- [@timokoethe](https://github.com/timokoethe) - 修正 Next.js App Router 指南中的异步首页组件（[#9692](https://github.com/logto-io/logto/pull/9692)）（首次贡献）
+- [@timokoethe](https://github.com/timokoethe) - 修正 Next.js App Router 指南中的异步首页组件 ([#9692](https://github.com/logto-io/logto/pull/9692))（首次贡献）
 
 **完整 Changelog**：https://github.com/logto-io/logto/compare/v1.44.0...v1.45.0

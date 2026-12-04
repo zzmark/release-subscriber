@@ -14,8 +14,8 @@ description: Logto 1.40.1 的中文更新总结、原始 Changelog 与简体中�
 
 ## 概览
 
-这是包发布一致性修复，发布 `@logto/core-kit@2.10.0`，补齐 1.40.0 遗漏的 Custom UI CSP 与受保护应用作用域相关导出。
+Logto 1.40.1 是一个包发布一致性补丁，补发在 v1.40.0 中因遗漏 changeset 而滞留在 `2.9.0` 的 `@logto/core-kit@2.10.0`，补齐自定义 UI CSP 工具方法及受保护应用额外作用域导出。
 
 ## Bugfix / Security
 
-- 补发 `@logto/core-kit@2.10.0` 并恢复下游依赖同步。
+- 发布 `@logto/core-kit@2.10.0`，补齐自定义 CSP 工具方法与受保护应用额外作用域导出，修复下游包因引用缺失导出导致的版本不同步问题。

@@ -27,7 +27,7 @@
 
 - **更长的用户 ID**：`users.id` 及引用它的所有列原先限制为 12 或 21 个字符，现在最多可包含 128 个字符。
 - **创建用户时指定自定义用户 ID**（仅限 Logto OSS）：`POST /api/users` 接受可选的 `id`，最多 128 个字符，可使用字母、数字以及 `_ - . @ : + = |`。从其他身份提供方迁移时，可用它保留 `auth0|abc123` 或 UUID 等 ID。如果 ID 已被占用，请求会失败并返回 `user.id_already_in_use`。Logto Cloud 不支持此功能。参见[保留现有用户 ID](https://docs.logto.io/user-management/user-migration#keep-existing-user-ids)。
-- **根据外部身份查找用户**：`GET /api/users` 接受 `identityType`、`identityProvider` 和 `identityId`，用于精确查找。使用 `identityType=social` 时，指定连接器目标（例如 `dingtalk`）；使用 `identityType=sso` 时，指定企业 SSO 的签发方，并提供该身份提供方签发的用户标识符。身份筛选条件与其他搜索筛选条件通过 AND 逻辑组合。参见[根据外部身份查找](https://docs.logto.io/user-management/advanced-user-search#look-up-by-external-identity)。感谢 [@JunWang666](https://github.com/JunWang666)（[#9572](https://github.com/logto-io/logto/pull/9572)）。
+- **根据外部身份查找用户**：`GET /api/users` 接受 `identityType`、`identityProvider` 和 `identityId`，用于精确查找。使用 `identityType=social` 时，指定连接器目标（例如 `dingtalk`）；使用 `identityType=sso` 时，指定企业 SSO 的签发方，并提供该身份提供方签发的用户标识符。身份筛选条件与其他搜索筛选条件通过 AND 逻辑组合。参见[根据外部身份查找](https://docs.logto.io/user-management/advanced-user-search#look-up-by-external-identity)。感谢 [@JunWang666](https://github.com/JunWang666) ([#9572](https://github.com/logto-io/logto/pull/9572))。
 
 ### 机器人防护
 
@@ -38,7 +38,7 @@
 1. 部署可公开访问的 [Cap Standalone](https://capjs.js.org/guide/standalone/) 实例，并创建站点密钥。
 2. 前往**控制台 > 安全 > CAPTCHA**，使用实例端点、站点密钥和私密密钥添加 Cap。也可以通过 `PUT /api/captcha-provider` 配置，使用 `type: "Cap"`。
 
-将 Cap 用作 CAPTCHA 提供方时，登录页面的内容安全策略会允许访问 Cap 实例，并允许动态执行 JavaScript；后者是 Cap 的插桩验证挑战所必需的。感谢 [@imJack6](https://github.com/imJack6) 提出此需求（[#9404](https://github.com/logto-io/logto/issues/9404)）。
+将 Cap 用作 CAPTCHA 提供方时，登录页面的内容安全策略会允许访问 Cap 实例，并允许动态执行 JavaScript；后者是 Cap 的插桩验证挑战所必需的。感谢 [@imJack6](https://github.com/imJack6) 提出此需求 ([#9404](https://github.com/logto-io/logto/issues/9404))。
 
 #### reCAPTCHA Enterprise 评分阈值
 
@@ -123,14 +123,14 @@ ChatGPT 和 Codex 等 MCP 客户端遵循 MCP 授权规范，该规范只要求�
 
 衷心感谢以下社区成员，他们的工作已随本版本发布：
 
-- [@JunWang666](https://github.com/JunWang666) - 根据外部身份查找用户（[#9572](https://github.com/logto-io/logto/pull/9572)）（首次贡献）
-- [@Igor-Techsee](https://github.com/Igor-Techsee) - SAML 应用的身份验证策略（[#9563](https://github.com/logto-io/logto/pull/9563)）（首次贡献）
-- [@konlanx](https://github.com/konlanx) - `theme` 身份验证参数（[#9645](https://github.com/logto-io/logto/pull/9645)）
-- [@Kathircpe](https://github.com/Kathircpe) - reCAPTCHA Enterprise 评分阈值（[#9323](https://github.com/logto-io/logto/pull/9323)）
-- [@nicolaj0](https://github.com/nicolaj0) - 禁用浏览器自动翻译（[#9591](https://github.com/logto-io/logto/pull/9591)）（首次贡献）
-- [@Tyagiquamar](https://github.com/Tyagiquamar) - OIDC `none` 提示参数验证（[#9596](https://github.com/logto-io/logto/pull/9596)）以及钉钉 `rawData` 中的 `corpId`（[#9622](https://github.com/logto-io/logto/pull/9622)）（首次贡献）
-- [@ryanchou1994](https://github.com/ryanchou1994) - 数据库初始化前检查遗留的 PostgreSQL 角色（[#9573](https://github.com/logto-io/logto/pull/9573)）（首次贡献）
-- [@toyeshhm](https://github.com/toyeshhm) - 修复 Kakao 和 Naver 连接器的 README（[#9666](https://github.com/logto-io/logto/pull/9666)）（首次贡献）
-- [@darcyYe](https://github.com/darcyYe) - 按 Webhook 分别存储测试结果（[#9664](https://github.com/logto-io/logto/pull/9664)）
+- [@JunWang666](https://github.com/JunWang666) - 根据外部身份查找用户 ([#9572](https://github.com/logto-io/logto/pull/9572))（首次贡献）
+- [@Igor-Techsee](https://github.com/Igor-Techsee) - SAML 应用的身份验证策略 ([#9563](https://github.com/logto-io/logto/pull/9563))（首次贡献）
+- [@konlanx](https://github.com/konlanx) - `theme` 身份验证参数 ([#9645](https://github.com/logto-io/logto/pull/9645))
+- [@Kathircpe](https://github.com/Kathircpe) - reCAPTCHA Enterprise 评分阈值 ([#9323](https://github.com/logto-io/logto/pull/9323))
+- [@nicolaj0](https://github.com/nicolaj0) - 禁用浏览器自动翻译 ([#9591](https://github.com/logto-io/logto/pull/9591))（首次贡献）
+- [@Tyagiquamar](https://github.com/Tyagiquamar) - OIDC `none` 提示参数验证 ([#9596](https://github.com/logto-io/logto/pull/9596)) 以及钉钉 `rawData` 中的 `corpId` ([#9622](https://github.com/logto-io/logto/pull/9622))（首次贡献）
+- [@ryanchou1994](https://github.com/ryanchou1994) - 数据库初始化前检查遗留的 PostgreSQL 角色 ([#9573](https://github.com/logto-io/logto/pull/9573))（首次贡献）
+- [@toyeshhm](https://github.com/toyeshhm) - 修复 Kakao 和 Naver 连接器的 README ([#9666](https://github.com/logto-io/logto/pull/9666))（首次贡献）
+- [@darcyYe](https://github.com/darcyYe) - 按 Webhook 分别存储测试结果 ([#9664](https://github.com/logto-io/logto/pull/9664))
 
-**完整变更记录**：https://github.com/logto-io/logto/compare/v1.43.0...v1.44.0
+**完整 Changelog**：https://github.com/logto-io/logto/compare/v1.43.0...v1.44.0

@@ -85,7 +85,7 @@ SAML 应用可定义固定的属性名称和值，与映射的用户属性一起
 
 ### 账户中心的 `login_hint`
 
-在任何账户中心 URL 中添加 `login_hint`（例如 `https://auth.foo.com/account/security?login_hint=foo@example.com`），即可在用户需要登录时预填登录页面的标识字段。此提示仅用于预填字段，用户仍可使用其他标识登录。
+在任何账户中心 URL 中添加 `login_hint`，例如 `https://auth.foo.com/account/security?login_hint=foo@example.com`，即可在用户需要登录时预填登录页面的标识字段。此提示仅用于预填字段，用户仍可使用其他标识登录。
 
 ### 管理 API 与 webhook
 
@@ -111,8 +111,8 @@ Apple 连接器（`@logto/connector-apple` 1.6.11）现在仅从 Apple ID 令牌
 ### 多重身份验证
 
 - **用户与组织要求**：当租户级 MFA 为可选时，用户级和组织级 MFA 要求现在优先于关闭 MFA 或在登录时跳过 MFA 的账户设置。自适应 MFA 仍根据风险作出决定。
-- **跳过 MFA 的登录**：跳过 MFA 验证的登录（例如自适应 MFA 未触发，或可信设备满足了策略）不再显示额外的 MFA、通行密钥或备用码提示，也不能再注册新的验证因素。注册、单纯的进阶身份验证，以及既没有已存储验证因素、也没有可供所配置邮箱或手机 MFA 使用的主邮箱或主手机号的账户，均保持原有行为。
-- **验证绑定到账户**：通行密钥、社交登录或企业 SSO 验证只对其识别出的账户有效。邮箱或手机 MFA 验证现在绑定到创建该验证时对应的用户，已完成的验证也只对该用户有效。
+- **跳过 MFA 的登录**：跳过 MFA 验证的登录（例如自适应 MFA 未触发，或受信任设备满足了策略）不再显示额外的 MFA、Passkey 或备用码提示，也不能再注册新的验证因素。注册、单纯的进阶身份验证，以及既没有已存储验证因素、也没有可供所配置邮箱或手机 MFA 使用的主邮箱或主手机号的账户，均保持原有行为。
+- **验证绑定到账户**：Passkey、社交登录或企业 SSO 验证只对其识别出的账户有效。邮箱或手机 MFA 验证现在绑定到创建该验证时对应的用户，已完成的验证也只对该用户有效。
 - **在登录与注册之间切换**：在登录与注册之间切换交互时，现在还会丢弃已识别的用户、为该用户暂存的 MFA 验证因素，以及该用户选择信任设备的设置。
 
 ### 企业 SSO
@@ -129,7 +129,7 @@ Apple 连接器（`@logto/connector-apple` 1.6.11）现在仅从 Apple ID 令牌
   - `GET /api/my-account/identities/:target/access-token`
   - `GET /api/my-account/sso-identities/:connectorId/access-token`
   - `PUT /api/my-account/identities/:target/access-token`
-- 读取备用码、会话、授权记录和可信设备。
+- 读取备用码、会话、授权记录和受信任设备。
 
 第三方应用现在会收到：
 
@@ -198,7 +198,7 @@ Apple 连接器（`@logto/connector-apple` 1.6.11）现在仅从 Apple ID 令牌
 
 ### 文档
 
-- **Swift 集成指南**：代码示例现在始终使用同一个客户端名称，修复了将示例复制到 Xcode 项目后出现的 `Cannot find 'client' in scope` 错误（[#9788](https://github.com/logto-io/logto/pull/9788)）。感谢 [@timokoethe](https://github.com/timokoethe)。
+- **Swift 集成指南**：代码示例现在始终使用同一个客户端名称，修复了将示例复制到 Xcode 项目后出现的 `Cannot find 'client' in scope` 错误 ([#9788](https://github.com/logto-io/logto/pull/9788))。感谢 [@timokoethe](https://github.com/timokoethe)。
 
 ## 连接器
 
@@ -220,9 +220,9 @@ Apple 连接器（`@logto/connector-apple` 1.6.11）现在仅从 Apple ID 令牌
 
 衷心感谢在本次发布中贡献代码的社区成员：
 
-- [@nicolaj0](https://github.com/nicolaj0) - webhook `deliveryId`（[#9882](https://github.com/logto-io/logto/pull/9882)）、组织成员的 `hasPassword`（[#9883](https://github.com/logto-io/logto/pull/9883)）、按即时预配域名筛选组织（[#9912](https://github.com/logto-io/logto/pull/9912)）、`customClientMetadata` 键验证（[#9931](https://github.com/logto-io/logto/pull/9931)）、社交登录服务提供商无法访问时的错误（[#9879](https://github.com/logto-io/logto/pull/9879)）、社交授权被拒绝时的错误（[#9880](https://github.com/logto-io/logto/pull/9880)）、DNS 失败时的数据库连接重试（[#9881](https://github.com/logto-io/logto/pull/9881)、[#9928](https://github.com/logto-io/logto/pull/9928)），以及日志和响应中的连接器请求错误（[#9849](https://github.com/logto-io/logto/pull/9849)）
-- [@RaphaelFakhri](https://github.com/RaphaelFakhri) - 分页链接中的重复查询参数（[#9811](https://github.com/logto-io/logto/pull/9811)）（首次贡献）
-- [@mvanhorn](https://github.com/mvanhorn) - `ADMIN_ENDPOINT` 不匹配警告（[#9408](https://github.com/logto-io/logto/pull/9408)）
-- [@timokoethe](https://github.com/timokoethe) - Swift 集成指南中统一的客户端名称（[#9788](https://github.com/logto-io/logto/pull/9788)）
+- [@nicolaj0](https://github.com/nicolaj0) - webhook `deliveryId` ([#9882](https://github.com/logto-io/logto/pull/9882))、组织成员的 `hasPassword` ([#9883](https://github.com/logto-io/logto/pull/9883))、按即时预配域名筛选组织 ([#9912](https://github.com/logto-io/logto/pull/9912))、`customClientMetadata` 键验证 ([#9931](https://github.com/logto-io/logto/pull/9931))、社交登录服务提供商无法访问时的错误 ([#9879](https://github.com/logto-io/logto/pull/9879))、社交授权被拒绝时的错误 ([#9880](https://github.com/logto-io/logto/pull/9880))、DNS 失败时的数据库连接重试 ([#9881](https://github.com/logto-io/logto/pull/9881), [#9928](https://github.com/logto-io/logto/pull/9928))，以及日志和响应中的连接器请求错误 ([#9849](https://github.com/logto-io/logto/pull/9849))
+- [@RaphaelFakhri](https://github.com/RaphaelFakhri) - 分页链接中的重复查询参数 ([#9811](https://github.com/logto-io/logto/pull/9811))（首次贡献）
+- [@mvanhorn](https://github.com/mvanhorn) - `ADMIN_ENDPOINT` 不匹配警告 ([#9408](https://github.com/logto-io/logto/pull/9408))
+- [@timokoethe](https://github.com/timokoethe) - Swift 集成指南中统一的客户端名称 ([#9788](https://github.com/logto-io/logto/pull/9788))
 
 **完整 Changelog**：https://github.com/logto-io/logto/compare/v1.45.0...v1.46.0
