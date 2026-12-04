@@ -9,11 +9,11 @@
 * 移除对旧索引类型 `annoy` 和 `usearch` 的支持。它们长期以来都只是占位实现，任何使用这些旧索引的尝试本来就会报错。如果仍有 `annoy` 和 `usearch` 索引，请删除它们。 [#79802](https://github.com/ClickHouse/ClickHouse/pull/79802) ([Robert Schulze](https://github.com/rschu1ze)).
 * 移除服务器设置 `format_alter_commands_with_parentheses`。该设置在 24.2 中引入并默认禁用，在 25.2 中改为默认启用。由于已不存在不支持新格式的 LTS 版本，可以移除该设置。 [#79970](https://github.com/ClickHouse/ClickHouse/pull/79970) ([János Benjamin Antal](https://github.com/antaljanosbenjamin)).
 * 默认启用 `DeltaLake` 存储的 `delta-kernel-rs` 实现。 [#79541](https://github.com/ClickHouse/ClickHouse/pull/79541) ([Kseniia Sumarokova](https://github.com/kssenii)).
-* 如果从 `URL` 读取数据涉及多次重定向，设置 `enable_url_encoding` 现在会正确应用于整条重定向链。设置 `enble_url_encoding` 的默认值现在为 `false`。  [#79563](https://github.com/ClickHouse/ClickHouse/pull/79563) ([Shankar Iyer](https://github.com/shankar-iyer)). [#80088](https://github.com/ClickHouse/ClickHouse/pull/80088) ([Shankar Iyer](https://github.com/shankar-iyer))。
+* 如果从 `URL` 读取数据涉及多次重定向，设置 `enable_url_encoding` 现在会正确应用于整条重定向链。设置 `enble_url_encoding` 的默认值现在为 `false`。 [#79563](https://github.com/ClickHouse/ClickHouse/pull/79563) ([Shankar Iyer](https://github.com/shankar-iyer)). [#80088](https://github.com/ClickHouse/ClickHouse/pull/80088) ([Shankar Iyer](https://github.com/shankar-iyer)).
 
 #### 新功能
 
-* 支持 WHERE 子句中的标量相关子查询。解决了 [#6697](https://github.com/ClickHouse/ClickHouse/issues/6697)。支持简单情况下 SELECT 输出列表中的相关子查询。  [#79600](https://github.com/ClickHouse/ClickHouse/pull/79600) ([Dmitry Novik](https://github.com/novikd)). [#79925](https://github.com/ClickHouse/ClickHouse/pull/79925) ([Dmitry Novik](https://github.com/novikd))。 [#76078](https://github.com/ClickHouse/ClickHouse/pull/76078) ([Dmitry Novik](https://github.com/novikd))。现在覆盖了 TPC-H 测试套件的 100%。
+* 支持 WHERE 子句中的标量相关子查询。解决了 [#6697](https://github.com/ClickHouse/ClickHouse/issues/6697)。支持简单情况下 SELECT 输出列表中的相关子查询。 [#79600](https://github.com/ClickHouse/ClickHouse/pull/79600) ([Dmitry Novik](https://github.com/novikd)). [#79925](https://github.com/ClickHouse/ClickHouse/pull/79925) ([Dmitry Novik](https://github.com/novikd)). [#76078](https://github.com/ClickHouse/ClickHouse/pull/76078) ([Dmitry Novik](https://github.com/novikd)). 现在覆盖了 TPC-H 测试套件的 100%。
 * 使用向量相似度索引的向量搜索从实验性阶段进入 Beta 阶段。 [#80164](https://github.com/ClickHouse/ClickHouse/pull/80164) ([Robert Schulze](https://github.com/rschu1ze)).
 * `Parquet` 格式支持地理类型。解决了 [#75317](https://github.com/ClickHouse/ClickHouse/issues/75317)。 [#79777](https://github.com/ClickHouse/ClickHouse/pull/79777) ([scanhex12](https://github.com/scanhex12)).
 * 新增函数 `sparseGrams`、`sparseGramsHashes`、`sparseGramsHashesUTF8` 和 `sparseGramsUTF8`，用于计算“稀疏 n-gram”；这是一种为索引和搜索提取子串的稳健算法。 [#79517](https://github.com/ClickHouse/ClickHouse/pull/79517) ([scanhex12](https://github.com/scanhex12)).
@@ -30,8 +30,8 @@
 
 #### 实验性功能
 
-* 新增 `Time`/`Time64` 数据类型：`Time`（HHH:MM:SS）和 `Time64`（HHH:MM:SS.`<fractional>`），以及一些基本的类型转换函数和与其他数据类型交互的函数。同时，将现有函数 toTime 重命名为 toTimeWithFixedDate，因为类型转换函数需要使用 toTime 名称。
-  72459\)。 [#75735](https://github.com/ClickHouse/ClickHouse/pull/75735) ([Yarik Briukhovetskyi](https://github.com/yariks5s)).
+* 新增 `Time`/`Time64` 数据类型：`Time`（HHH:MM:SS）和 `Time64`（HHH:MM:SS.`<fractional>`），以及一些基本的类型转换函数和与其他数据类型交互的函数。同时，将现有函数 toTime 重命名为 toTimeWithFixedDate，因为类型转换函数需要使用 toTime 名称。 [#75735](https://github.com/ClickHouse/ClickHouse/pull/75735) ([Yarik Briukhovetskyi](https://github.com/yariks5s)).
+  72459\).
 * 为 Iceberg 数据湖提供 Hive Metastore 目录。 [#77677](https://github.com/ClickHouse/ClickHouse/pull/77677) ([scanhex12](https://github.com/scanhex12)).
 * 将 `full_text` 类型索引重命名为 `gin`，遵循 PostgreSQL 和其他数据库中更为熟悉的术语。已有 `full_text` 类型索引仍可加载，但尝试将其用于搜索时会抛出异常，并建议改用 `gin` 索引。 [#79024](https://github.com/ClickHouse/ClickHouse/pull/79024) ([Robert Schulze](https://github.com/rschu1ze)).
 
@@ -41,9 +41,9 @@
 * 允许将包含子列的条件移至 PREWHERE。 [#79489](https://github.com/ClickHouse/ClickHouse/pull/79489) ([Pavel Kruglov](https://github.com/Avogar)).
 * 一次对多个数据粒度计算二级索引表达式，以加快二级索引处理。 [#64109](https://github.com/ClickHouse/ClickHouse/pull/64109) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 默认启用 `compile_expressions`（为普通表达式片段提供 JIT 编译）。解决了 [#51264](https://github.com/ClickHouse/ClickHouse/issues/51264)、[#56386](https://github.com/ClickHouse/ClickHouse/issues/56386) 和 [#66486](https://github.com/ClickHouse/ClickHouse/issues/66486)。 [#79907](https://github.com/ClickHouse/ClickHouse/pull/79907) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
-* 新增设置 `use_skip_indexes_in_final_exact_mode`。如果对 `ReplacingMergeTree` 表的查询包含 FINAL 子句，仅根据跳过索引读取表范围可能产生错误结果。该设置通过扫描与跳过索引返回的主键范围重叠的较新数据片段，确保返回正确结果。设为 0 禁用，设为 1 启用。 [#78350](https://github.com/ClickHouse/ClickHouse/pull/78350) ([Shankar Iyer](https://github.com/shankar-iyer)).
+* 新增设置 `use_skip_indexes_in_final_exact_mode`。如果对 `ReplacingMergeTree` 表的查询包含 FINAL 子句，仅根据跳数索引读取表范围可能产生错误结果。该设置通过扫描与跳数索引返回的主键范围重叠的较新数据片段，确保返回正确结果。设为 0 禁用，设为 1 启用。 [#78350](https://github.com/ClickHouse/ClickHouse/pull/78350) ([Shankar Iyer](https://github.com/shankar-iyer)).
 * 对象存储集群表函数（如 `s3Cluster`）现在根据一致性哈希将文件分配给副本读取，以提高缓存局部性。 [#77326](https://github.com/ClickHouse/ClickHouse/pull/77326) ([Andrej Hoos](https://github.com/adikus)).
-* 允许并行 INSERT 数据，提升 `S3Queue`/`AzureQueue` 的性能（可通过队列设置 `parallel_inserts=true` 启用）。此前 S3Queue/AzureQueue 仅能并行执行流水线的前半部分（下载、解析），INSERT 为单线程，而 `INSERT` 几乎总是瓶颈。现在性能几乎可随 `processing_threads_num` 线性扩展。使 S3Queue/AzureQueue 中的 max\_processed\_files\_before\_commit 更公平。  [#77671](https://github.com/ClickHouse/ClickHouse/pull/77671) ([Azat Khuzhin](https://github.com/azat)). [#79363](https://github.com/ClickHouse/ClickHouse/pull/79363) ([Azat Khuzhin](https://github.com/azat))。
+* 允许并行 INSERT 数据，提升 `S3Queue`/`AzureQueue` 的性能（可通过队列设置 `parallel_inserts=true` 启用）。此前 S3Queue/AzureQueue 仅能并行执行流水线的前半部分（下载、解析），INSERT 为单线程，而 `INSERT` 几乎总是瓶颈。现在性能几乎可随 `processing_threads_num` 线性扩展。使 S3Queue/AzureQueue 中的 max\_processed\_files\_before\_commit 更公平。 [#77671](https://github.com/ClickHouse/ClickHouse/pull/77671) ([Azat Khuzhin](https://github.com/azat)). [#79363](https://github.com/ClickHouse/ClickHouse/pull/79363) ([Azat Khuzhin](https://github.com/azat)).
 * 引入阈值（由设置 `parallel_hash_join_threshold` 控制），当右表大小低于该阈值时，回退到 `hash` 算法。 [#76185](https://github.com/ClickHouse/ClickHouse/pull/76185) ([Nikita Taranov](https://github.com/nickitat)).
 * 现在启用并行副本读取时，会根据副本数确定任务大小。当待读取数据量不大时，这能更好地在副本间分配工作。 [#78695](https://github.com/ClickHouse/ClickHouse/pull/78695) ([Nikita Taranov](https://github.com/nickitat)).
 * 允许在分布式聚合的最终阶段并行合并 `uniqExact` 状态。 [#78703](https://github.com/ClickHouse/ClickHouse/pull/78703) ([Nikita Taranov](https://github.com/nickitat)).
@@ -115,7 +115,7 @@
 * 添加 system.parts 表的可视化工具。 [#79437](https://github.com/ClickHouse/ClickHouse/pull/79437) ([Sergei Trifonov](https://github.com/serxa)).
 * 添加查询延迟分析工具。 [#79978](https://github.com/ClickHouse/ClickHouse/pull/79978) ([Sergei Trifonov](https://github.com/serxa)).
 
-#### 缺陷修复（正式稳定版本中用户可见的异常行为）
+#### 错误修复（官方稳定版中用户可见的异常行为）
 
 * 修复重命名数据片段中不存在的列的问题。 [#76346](https://github.com/ClickHouse/ClickHouse/pull/76346) ([Anton Popov](https://github.com/CurtizJ)).
 * 修复物化视图可能启动过晚的问题，例如晚于向其持续写入数据的 Kafka 表。 [#72123](https://github.com/ClickHouse/ClickHouse/pull/72123) ([Ilya Golshtein](https://github.com/ilejn)).
@@ -182,7 +182,7 @@
 * `enable_user_name_access_type` 不得影响 `DEFINER` 访问类型。 [#80026](https://github.com/ClickHouse/ClickHouse/pull/80026) ([pufit](https://github.com/pufit)).
 * 修复 system 数据库元数据位于 Keeper 时，对 system 数据库的查询可能挂起的问题。 [#79304](https://github.com/ClickHouse/ClickHouse/pull/79304) ([Mikhail Artemenko](https://github.com/Michicosun)).
 
-#### 构建、测试与打包改进
+#### 构建/测试/打包改进
 
 * 允许复用已构建的 `chcache` 二进制文件，而非每次重新构建。 [#78851](https://github.com/ClickHouse/ClickHouse/pull/78851) ([János Benjamin Antal](https://github.com/antaljanosbenjamin)).
 * 添加 NATS 暂停等待。 [#78987](https://github.com/ClickHouse/ClickHouse/pull/78987) ([Dmitry Novikov](https://github.com/dmitry-sles-novikov)).

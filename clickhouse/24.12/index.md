@@ -31,7 +31,7 @@ ClickHouse 24.12 默认采用并行哈希连接并自动选择连接构建侧，
 - Iceberg 数据库引擎可接入整个 REST Catalog，兼容 Unity、Polaris；Iceberg 表函数支持列增删、重命名和基础类型变更。
 - 新增主索引缓存、预热与 `SYSTEM LOAD PRIMARY KEY`；支持通过 `ATTACH TABLE ... AS REPLICATED` 或 `AS NOT REPLICATED` 在 MergeTree 与 ReplicatedMergeTree 之间转换。
 - 新增 `http_response_headers`、`arrayPRAUC`、`indexOfAssumeSorted`、`toUnixTimestamp64Second`，并扩展用户、角色及配置文件的局部设置修改语法。
-- JSON、Dynamic、Variant 提升至 Beta，支持将 Object ALTER 为 JSON，排序键和数据跳过索引可使用子列。实验性反向排序键支持按时间降序存储，适合 TopN 时间序列查询。
+- JSON、Dynamic、Variant 提升至 Beta，支持将 Object ALTER 为 JSON，排序键和数据跳数索引可使用子列。实验性反向排序键支持按时间降序存储，适合 TopN 时间序列查询。
 - 默认支持非等值 JOIN；客户端接收服务器端格式设置，Enum 支持 LIKE 和未知值比较，物化视图查询可使用 UNION。
 
 ## Performance

@@ -17,7 +17,7 @@ description: ClickHouse 25.6 的中文更新总结、原始 Changelog、简体�
 
 ## 概览
 
-ClickHouse 25.6 带来 Time/Time64、CoalescingMergeTree、lag/lead 窗口函数和内置终端诊断工具 chdig，扩展时间数据处理与 SQL 兼容性。共享查询快照、自定义数据库磁盘和直接读写 Parquet JSON 增强了数据处理能力；查询槽位调度、多投影筛选及并行网络数据块处理改善了高并发和分布式分析。本版同时修复大量查询正确性、存储和内存问题，并更新多个含安全修复的依赖。
+ClickHouse 25.6 带来 Time/Time64、CoalescingMergeTree、lag/lead 窗口函数和内置终端诊断工具 chdig，扩展时间数据处理与 SQL 兼容性。共享查询快照、自定义数据库磁盘和直接读写 Parquet JSON 增强了数据处理能力；查询槽位调度、多投影筛选及并行网络数据块处理改善了高并发和分布式分析。本版同时修复大量查询正确性、存储和内存问题，并升级 curl、libarchive、OpenSSL、Kerberos 等依赖，覆盖 9 项 CVE 修复。
 
 ## Breaking Change
 
@@ -36,13 +36,13 @@ ClickHouse 25.6 带来 Time/Time64、CoalescingMergeTree、lag/lead 窗口函数
 ## Performance
 
 - 支持按并发查询数量调度工作负载，并将分布式数据块序列化、反序列化和压缩工作并行处理。
-- 启用多投影数据片段筛选，改进布隆过滤器与主键范围搜索；FINAL 默认以精确模式使用跳过索引。
+- 启用多投影数据片段筛选，改进布隆过滤器与主键范围搜索；FINAL 默认以精确模式使用跳数索引。
 - 文件系统缓存默认使用 SLRU，减少查询条件缓存和流水线中的锁竞争。
 - 优化异步插入、两级哈希表复用、`uniqExact` 合并和极短查询；并行副本避免等待无用的慢副本，并使用独立连接超时。
 
 ## Bugfix / Security
 
-- 更新 curl 修复 CVE-2025-5025、CVE-2025-4947，更新 libarchive 修复多项安全漏洞，并升级 OpenSSL、Kerberos 等依赖。
+- 将 curl 升级至 8.14 以修复 CVE-2025-5025 和 CVE-2025-4947，将 libarchive 升级至 3.7.9 以修复 CVE-2024-20696、CVE-2024-48615、CVE-2024-48957、CVE-2024-48958、CVE-2024-57970、CVE-2025-1632 和 CVE-2025-25724，并升级 OpenSSL、Kerberos 等依赖。
 - 修复 Npy 越界读取、网络数组偏移校验、聚合器崩溃、字典悬空指针及多处内存耗尽和数据竞争。
 - 修复相关子查询、JOIN、分组集、投影、延迟物化、可空键排序和分布式查询中的错误结果。
 - 修复 Kafka 关闭、Keeper 日志提交、复制表恢复、HTTP 连接处理，以及 Iceberg、DeltaLake、MongoDB 和 PostgreSQL 集成问题。

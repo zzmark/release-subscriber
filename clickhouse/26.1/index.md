@@ -38,7 +38,7 @@ ClickHouse 26.1 是新年常规版本，重点扩展 Keeper、Variant、文本�
 
 ## Performance
 
-- 跳过索引流式读取默认启用，并增强 JOIN 过滤器下推、空右表短路、窗口函数、相关子查询与并行副本读取。
+- 跳数索引流式读取默认启用，并增强 JOIN 过滤器下推、空右表短路、窗口函数、相关子查询与并行副本读取。
 - 扩展 JIT 编译覆盖范围，优化 `LowCardinality` 上的 `DISTINCT`、JSON 路径聚合、文本索引与 `sparseGrams` 全文检索。
 - 宽表写入采用自适应缓冲区，可显著降低 INSERT 与合并内存；同时改进 AST、jemalloc 脏页回收和查询内存限制执行。
 - 新增 max-min fair 并发调度器，提升高超卖场景的公平性，避免短查询被长期运行查询挤占。
@@ -47,6 +47,7 @@ ClickHouse 26.1 是新年常规版本，重点扩展 Keeper、Variant、文本�
 ## Bugfix / Security
 
 - 新增 `input_format_binary_max_type_complexity`，限制二进制格式可解码的类型节点总数，以降低恶意载荷风险。
+- 将依赖库 `c-ares` 从 v1.34.5 升级至 v1.34.6，涵盖上游安全修复 `CVE-2025-62408`（官方 Changelog 说明该漏洞不影响 ClickHouse）；同时更新 `curl` 至 8.18.0。
 - 修复 MergeTree、ReplicatedMergeTree、Keeper、并行副本、投影、JOIN、JSON/Variant、异步插入和备份恢复等路径中可能导致错误结果、崩溃、死锁或数据损坏的问题。
 - 修复 Iceberg、Delta Lake、S3、Azure、GCS、Parquet、Kafka、PostgreSQL、MySQL 与 MongoDB 等外部存储和数据源的兼容性及稳定性问题。
 - 修复访问控制、角色授权、行策略、字典加载与资源清理等边界场景，降低权限判断错误和异常状态残留风险。

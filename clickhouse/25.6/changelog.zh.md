@@ -10,7 +10,7 @@
 
 #### 新功能
 
-* 新增数据类型 `Time`（\[H]HH:MM:SS）和 `Time64`（\[H]HH:MM:SS\[.fractional]），以及一些基本的类型转换函数和与其他数据类型交互的函数。添加设置以兼容现有函数 `toTime`；目前启用 `use_legacy_to_time` 设置以保留旧行为。支持 Time/Time64 之间的比较。  [#81217](https://github.com/ClickHouse/ClickHouse/pull/81217) ([Yarik Briukhovetskyi](https://github.com/yariks5s)). [#80327](https://github.com/ClickHouse/ClickHouse/pull/80327) ([Yarik Briukhovetskyi](https://github.com/yariks5s))。
+* 新增数据类型 `Time`（\[H]HH:MM:SS）和 `Time64`（\[H]HH:MM:SS\[.fractional]），以及一些基本的类型转换函数和与其他数据类型交互的函数。添加设置以兼容现有函数 `toTime`；目前启用 `use_legacy_to_time` 设置以保留旧行为。支持 Time/Time64 之间的比较。 [#81217](https://github.com/ClickHouse/ClickHouse/pull/81217) ([Yarik Briukhovetskyi](https://github.com/yariks5s)). [#80327](https://github.com/ClickHouse/ClickHouse/pull/80327) ([Yarik Briukhovetskyi](https://github.com/yariks5s)).
 * 新增 CLI 工具 [`chdig`](https://github.com/azat/chdig/)，作为 ClickHouse 的一部分，提供类似 top 的 ClickHouse 文本用户界面。 [#79666](https://github.com/ClickHouse/ClickHouse/pull/79666) ([Azat Khuzhin](https://github.com/azat)).
 * `Atomic` 和 `Ordinary` 数据库引擎支持 `disk` 设置，用于指定存储表元数据文件的磁盘。这允许附加来自外部来源的数据库。 [#80546](https://github.com/ClickHouse/ClickHouse/pull/80546) ([Tuan Pham Anh](https://github.com/tuanpach)).
 * 新增 MergeTree 类型 `CoalescingMergeTree`，该引擎在后台合并期间取第一个非 Null 值。解决了 [#78869](https://github.com/ClickHouse/ClickHouse/issues/78869)。 [#79344](https://github.com/ClickHouse/ClickHouse/pull/79344) ([scanhex12](https://github.com/scanhex12)).
@@ -115,7 +115,7 @@
 * Web UI 的两个小改进：— 正确处理 `CREATE`、`INSERT` 等没有输出的查询（直到最近，这类查询还会导致加载指示器无限旋转）。— 双击表时，滚动到顶部。 [#81131](https://github.com/ClickHouse/ClickHouse/pull/81131) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * `MemoryResidentWithoutPageCache` 指标表示服务器进程使用的物理内存量，不含用户空间页缓存，单位为字节。使用用户空间页缓存时，它能更准确地反映实际内存使用。禁用用户空间页缓存时，此值等于 `MemoryResident`。 [#81233](https://github.com/ClickHouse/ClickHouse/pull/81233) ([Jayme Bird](https://github.com/jaymebrd)).
 * 将客户端、本地服务器、Keeper 客户端和 disks 应用中手动记录的异常标记为已记录，防止重复记录。 [#81271](https://github.com/ClickHouse/ClickHouse/pull/81271) ([Miсhael Stetsyuk](https://github.com/mstetsyuk)).
-* 设置 `use_skip_indexes_if_final` 和 `use_skip_indexes_if_final_exact_mode` 的默认值现在为 `True`。带 `FINAL` 子句的查询现在会在适用时使用跳过索引筛选数据粒度，并额外读取与匹配主键范围对应的数据粒度。需要恢复此前近似、不精确结果行为的用户，可在仔细评估后将 `use_skip_indexes_if_final_exact_mode` 设为 FALSE。 [#81331](https://github.com/ClickHouse/ClickHouse/pull/81331) ([Shankar Iyer](https://github.com/shankar-iyer)).
+* 设置 `use_skip_indexes_if_final` 和 `use_skip_indexes_if_final_exact_mode` 的默认值现在为 `True`。带 `FINAL` 子句的查询现在会在适用时使用跳数索引筛选数据粒度，并额外读取与匹配主键范围对应的数据粒度。需要恢复此前近似、不精确结果行为的用户，可在仔细评估后将 `use_skip_indexes_if_final_exact_mode` 设为 FALSE。 [#81331](https://github.com/ClickHouse/ClickHouse/pull/81331) ([Shankar Iyer](https://github.com/shankar-iyer)).
 * Web UI 中有多条查询时，将执行光标所在的查询。延续了 [#80977](https://github.com/ClickHouse/ClickHouse/issues/80977) 的工作。 [#81354](https://github.com/ClickHouse/ClickHouse/pull/81354) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 此 PR 修复转换函数单调性检查中 `is_strict` 的实现问题。当前某些转换函数，例如 `toFloat64(UInt32)` 和 `toDate(UInt8)`，本应返回 true，却错误地将 `is_strict` 返回为 false。 [#81359](https://github.com/ClickHouse/ClickHouse/pull/81359) ([zoomxi](https://github.com/zoomxi)).
 * 检查 `KeyCondition` 是否匹配连续范围时，如果键被非严格单调的函数链包裹，可能需要将 `Constraint::POINT` 转换为 `Constraint::RANGE`。例如，`toDate(event_time) = '2025-06-03'` 隐含 `event_time` 的范围为 \['2025-06-03 00:00:00', '2025-06-04 00:00:00')。此 PR 修复了该行为。 [#81400](https://github.com/ClickHouse/ClickHouse/pull/81400) ([zoomxi](https://github.com/zoomxi)).
@@ -124,7 +124,7 @@
 * 添加性能分析事件 `PageCacheReadBytes`。 [#81742](https://github.com/ClickHouse/ClickHouse/pull/81742) ([Kseniia Sumarokova](https://github.com/kssenii)).
 * 修复文件系统缓存中的逻辑错误：“Having zero bytes but range is not finished”（字节数为零但范围尚未完成）。 [#81868](https://github.com/ClickHouse/ClickHouse/pull/81868) ([Kseniia Sumarokova](https://github.com/kssenii)).
 
-#### 缺陷修复（正式稳定版本中用户可见的异常行为）
+#### 错误修复（官方稳定版中用户可见的异常行为）
 
 * 修复包含 SELECT EXCEPT 查询的参数化视图。解决了 [#49447](https://github.com/ClickHouse/ClickHouse/issues/49447)。 [#57380](https://github.com/ClickHouse/ClickHouse/pull/57380) ([Nikolay Degterinsky](https://github.com/evillique)).
 * Analyzer：修复 JOIN 中列类型提升后的投影列名称。解决了 [#63345](https://github.com/ClickHouse/ClickHouse/issues/63345)。 [#63519](https://github.com/ClickHouse/ClickHouse/pull/63519) ([Dmitry Novik](https://github.com/novikd)).
@@ -144,7 +144,7 @@
 * `azure_blob_storage` 对象存储遵循 `readonly` 设置。 [#79954](https://github.com/ClickHouse/ClickHouse/pull/79954) ([Julia Kartseva](https://github.com/jkartseva)).
 * 修复使用带反斜杠转义字符的 `match(column, '^…')` 时，查询结果错误和内存耗尽崩溃的问题。 [#79969](https://github.com/ClickHouse/ClickHouse/pull/79969) ([filimonov](https://github.com/filimonov)).
 * 为数据湖禁用 Hive 分区。部分解决了 [https://github.com/issues/assigned?issue=ClickHouse%7CClickHouse%7C79937](https://github.com/issues/assigned?issue=ClickHouse%7CClickHouse%7C79937)。 [#80005](https://github.com/ClickHouse/ClickHouse/pull/80005) ([Daniil Ivanik](https://github.com/divanik)).
-* 此前无法应用含 lambda 表达式的跳过索引。修复索引定义中的高阶函数与查询中的函数完全一致时的情况。 [#80025](https://github.com/ClickHouse/ClickHouse/pull/80025) ([Nikolai Kochetov](https://github.com/KochetovNicolai)).
+* 此前无法应用含 lambda 表达式的跳数索引。修复索引定义中的高阶函数与查询中的函数完全一致时的情况。 [#80025](https://github.com/ClickHouse/ClickHouse/pull/80025) ([Nikolai Kochetov](https://github.com/KochetovNicolai)).
 * 副本根据复制日志执行 ATTACH\_PART 命令时，修复附加数据片段过程中的元数据版本。 [#80038](https://github.com/ClickHouse/ClickHouse/pull/80038) ([Aleksei Filatov](https://github.com/aalexfvk)).
 * 与其他函数不同，可执行用户自定义函数（eUDF）的名称此前未加入 `system.query_log` 表的 `used_functions` 列。此 PR 在请求使用 eUDF 时记录其名称。 [#80073](https://github.com/ClickHouse/ClickHouse/pull/80073) ([Kyamran](https://github.com/nibblerenush)).
 * 修复 Arrow 格式使用 LowCardinality(FixedString) 时的逻辑错误。 [#80156](https://github.com/ClickHouse/ClickHouse/pull/80156) ([Pavel Kruglov](https://github.com/Avogar)).
@@ -232,7 +232,7 @@
 * 修复 `arraySimilarity` 中的复制粘贴错误，禁止使用 `UInt32` 和 `Int32` 权重，并更新测试和文档。 [#82103](https://github.com/ClickHouse/ClickHouse/pull/82103) ([Mikhail f. Shiryaev](https://github.com/Felixoid)).
 * 修复补全建议线程与客户端主线程之间可能存在的数据竞争。 [#82233](https://github.com/ClickHouse/ClickHouse/pull/82233) ([Azat Khuzhin](https://github.com/azat)).
 
-#### 构建、测试与打包改进
+#### 构建/测试/打包改进
 
 * 使用 `postgres` 16.9。 [#81437](https://github.com/ClickHouse/ClickHouse/pull/81437) ([Konstantin Bogdanov](https://github.com/thevar1able)).
 * 使用 `openssl` 3.2.4。 [#81438](https://github.com/ClickHouse/ClickHouse/pull/81438) ([Konstantin Bogdanov](https://github.com/thevar1able)).

@@ -109,14 +109,14 @@
 * `base58Encode` 和 `base58Decode` 现在接受 `FixedString`。例如：`SELECT base58Encode(toFixedString('plaintext', 9));`。 [#70846](https://github.com/ClickHouse/ClickHouse/pull/70846) ([Faizan Patel](https://github.com/faizan2786)).
 * 为数据片段日志的每种条目类型添加 `partition` 列，此前仅部分条目设置它。关闭 [#70819](https://github.com/ClickHouse/ClickHouse/issues/70819)。 [#70848](https://github.com/ClickHouse/ClickHouse/pull/70848) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 为 `system.part_log` 新增 `MergeStart` 和 `MutateStart`，便于分析和可视化合并。 [#70850](https://github.com/ClickHouse/ClickHouse/pull/70850) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
-* 新增已合并源数据片段数量的 Profile Event，便于在生产环境监控合并树的扇入情况。 [#70908](https://github.com/ClickHouse/ClickHouse/pull/70908) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
+* 新增已合并源数据片段数量的 Profile Event，便于在生产环境监控 MergeTree 的扇入情况。 [#70908](https://github.com/ClickHouse/ClickHouse/pull/70908) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 重新启用文件系统缓存后台下载。 [#70929](https://github.com/ClickHouse/ClickHouse/pull/70929) ([Nikita Taranov](https://github.com/nickitat)).
 * 新增名为 `Trivial` 的合并选择器算法，仅供专业用途；其表现比 `Simple` 更差。 [#70969](https://github.com/ClickHouse/ClickHouse/pull/70969) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 支持原子的 `CREATE OR REPLACE VIEW`。 [#70536](https://github.com/ClickHouse/ClickHouse/pull/70536) ([tuanpach](https://github.com/tuanpach))
 * 为 `windowFunnel` 新增 `strict_once` 模式，避免同一事件匹配多个条件时被重复计数。关闭 [#21835](https://github.com/ClickHouse/ClickHouse/issues/21835)。 [#69738](https://github.com/ClickHouse/ClickHouse/pull/69738) ([Vladimir Cherkasov](https://github.com/vdimir)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-2">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 在全局上下文对象中应用配置更新，修复 [#62308](https://github.com/ClickHouse/ClickHouse/issues/62308) 等问题。 [#62944](https://github.com/ClickHouse/ClickHouse/pull/62944) ([Amos Bird](https://github.com/amosbird)).
@@ -129,7 +129,7 @@
 * 阻止会使表 `CREATE` 查询失效的 `ALTER`。 [#68574](https://github.com/ClickHouse/ClickHouse/pull/68574) ([János Benjamin Antal](https://github.com/antaljanosbenjamin)).
 * 修复 `negate`（`-`）和 `NOT` 对元组与数组的 AST 格式化不一致。 [#68600](https://github.com/ClickHouse/ClickHouse/pull/68600) ([Vladimir Cherkasov](https://github.com/vdimir)).
 * 修复反序列化期间向 `Dynamic` 插入不完整类型的问题，可能引发 `Parameter out of bound`。 [#69291](https://github.com/ClickHouse/ClickHouse/pull/69291) ([Pavel Kruglov](https://github.com/Avogar)).
-* 零拷贝复制属于实验性功能，不应在生产使用：修复零拷贝复制 MergeTree 执行 `restore replica` 后的无限循环。[#69293](https://github.com/CljmnickHouse/ClickHouse/pull/69293)（[MikhailBurdukov](https://github.com/MikhailBurdukov)）。
+* 零拷贝复制属于实验性功能，不应在生产使用：修复零拷贝复制 MergeTree 执行 `restore replica` 后的无限循环。[#69293](https://github.com/CljmnickHouse/ClickHouse/pull/69293) ([MikhailBurdukov](https://github.com/MikhailBurdukov)).
 * 恢复 `S3Queue` 的 `processing_threads_num` 默认值为 CPU 核心数。 [#69384](https://github.com/ClickHouse/ClickHouse/pull/69384) ([Kseniia Sumarokova](https://github.com/kssenii)).
 * 将嵌套 repeated Protobuf 序列化/反序列化到嵌套列时，绕过 try/catch 流程（修复 [#41971](https://github.com/ClickHouse/ClickHouse/issues/41971)）。 [#69556](https://github.com/ClickHouse/ClickHouse/pull/69556) ([Eliot Hautefeuille](https://github.com/hileef)).
 * 修复向 PostgreSQL 引擎 FixedString 列插入时的崩溃。 [#69584](https://github.com/ClickHouse/ClickHouse/pull/69584) ([Pavel Kruglov](https://github.com/Avogar)).
@@ -149,7 +149,7 @@
 * 修复替换范围内字面量时的错误 LOGICAL\_ERROR。 [#70122](https://github.com/ClickHouse/ClickHouse/pull/70122) ([Pablo Marcos](https://github.com/pamarcos)).
 * ALTER TABLE MODIFY COLUMN/QUERY 时检查 Nullable(Nothing)，避免创建含该类型的表。 [#70123](https://github.com/ClickHouse/ClickHouse/pull/70123) ([Pavel Kruglov](https://github.com/Avogar)).
 * 为非法查询 `JOIN ... ON *` 提供正确错误消息。关闭 [#68650](https://github.com/ClickHouse/ClickHouse/issues/68650)。 [#70124](https://github.com/ClickHouse/ClickHouse/pull/70124) ([Vladimir Cherkasov](https://github.com/vdimir)).
-* 修复跳过索引导致的错误结果。 [#70127](https://github.com/ClickHouse/ClickHouse/pull/70127) ([Raúl Marín](https://github.com/Algunenano)).
+* 修复跳数索引导致的错误结果。 [#70127](https://github.com/ClickHouse/ClickHouse/pull/70127) ([Raúl Marín](https://github.com/Algunenano)).
 * 修复 ColumnObject/ColumnTuple 解压方法的数据竞态，可能导致堆内存释放后使用。 [#70137](https://github.com/ClickHouse/ClickHouse/pull/70137) ([Pavel Kruglov](https://github.com/Avogar)).
 * 修复 Dynamic 类型 ALTER COLUMN 可能挂起。 [#70144](https://github.com/ClickHouse/ClickHouse/pull/70144) ([Pavel Kruglov](https://github.com/Avogar)).
 * 将更多错误视为可重试，不再因此将数据片段标记为损坏。 [#70145](https://github.com/ClickHouse/ClickHouse/pull/70145) ([alesapin](https://github.com/alesapin)).

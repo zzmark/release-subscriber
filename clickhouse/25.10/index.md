@@ -33,13 +33,13 @@ ClickHouse 25.10 引入表别名、负数 LIMIT/OFFSET、自动列统计信息�
 - MergeTree 可自动为合适的列创建统计信息；`ALTER TABLE REWRITE PARTS` 应用新的物理存储设置，`SYSTEM RECONNECT ZOOKEEPER` 重建 Keeper 会话。
 - 实验性 QBit 按位切片存储向量，配合 `L2DistanceTransposed` 在运行时调整搜索精度；新增 sparse_gram 文本布隆过滤器索引。
 - 支持查询 Apache Paimon，新增 DeltaLake 元数据日志；新增进制转换、单样本 t 检验、Prometheus 直方图分位数及大小写不敏感的前后缀函数。
-- 可将部分数据跳过索引的物化从插入推迟至合并，也可指定在插入或合并期间跳过哪些索引。
+- 可将部分数据跳数索引的物化从插入推迟至合并，也可指定在插入或合并期间跳过哪些索引。
 
 ## Performance
 
 - JOIN 使用运行时布隆过滤器缩小扫描范围，并从复杂析取条件推导各表过滤条件；延迟列复制减少 JOIN 和 ARRAY JOIN 的内存复制。
 - String 可采用独立大小子流，改善压缩与子列读取；StringZilla 利用 SIMD 加快字符串搜索，优化文本索引构建和直接读取。
-- 查询条件缓存提前过滤，减少主键和数据跳过索引分析；优化 ReplacingMergeTree FINAL、大量小查询、原生协议日志压缩和客户端补全。
+- 查询条件缓存提前过滤，减少主键和数据跳数索引分析；优化 ReplacingMergeTree FINAL、大量小查询、原生协议日志压缩和客户端补全。
 - Iceberg 支持按表顺序读取，数据湖目录查询使用并行副本；物化视图插入前跨线程合并数据，减少生成的数据片段。
 
 ## Bugfix / Security

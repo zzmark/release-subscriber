@@ -42,8 +42,8 @@
 * 应用 `ALTER TABLE` 查询时，仅在必要时检查依赖关系。 [#48062](https://github.com/ClickHouse/ClickHouse/pull/48062) ([Raúl Marín](https://github.com/Algunenano)).
 * 优化 `mapUpdate` 函数。 [#48118](https://github.com/ClickHouse/ClickHouse/pull/48118) ([Anton Popov](https://github.com/CurtizJ)).
 * 现在显式向本地副本发送内部查询，并通过回环接口接收数据。并行副本不遵循 `prefer_localhost_replica` 设置。这既有利于调度，也使代码更清晰：发起节点仅负责协调读取过程和合并结果，在所有次级查询读取数据时持续响应请求。注意：使用回环接口的性能并不算好，但不这样做可能使部分副本长期拿不到任务，导致查询更慢，也无法利用全部可用资源。协调器的初始化现在进一步延迟：所有传入请求都包含读取算法信息，首个请求到达时便用它初始化协调器。如果某个副本决定采用不同算法读取，就会抛出异常并中止查询。 [#48246](https://github.com/ClickHouse/ClickHouse/pull/48246) ([Nikita Mikhaylov](https://github.com/nikitamikhaylov)).
-* 当带子查询的 `IN` 子句右侧集合仅用于分析数据跳过索引，而这些索引已由设置禁用（`use_skip_indexes=0`）时，不构建该集合。此前这可能影响查询性能。 [#48299](https://github.com/ClickHouse/ClickHouse/pull/48299) ([Anton Popov](https://github.com/CurtizJ)).
-* 从 `FROM file(...)` 读取后立即并行处理查询。与 [#38755](https://github.com/ClickHouse/ClickHouse/issues/38755) 相关。从任意数据源读取后都立即并行处理查询，主要影响简单或外部存储，例如 `url`、`file` 表函数。 [#48525](https://github.com/ClickHouse/ClickHouse/pull/48525) ([Igor Nikonov](https://github.com/devcrafter)). [#48727](https://github.com/ClickHouse/ClickHouse/pull/48727) ([Igor Nikonov](https://github.com/devcrafter))。此行为由默认未启用的 `parallelize_output_from_storages` 设置控制。
+* 当带子查询的 `IN` 子句右侧集合仅用于分析数据跳数索引，而这些索引已由设置禁用（`use_skip_indexes=0`）时，不构建该集合。此前这可能影响查询性能。 [#48299](https://github.com/ClickHouse/ClickHouse/pull/48299) ([Anton Popov](https://github.com/CurtizJ)).
+* 从 `FROM file(...)` 读取后立即并行处理查询。与 [#38755](https://github.com/ClickHouse/ClickHouse/issues/38755) 相关。从任意数据源读取后都立即并行处理查询，主要影响简单或外部存储，例如 `url`、`file` 表函数。 [#48525](https://github.com/ClickHouse/ClickHouse/pull/48525) ([Igor Nikonov](https://github.com/devcrafter)). [#48727](https://github.com/ClickHouse/ClickHouse/pull/48727) ([Igor Nikonov](https://github.com/devcrafter)). 此行为由默认未启用的 `parallelize_output_from_storages` 设置控制。
 * 降低 ThreadPool 互斥锁竞争，可能提升大量小任务的处理性能。 [#48750](https://github.com/ClickHouse/ClickHouse/pull/48750) ([Sergei Trifonov](https://github.com/serxa)).
 * 减少多个 `ALTER DELETE` 变更操作的内存使用。 [#48522](https://github.com/ClickHouse/ClickHouse/pull/48522) ([Nikolai Kochetov](https://github.com/KochetovNicolai)).
 * 启用 `skip_unavailable_shards` 设置时，移除多余的连接尝试。 [#48771](https://github.com/ClickHouse/ClickHouse/pull/48771) ([Azat Khuzhin](https://github.com/azat)).
@@ -63,7 +63,7 @@
 
 * 将 `connect_timeout_with_failover_ms` 默认值提高到 1000 毫秒（因为 [https://github.com/ClickHouse/ClickHouse/pull/47229](https://github.com/ClickHouse/ClickHouse/pull/47229) 新增了异步连接）。关闭 [#5188](https://github.com/ClickHouse/ClickHouse/issues/5188)。 [#49009](https://github.com/ClickHouse/ClickHouse/pull/49009) ([Kruglov Pavel](https://github.com/Avogar)).
 * 多项数据湖改进：- 使 `Iceberg` 能处理未分区数据。- 支持 `Iceberg` 格式 v2（此前仅支持 v1）。- 支持读取 `DeltaLake`/`Hudi` 的分区数据。- 利用 Delta 检查点文件加快 `DeltaLake` 元数据读取。- 修复 `Hudi` 的错误读取：此前会错误选择要读取的数据，因此只能正确读取小表。- 使这些引擎能够获取数据更新（此前状态在创建表时便已固定）。- 使用 Spark 为 `Iceberg`/`DeltaLake`/`Hudi` 建立完善测试。 [#47307](https://github.com/ClickHouse/ClickHouse/pull/47307) ([Kseniia Sumarokova](https://github.com/kssenii)).
-* 新增异步套接字连接与写入，使跨分片的连接创建以及查询/外部表发送异步执行。使用纤程重构代码。关闭 [#46931](https://github.com/ClickHouse/ClickHouse/issues/46931)。此 PR 之后可以提高 `connect_timeout_with_failover_ms` 的默认值（[https://github.com/ClickHouse/ClickHouse/issues/5188](https://github.com/ClickHouse/ClickHouse/issues/5188)）。 [#47229](https://github.com/ClickHouse/ClickHouse/pull/47229) ([Kruglov Pavel](https://github.com/Avogar)).
+* 新增异步套接字连接与写入，使跨分片的连接创建以及查询/外部表发送异步执行。使用纤程重构代码。关闭 [#46931](https://github.com/ClickHouse/ClickHouse/issues/46931)。此 PR 之后可以提高 `connect_timeout_with_failover_ms` 的默认值 ([https://github.com/ClickHouse/ClickHouse/issues/5188](https://github.com/ClickHouse/ClickHouse/issues/5188))。 [#47229](https://github.com/ClickHouse/ClickHouse/pull/47229) ([Kruglov Pavel](https://github.com/Avogar)).
 * 支持使用 `keeper`/`keeper_server` 配置节代替 `zookeeper`。关闭 [#34766](https://github.com/ClickHouse/ClickHouse/issues/34766)、[#34767](https://github.com/ClickHouse/ClickHouse/issues/34767)。 [#35113](https://github.com/ClickHouse/ClickHouse/pull/35113) ([李扬](https://github.com/taiyang-li)).
 * 可以在 named\_collections 中为使用 ClickHouse 表数据源的字典设置 *secure* 标志。解决 [#38450](https://github.com/ClickHouse/ClickHouse/issues/38450)。 [#46323](https://github.com/ClickHouse/ClickHouse/pull/46323) ([Ilya Golshtein](https://github.com/ilejn)).
 * `bitCount` 函数支持 `FixedString` 和 `String` 数据类型。 [#49044](https://github.com/ClickHouse/ClickHouse/pull/49044) ([flynn](https://github.com/ucasfl)).
@@ -118,7 +118,7 @@
 * 关于未解析查询参数的异常消息现在也会说明参数名称。重新实现 [#48878](https://github.com/ClickHouse/ClickHouse/issues/48878)。关闭 [#48772](https://github.com/ClickHouse/ClickHouse/issues/48772)。 [#49061](https://github.com/ClickHouse/ClickHouse/pull/49061) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 
 <h4 id="buildtestingpackaging-improvement-8">
-  构建、测试与打包改进
+  构建/测试/打包改进
 </h4>
 
 * 更新时区。更新的时区如下：Africa/Cairo、Africa/Casablanca、Africa/El\_Aaiun、America/Bogota、America/Cambridge\_Bay、America/Ciudad\_Juarez、America/Godthab、America/Inuvik、America/Iqaluit、America/Nuuk、America/Ojinaga、America/Pangnirtung、America/Rankin\_Inlet、America/Resolute、America/Whitehorse、America/Yellowknife、Asia/Gaza、Asia/Hebron、Asia/Kuala\_Lumpur、Asia/Singapore、Canada/Yukon、Egypt、Europe/Kirov、Europe/Volgograd、Singapore。 [#48572](https://github.com/ClickHouse/ClickHouse/pull/48572) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
@@ -131,7 +131,7 @@
 * 新增启用新分析器基础架构的 CI 运行。 [#48719](https://github.com/ClickHouse/ClickHouse/pull/48719) ([Dmitry Novik](https://github.com/novikd)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-8">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 修复由后台线程推送数据的物化视图在 system.query\_views\_log 中的记录。 [#46668](https://github.com/ClickHouse/ClickHouse/pull/46668) ([Azat Khuzhin](https://github.com/azat)).

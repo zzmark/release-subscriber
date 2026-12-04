@@ -17,10 +17,11 @@ description: ClickHouse 22.12 的中文更新总结、原始 Changelog、简体�
 
 ## 概览
 
-ClickHouse 22.12 新增 Grace Hash JOIN、BSON 导入导出、`GROUP BY ALL` 与更多 SQL 便利语法，并加强密码复杂度和凭据脱敏。远程存储查询可通过后台 I/O 池和读取流控制提高并行度，Keeper 新增 Prometheus 端点。升级时需重点关注部分旧版本字符串聚合状态的兼容性修复，以及数据片段删除和恢复行为的改进。
+ClickHouse 22.12 新增 Grace Hash JOIN、BSON 导入导出、`GROUP BY ALL` 与更多 SQL 便利语法，并加强密码复杂度和凭据脱敏。远程存储查询可通过后台 I/O 池和读取流控制提高并行度，Keeper 新增 Prometheus 端点。**严重升级警告**：本版本包含有缺陷的 systemd 服务注释，在部分 Linux 发行版上升级时会更改 `/run/systemd` 的目录所有者权限，导致后续所有 systemd 操作失败 ([#48285](https://github.com/ClickHouse/ClickHouse/issues/48285))；官方建议跳过 22.12，直接升级至更新版本。此外，升级时还需关注部分旧版本字符串聚合状态的兼容性修复，以及数据片段删除和恢复行为的改进。
 
 ## Breaking Change
 
+- **严重升级警告（systemd 故障）**：本版本包含有缺陷的 systemd 服务注释，在部分 Linux 发行版上升级时会修改 `/run/systemd` 的目录所有者权限，导致此后所有 systemd 操作失败 ([#48285](https://github.com/ClickHouse/ClickHouse/issues/48285))。官方建议跳过 22.12，直接升级至更新的 ClickHouse 版本。
 - 修复 `min`、`max`、`any*`、`argMin`、`argMax` 的字符串状态序列化兼容性问题。22.9、22.10、22.11 分别自 22.9.6、22.10.4、22.11.2 修复；部分 22.3、22.7、22.8 小版本也受影响，完整范围见 Changelog。
 - 新版本能读取受影响版本的数据，但若受影响版本保存的字符串本来以空字符结尾，新版本会去掉尾随空字符。混合版本分布式查询也需检查此问题。
 - `filesystemFree` 改名为 `filesystemUnreserved`，文件系统容量函数支持可选磁盘名称参数。

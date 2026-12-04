@@ -31,13 +31,13 @@
 * 新增聚合函数 `quantilePrometheusHistogram`，接受直方图桶的上界和累计值作为参数，在分位数所在桶的上下界间进行线性插值。行为类似 PromQL 对经典直方图的 `histogram_quantile` 函数。 [#86294](https://github.com/ClickHouse/ClickHouse/pull/86294) ([Stephen Chi](https://github.com/stephchi0)).
 * 为 DeltaLake 元数据文件新增系统表。 [#87263](https://github.com/ClickHouse/ClickHouse/pull/87263) ([scanhex12](https://github.com/scanhex12)).
 * 新增 `ALTER TABLE REWRITE PARTS`，使用所有新设置从头重写表的数据片段（因为 `use_const_adaptive_granularity` 等部分设置仅应用于新数据片段）。 [#87774](https://github.com/ClickHouse/ClickHouse/pull/87774) ([Azat Khuzhin](https://github.com/azat)).
-* 新增 `SYSTEM RECONNECT ZOOKEEPER` 命令，强制断开并重新建立 ZooKeeper 连接（[https://github.com/ClickHouse/ClickHouse/issues/87317](https://github.com/ClickHouse/ClickHouse/issues/87317)）。 [#87318](https://github.com/ClickHouse/ClickHouse/pull/87318) ([Pradeep Chhetri](https://github.com/chhetripradeep)).
+* 新增 `SYSTEM RECONNECT ZOOKEEPER` 命令，强制断开并重新建立 ZooKeeper 连接 ([https://github.com/ClickHouse/ClickHouse/issues/87317](https://github.com/ClickHouse/ClickHouse/issues/87317))。 [#87318](https://github.com/ClickHouse/ClickHouse/pull/87318) ([Pradeep Chhetri](https://github.com/chhetripradeep)).
 * 通过设置 `max_named_collection_num_to_warn` 和 `max_named_collection_num_to_throw` 限制命名集合数量。新增指标 `NamedCollection` 和错误 `TOO_MANY_NAMED_COLLECTIONS`。 [#87343](https://github.com/ClickHouse/ClickHouse/pull/87343) ([Pablo Marcos](https://github.com/pamarcos)).
 * 为 `startsWith` 和 `endsWith` 新增优化后的大小写不敏感变体：`startsWithCaseInsensitive`、`endsWithCaseInsensitive`、`startsWithCaseInsensitiveUTF8` 和 `endsWithCaseInsensitiveUTF8`。 [#87374](https://github.com/ClickHouse/ClickHouse/pull/87374) ([Guang Zhao](https://github.com/zheguang)).
 * 支持在服务器配置的“resources\_and\_workloads”节中以 SQL 提供 `WORKLOAD` 和 `RESOURCE` 定义。 [#87430](https://github.com/ClickHouse/ClickHouse/pull/87430) ([Sergei Trifonov](https://github.com/serxa)).
 * 新增表设置 `min_level_for_wide_part`，允许指定创建宽数据片段的最低层级。 [#88179](https://github.com/ClickHouse/ClickHouse/pull/88179) ([Christoph Wurm](https://github.com/cwurm)).
 * 为 Keeper 客户端的 `cp`、`mv` 命令新增递归变体 `cpr`、`mvr`。 [#88570](https://github.com/ClickHouse/ClickHouse/pull/88570) ([Mikhail Artemenko](https://github.com/Michicosun)).
-* 新增会话设置，指定插入时不物化的数据跳过索引列表（`exclude_materialize_skip_indexes_on_insert`）；新增 MergeTree 表设置，指定合并时不物化的数据跳过索引列表（`exclude_materialize_skip_indexes_on_merge`）。 [#87252](https://github.com/ClickHouse/ClickHouse/pull/87252) ([George Larionov](https://github.com/george-larionov)).
+* 新增会话设置，指定插入时不物化的数据跳数索引列表（`exclude_materialize_skip_indexes_on_insert`）；新增 MergeTree 表设置，指定合并时不物化的数据跳数索引列表（`exclude_materialize_skip_indexes_on_merge`）。 [#87252](https://github.com/ClickHouse/ClickHouse/pull/87252) ([George Larionov](https://github.com/george-larionov)).
 
 #### 实验性功能
 
@@ -50,7 +50,7 @@
 * 为 MergeTree 表的顶层 String 列添加可选的 `.size` 子列序列化，改善压缩并支持高效访问子列。引入新的 MergeTree 设置，控制序列化版本及针对空字符串的表达式优化。 [#82850](https://github.com/ClickHouse/ClickHouse/pull/82850) ([Amos Bird](https://github.com/amosbird)).
 * Iceberg 支持按序读取。 [#88454](https://github.com/ClickHouse/ClickHouse/pull/88454) ([scanhex12](https://github.com/scanhex12)).
 * 在运行时从右子树构建布隆过滤器，并将其传递至左子树扫描，从而加快部分 JOIN 查询。例如可改善 `SELECT avg(o_totalprice) FROM orders, customer, nation WHERE c_custkey = o_custkey AND c_nationkey=n_nationkey AND n_name = 'FRANCE'` 等查询。 [#84772](https://github.com/ClickHouse/ClickHouse/pull/84772) ([Alexander Gololobov](https://github.com/davenger)).
-* 重构查询条件缓存（QCC）与索引分析的执行顺序和集成，提升查询性能。现在在主键和数据跳过索引分析之前应用 QCC 过滤，减少不必要的索引计算。索引分析扩展为支持多个范围过滤器，其过滤结果也会写回 QCC。对于索引分析占主要执行时间的查询，尤其依赖向量或倒排等数据跳过索引的查询，可显著加速。 [#82380](https://github.com/ClickHouse/ClickHouse/pull/82380) ([Amos Bird](https://github.com/amosbird)).
+* 重构查询条件缓存（QCC）与索引分析的执行顺序和集成，提升查询性能。现在在主键和数据跳数索引分析之前应用 QCC 过滤，减少不必要的索引计算。索引分析扩展为支持多个范围过滤器，其过滤结果也会写回 QCC。对于索引分析占主要执行时间的查询，尤其依赖向量或倒排等数据跳数索引的查询，可显著加速。 [#82380](https://github.com/ClickHouse/ClickHouse/pull/82380) ([Amos Bird](https://github.com/amosbird)).
 * 一系列微优化，加快小查询。 [#83096](https://github.com/ClickHouse/ClickHouse/pull/83096) ([Raúl Marín](https://github.com/Algunenano)).
 * 在原生协议中压缩日志和性能分析事件。拥有超过 100 个副本的集群中，未压缩的性能分析事件占用 1..10 MB/sec，慢速网络连接上的进度条也会迟缓。关闭 [#82533](https://github.com/ClickHouse/ClickHouse/issues/82533)。 [#83586](https://github.com/ClickHouse/ClickHouse/pull/83586) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 使用 [StringZilla](https://github.com/ashvardanian/StringZilla) 库提升区分大小写的字符串搜索性能（如 `WHERE URL LIKE '%google%'` 过滤），在可用时利用 SIMD CPU 指令。 [#84161](https://github.com/ClickHouse/ClickHouse/pull/84161) ([Raúl Marín](https://github.com/Algunenano)).
@@ -94,7 +94,7 @@
 * Iceberg 表状态不再存于存储对象中，使 ClickHouse 中的 Iceberg 能处理并发查询。 [#86062](https://github.com/ClickHouse/ClickHouse/pull/86062) ([Daniil Ivanik](https://github.com/divanik)).
 * 使 S3Queue 有序模式的桶锁持久化，类似 `use_persistent_processing_nodes = 1` 时的处理节点。在测试中加入 Keeper 故障注入。 [#86628](https://github.com/ClickHouse/ClickHouse/pull/86628) ([Kseniia Sumarokova](https://github.com/kssenii)).
 * 用户拼错格式名时提供提示。关闭 [#86761](https://github.com/ClickHouse/ClickHouse/issues/86761)。 [#87092](https://github.com/ClickHouse/ClickHouse/pull/87092) ([flynn](https://github.com/ucasfl)).
-* 不存在投影时，远程副本跳过索引分析。 [#87096](https://github.com/ClickHouse/ClickHouse/pull/87096) ([zoomxi](https://github.com/zoomxi)).
+* 不存在投影时，远程副本将略过索引分析。 [#87096](https://github.com/ClickHouse/ClickHouse/pull/87096) ([zoomxi](https://github.com/zoomxi)).
 * 允许为 Ytsaurus 表禁用 UTF-8 编码。 [#87150](https://github.com/ClickHouse/ClickHouse/pull/87150) ([MikhailBurdukov](https://github.com/MikhailBurdukov)).
 * 默认禁用 `s3_slow_all_threads_after_retryable_error`。 [#87198](https://github.com/ClickHouse/ClickHouse/pull/87198) ([Nikita Mikhaylov](https://github.com/nikitamikhaylov)).
 * 将表函数 `arrowflight` 重命名为 `arrowFlight`。 [#87249](https://github.com/ClickHouse/ClickHouse/pull/87249) ([Vitaly Baranov](https://github.com/vitlibar)).
@@ -139,14 +139,14 @@
 * 新增配置 `keeper_server.coordination_settings.check_node_acl_on_remove`。启用时，每次删除节点前同时验证节点自身及父节点的 ACL；否则仅验证父节点 ACL。 [#88513](https://github.com/ClickHouse/ClickHouse/pull/88513) ([Antonio Andelic](https://github.com/antonio2368)).
 * 使用 `Vertical` 格式时，现在会美化输出 `JSON` 列。关闭 [#81794](https://github.com/ClickHouse/ClickHouse/issues/81794)。 [#88524](https://github.com/ClickHouse/ClickHouse/pull/88524) ([Frank Rosner](https://github.com/FRosner)).
 * 将 `clickhouse-client` 文件（如查询历史）存于 [XDG Base Directories](https://specifications.freedesktop.org/basedir-spec/latest/index.html) 规范描述的位置，而非用户主目录根部。如果 `~/.clickhouse-client-history` 已存在，仍继续使用。 [#88538](https://github.com/ClickHouse/ClickHouse/pull/88538) ([Konstantin Bogdanov](https://github.com/thevar1able)).
-* 修复 `GLOBAL IN` 导致的内存泄漏（[https://github.com/ClickHouse/ClickHouse/issues/88615](https://github.com/ClickHouse/ClickHouse/issues/88615)）。 [#88617](https://github.com/ClickHouse/ClickHouse/pull/88617) ([pranavmehta94](https://github.com/pranavmehta94)).
+* 修复 `GLOBAL IN` 导致的内存泄漏 ([https://github.com/ClickHouse/ClickHouse/issues/88615](https://github.com/ClickHouse/ClickHouse/issues/88615))。 [#88617](https://github.com/ClickHouse/ClickHouse/pull/88617) ([pranavmehta94](https://github.com/pranavmehta94)).
 * 为 hasAny/hasAllTokens 添加接受字符串输入的重载。 [#88679](https://github.com/ClickHouse/ClickHouse/pull/88679) ([George Larionov](https://github.com/george-larionov)).
 * 为 `clickhouse-keeper` 安装后脚本新增步骤，启用开机启动。 [#88746](https://github.com/ClickHouse/ClickHouse/pull/88746) ([YenchangChan](https://github.com/YenchangChan)).
 * Web UI 仅在粘贴时检查凭据，而非每次按键都检查，避免配置错误的 LDAP 服务器引发问题。关闭 [#85777](https://github.com/ClickHouse/ClickHouse/issues/85777)。 [#88769](https://github.com/ClickHouse/ClickHouse/pull/88769) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 限制违反约束时的异常消息长度。此前插入很长的字符串时，可能生成非常长的异常消息，最终写入 query\_log。关闭 [#87032](https://github.com/ClickHouse/ClickHouse/issues/87032)。 [#88801](https://github.com/ClickHouse/ClickHouse/pull/88801) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 修复创建表时从 ArrowFlight 服务器请求数据集结构。 [#87542](https://github.com/ClickHouse/ClickHouse/pull/87542) ([Vitaly Baranov](https://github.com/vitlibar)).
 
-#### 缺陷修复（正式稳定版本中用户可见的异常行为）
+#### 错误修复（官方稳定版中用户可见的异常行为）
 
 * 修复 GeoParquet 导致客户端协议错误。 [#84020](https://github.com/ClickHouse/ClickHouse/pull/84020) ([Michael Kolupaev](https://github.com/al13n321)).
 * 修复在发起节点的子查询中解析 shardNum() 等依赖主机的函数。 [#84409](https://github.com/ClickHouse/ClickHouse/pull/84409) ([Eduard Karacharov](https://github.com/korowa)).
@@ -181,7 +181,7 @@
 * 不将 Hive 分区列放入格式头。修复 [#87515](https://github.com/ClickHouse/ClickHouse/issues/87515)。 [#87528](https://github.com/ClickHouse/ClickHouse/pull/87528) ([Arthur Passos](https://github.com/arthurpassos)).
 * 修复 DeltaLake 使用文本格式时准备从格式读取。 [#87529](https://github.com/ClickHouse/ClickHouse/pull/87529) ([Pavel Kruglov](https://github.com/Avogar)).
 * 修复 Buffer 表 SELECT 和 INSERT 的访问权限验证。 [#87545](https://github.com/ClickHouse/ClickHouse/pull/87545) ([pufit](https://github.com/pufit)).
-* 禁止为 S3 表创建数据跳过索引。 [#87554](https://github.com/ClickHouse/ClickHouse/pull/87554) ([Bharat Nallan](https://github.com/bharatnc)).
+* 禁止为 S3 表创建数据跳数索引。 [#87554](https://github.com/ClickHouse/ClickHouse/pull/87554) ([Bharat Nallan](https://github.com/bharatnc)).
 * 避免异步日志的已跟踪内存泄漏（偏差可能很大，10 小时约 \~100GiB），以及 text\_log 的类似泄漏（可能出现几乎相同的偏差）。 [#87584](https://github.com/ClickHouse/ClickHouse/pull/87584) ([Azat Khuzhin](https://github.com/azat)).
 * 修复以下缺陷：视图或物化视图被异步删除，且后台清理完成前服务器重启时，视图 SELECT 设置可能覆盖全局服务器设置。 [#87603](https://github.com/ClickHouse/ClickHouse/pull/87603) ([Alexander Tokmakov](https://github.com/tavplubix)).
 * 计算内存过载警告时，尽可能排除用户态页缓存字节数。 [#87610](https://github.com/ClickHouse/ClickHouse/pull/87610) ([Bharat Nallan](https://github.com/bharatnc)).
@@ -197,7 +197,7 @@
 * 修复带 CTE 的 INSERT SELECT 查询中的未知表错误，[#85368](https://github.com/ClickHouse/ClickHouse/issues/85368)。 [#87789](https://github.com/ClickHouse/ClickHouse/pull/87789) ([Guang Zhao](https://github.com/zheguang)).
 * 修复从不能包含在 Nullable 中的 Variant 类型读取空值映射子列。 [#87798](https://github.com/ClickHouse/ClickHouse/pull/87798) ([Pavel Kruglov](https://github.com/Avogar)).
 * 修复在从节点上未能完全删除集群中的数据库时的错误处理。 [#87802](https://github.com/ClickHouse/ClickHouse/pull/87802) ([Tuan Pham Anh](https://github.com/tuanpach)).
-* 修复若干数据跳过索引缺陷。 [#87817](https://github.com/ClickHouse/ClickHouse/pull/87817) ([Raúl Marín](https://github.com/Algunenano)).
+* 修复若干数据跳数索引缺陷。 [#87817](https://github.com/ClickHouse/ClickHouse/pull/87817) ([Raúl Marín](https://github.com/Algunenano)).
 * AzureBlobStorage 现在先尝试原生复制，出现 'Unauthroized' 错误后回退至读写（源和目标位于不同存储账户时会出现 'Unauthorized' 错误）。同时修复端点在配置中定义时“use\_native\_copy”的应用。 [#87826](https://github.com/ClickHouse/ClickHouse/pull/87826) ([Smita Kulkarni](https://github.com/SmitaRKulkarni)).
 * 修复 ArrowStream 文件包含非唯一字典时 ClickHouse 崩溃。 [#87863](https://github.com/ClickHouse/ClickHouse/pull/87863) ([Ilya Golshtein](https://github.com/ilejn)).
 * 修复使用 approx\_top\_k 和 finalizeAggregation 时的致命错误。 [#87892](https://github.com/ClickHouse/ClickHouse/pull/87892) ([Jitendra](https://github.com/jitendra1411)).
@@ -250,7 +250,7 @@
 * 已回移至 [#88980](https://github.com/ClickHouse/ClickHouse/issues/88980)：使用 SQL SECURITY DEFINER 创建视图时，不检查 `SET DEFINER <current_user>:definer` 权限。 [#88968](https://github.com/ClickHouse/ClickHouse/pull/88968) ([pufit](https://github.com/pufit)).
 * 已回移至 [#89058](https://github.com/ClickHouse/ClickHouse/issues/89058)：修复 `L2DistanceTransposed(vec1, vec2, p)` 的 `LOGICAL_ERROR`；部分读取 `QBit` 的优化在 `p` 为 `Nullable` 时，错误地从返回类型移除了 `Nullable`。 [#88974](https://github.com/ClickHouse/ClickHouse/pull/88974) ([Raufs Dunamalijevs](https://github.com/rienath)).
 * 已回移至 [#89167](https://github.com/ClickHouse/ClickHouse/issues/89167)：修复未知目录类型导致的崩溃。解决 [#88819](https://github.com/ClickHouse/ClickHouse/issues/88819)。 [#88987](https://github.com/ClickHouse/ClickHouse/pull/88987) ([scanhex12](https://github.com/scanhex12)).
-* 已回移至 [#89028](https://github.com/ClickHouse/ClickHouse/issues/89028)：修复数据跳过索引分析的性能下降。 [#89004](https://github.com/ClickHouse/ClickHouse/pull/89004) ([Anton Popov](https://github.com/CurtizJ)).
+* 已回移至 [#89028](https://github.com/ClickHouse/ClickHouse/issues/89028)：修复数据跳数索引分析的性能下降。 [#89004](https://github.com/ClickHouse/ClickHouse/pull/89004) ([Anton Popov](https://github.com/CurtizJ)).
 
 #### 构建/测试/打包改进
 

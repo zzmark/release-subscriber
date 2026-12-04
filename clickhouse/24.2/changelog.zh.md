@@ -127,7 +127,7 @@
 * 支持使用 clang-19（master）构建 ClickHouse。 [#60448](https://github.com/ClickHouse/ClickHouse/pull/60448) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-8">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 修复 TTL WHERE 中的“集合未就绪”错误。 [#57430](https://github.com/ClickHouse/ClickHouse/pull/57430) ([Nikolai Kochetov](https://github.com/KochetovNicolai)).
@@ -148,7 +148,7 @@
 * 修复 AsynchronousBoundedReadBuffer 的“Read beyond last offset”错误。 [#59630](https://github.com/ClickHouse/ClickHouse/pull/59630) ([Vitaly Baranov](https://github.com/vitlibar)).
 * 在 RewriteSumFunctionWithSumAndCountVisitor 中保留函数别名。 [#59658](https://github.com/ClickHouse/ClickHouse/pull/59658) ([Raúl Marín](https://github.com/Algunenano)).
 * 修复非初始查询的查询开始时间。 [#59662](https://github.com/ClickHouse/ClickHouse/pull/59662) ([Raúl Marín](https://github.com/Algunenano)).
-* 校验 `minmax` 数据跳过索引的参数类型。 [#59733](https://github.com/ClickHouse/ClickHouse/pull/59733) ([Anton Popov](https://github.com/CurtizJ)).
+* 校验 `minmax` 数据跳数索引的参数类型。 [#59733](https://github.com/ClickHouse/ClickHouse/pull/59733) ([Anton Popov](https://github.com/CurtizJ)).
 * 修复 leftPad / rightPad 函数对 FixedString 输入的处理。 [#59739](https://github.com/ClickHouse/ClickHouse/pull/59739) ([Raúl Marín](https://github.com/Algunenano)).
 * 修复 AST 模糊测试器在函数 `countMatches` 中发现的问题。 [#59752](https://github.com/ClickHouse/ClickHouse/pull/59752) ([Robert Schulze](https://github.com/rschu1ze)).
 * RabbitMQ：修复消息既未 ack 也未 nack 的问题。 [#59775](https://github.com/ClickHouse/ClickHouse/pull/59775) ([Kseniia Sumarokova](https://github.com/kssenii)).
@@ -167,7 +167,7 @@
 * 修复删除 S3Queue 表时可能发生的异常。 [#60036](https://github.com/ClickHouse/ClickHouse/pull/60036) ([Kseniia Sumarokova](https://github.com/kssenii)).
 * 修复 NOT 与单个字面量组合时的格式化。 [#60042](https://github.com/ClickHouse/ClickHouse/pull/60042) ([Raúl Marín](https://github.com/Algunenano)).
 * 在 DDLLogEntry 中使用上下文中的 max\_query\_size，而非硬编码的 4096。 [#60083](https://github.com/ClickHouse/ClickHouse/pull/60083) ([Kruglov Pavel](https://github.com/Avogar)).
-* 修复含名为 `table` 的表的查询格式化不一致的问题。修复含 `UNION ALL`、`INTERSECT` 和 `EXCEPT` 的查询在结构非线性时格式化错误的问题。关闭 #52349。修复 `SYSTEM` 查询的格式化，包括 `SYSTEM ... DROP FILESYSTEM CACHE`、`SYSTEM ... REFRESH/START/STOP/CANCEL/TEST VIEW`、`SYSTEM ENABLE/DISABLE FAILPOINT`。修复参数化 DDL 查询的格式化。修复 `DESCRIBE FILESYSTEM CACHE` 查询的格式化。修复 `SET param_...`（设置参数的查询）的格式化错误。修复 `CREATE INDEX` 查询的格式化错误。修复 `CREATE USER` 及类似查询的格式化不一致问题。修复 `CREATE SETTINGS PROFILE` 的格式化不一致问题。修复 `ALTER ... MODIFY REFRESH` 的格式化错误。修复窗口函数在窗口框架偏移量为表达式时的格式化不一致问题。修复 `RESPECT NULLS` 和 `IGNORE NULLS` 用在实现运算符的函数（如 `plus`）之后时的格式化不一致问题。修复 `SYSTEM SYNC REPLICA ... LIGHTWEIGHT FROM ...` 的荒谬格式化。修复包含 `GROUP BY GROUPING SETS ... WITH ROLLUP/CUBE/TOTALS` 的无效查询的格式化不一致问题。修复 `GRANT CURRENT GRANTS` 的格式化不一致问题。修复 `CREATE TABLE (... COLLATE)` 的格式化不一致问题。此外，我修复了子查询中 `EXPLAIN` 的格式化错误（#60102）。修复 lambda 函数的格式化错误（#60012）。新增检查，确保今后不会再漏掉这些糟糕的问题。 [#60095](https://github.com/ClickHouse/ClickHouse/pull/60095) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
+* 修复含名为 `table` 的表的查询格式化不一致的问题。修复含 `UNION ALL`、`INTERSECT` 和 `EXCEPT` 的查询在结构非线性时格式化错误的问题。关闭 #52349。修复 `SYSTEM` 查询的格式化，包括 `SYSTEM ... DROP FILESYSTEM CACHE`、`SYSTEM ... REFRESH/START/STOP/CANCEL/TEST VIEW`、`SYSTEM ENABLE/DISABLE FAILPOINT`。修复参数化 DDL 查询的格式化。修复 `DESCRIBE FILESYSTEM CACHE` 查询的格式化。修复 `SET param_...`（设置参数的查询）的格式化错误。修复 `CREATE INDEX` 查询的格式化错误。修复 `CREATE USER` 及类似查询的格式化不一致问题。修复 `CREATE SETTINGS PROFILE` 的格式化不一致问题。修复 `ALTER ... MODIFY REFRESH` 的格式化错误。修复窗口函数在窗口框架偏移量为表达式时的格式化不一致问题。修复 `RESPECT NULLS` 和 `IGNORE NULLS` 用在实现运算符的函数（如 `plus`）之后时的格式化不一致问题。修复 `SYSTEM SYNC REPLICA ... LIGHTWEIGHT FROM ...` 的荒谬格式化。修复包含 `GROUP BY GROUPING SETS ... WITH ROLLUP/CUBE/TOTALS` 的无效查询的格式化不一致问题。修复 `GRANT CURRENT GRANTS` 的格式化不一致问题。修复 `CREATE TABLE (... COLLATE)` 的格式化不一致问题。此外，我修复了子查询中 `EXPLAIN` 的格式化错误 (#60102)。修复 lambda 函数的格式化错误 (#60012)。新增检查，确保今后不会再漏掉这些糟糕的问题。 [#60095](https://github.com/ClickHouse/ClickHouse/pull/60095) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 修复子查询中 explain 的格式化不一致问题。 [#60102](https://github.com/ClickHouse/ClickHouse/pull/60102) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 修复 cosineDistance 使用 Nullable 时的崩溃。 [#60150](https://github.com/ClickHouse/ClickHouse/pull/60150) ([Raúl Marín](https://github.com/Algunenano)).
 * 允许将以字符串表示的布尔值转换为真正的布尔值。 [#60160](https://github.com/ClickHouse/ClickHouse/pull/60160) ([Robert Schulze](https://github.com/rschu1ze)).

@@ -10,7 +10,7 @@
   向后不兼容变更
 </h4>
 
-* 不再提供自动移除损坏数据片段的选项。关闭 [#55174](https://github.com/ClickHouse/ClickHouse/issues/55174)。 [#55184](https://github.com/ClickHouse/ClickHouse/pull/55184) ([Alexey Milovidov](https://github.com/alexey-milovidov)). [#55557](https://github.com/ClickHouse/ClickHouse/pull/55557) ([Jihyuk Bok](https://github.com/tomahawk28))。
+* 不再提供自动移除损坏数据片段的选项。关闭 [#55174](https://github.com/ClickHouse/ClickHouse/issues/55174)。 [#55184](https://github.com/ClickHouse/ClickHouse/pull/55184) ([Alexey Milovidov](https://github.com/alexey-milovidov)). [#55557](https://github.com/ClickHouse/ClickHouse/pull/55557) ([Jihyuk Bok](https://github.com/tomahawk28)).
 * 已废弃的内存数据片段不再能从预写日志中读取。如果此前配置过内存数据片段，必须在升级前移除。 [#55186](https://github.com/ClickHouse/ClickHouse/pull/55186) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 移除 Meilisearch 集成，因为它仅兼容旧版 0.18，近期版本更改了协议，已无法工作。欢迎协助恢复此集成。 [#55189](https://github.com/ClickHouse/ClickHouse/pull/55189) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 将“目录监视器”概念更名为“后台 INSERT”。所有 `*directory_monitor*` 设置重命名为 `distributed_background_insert*`。*应保持向后兼容*，因为旧设置已保留为别名。 [#55978](https://github.com/ClickHouse/ClickHouse/pull/55978) ([Azat Khuzhin](https://github.com/azat)).
@@ -60,7 +60,7 @@
 * 支持 ORC 行组级过滤器下推。 [#55330](https://github.com/ClickHouse/ClickHouse/pull/55330) ([李扬](https://github.com/taiyang-li)).
 * 改善存在大量临时文件时的外部聚合性能。 [#55489](https://github.com/ClickHouse/ClickHouse/pull/55489) ([Maksim Kita](https://github.com/kitaisreal)).
 * 默认为二级索引标记缓存设置合理大小，避免反复加载标记。 [#55654](https://github.com/ClickHouse/ClickHouse/pull/55654) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
-* 读取数据跳过索引时避免不必要地重建索引粒度单元。解决 [#55653](https://github.com/ClickHouse/ClickHouse/issues/55653#issuecomment-1763766009)。 [#55683](https://github.com/ClickHouse/ClickHouse/pull/55683) ([Amos Bird](https://github.com/amosbird)).
+* 读取数据跳数索引时避免不必要地重建索引粒度单元。解决 [#55653](https://github.com/ClickHouse/ClickHouse/issues/55653#issuecomment-1763766009)。 [#55683](https://github.com/ClickHouse/ClickHouse/pull/55683) ([Amos Bird](https://github.com/amosbird)).
 * 执行期间在集合中缓存 CAST 函数，以提升集合元素类型与列类型不完全匹配时 `IN` 的性能。 [#55712](https://github.com/ClickHouse/ClickHouse/pull/55712) ([Duc Canh Le](https://github.com/canhld94)).
 * 提升 `ColumnVector::insertMany` 和 `ColumnVector::insertManyFrom` 的性能。 [#55714](https://github.com/ClickHouse/ClickHouse/pull/55714) ([frinkr](https://github.com/frinkr)).
 * 通过预测下一行键的位置，减少比较次数，优化 Map 下标操作。 [#55929](https://github.com/ClickHouse/ClickHouse/pull/55929) ([lgbo](https://github.com/lgbo-ustc)).
@@ -124,7 +124,7 @@
 * 关闭服务器前打印磁盘上损坏数据片段的路径。此前若片段在磁盘上损坏并导致服务器无法启动，几乎无法判断哪个片段损坏，现已修复。 [#56181](https://github.com/ClickHouse/ClickHouse/pull/56181) ([Duc Canh Le](https://github.com/canhld94)).
 
 <h4 id="buildtestingpackaging-improvement-2">
-  构建、测试与打包改进
+  构建/测试/打包改进
 </h4>
 
 * Docker 中的数据库已经初始化时，后续启动不再重复初始化。这可能修复数据库在 1000 次尝试内仍未加载完成而导致容器不断重启的问题，主要涉及超大型数据库和多节点部署。 [#50724](https://github.com/ClickHouse/ClickHouse/pull/50724) ([Alexander Nikolaev](https://github.com/AlexNik)).
@@ -136,7 +136,7 @@
 * Apache DataSketches 改用上游仓库。 [#55787](https://github.com/ClickHouse/ClickHouse/pull/55787) ([Nikita Taranov](https://github.com/nickitat)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-2">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 变更操作中跳过对倒排索引文件建立硬链接。 [#47663](https://github.com/ClickHouse/ClickHouse/pull/47663) ([cangyin](https://github.com/cangyin)).
@@ -151,7 +151,7 @@
 * 修复备份中的死锁。 [#55132](https://github.com/ClickHouse/ClickHouse/pull/55132) ([alesapin](https://github.com/alesapin)).
 * 修复 Iceberg 存储的文件获取。 [#55144](https://github.com/ClickHouse/ClickHouse/pull/55144) ([Kseniia Sumarokova](https://github.com/kssenii)).
 * 修复集合中额外列的分区裁剪。 [#55172](https://github.com/ClickHouse/ClickHouse/pull/55172) ([Amos Bird](https://github.com/amosbird)).
-* 修复表使用自适应粒度时 ALTER UPDATE 查询中跳过索引的重新计算。 [#55202](https://github.com/ClickHouse/ClickHouse/pull/55202) ([Duc Canh Le](https://github.com/canhld94)).
+* 修复表使用自适应粒度时 ALTER UPDATE 查询中跳数索引的重新计算。 [#55202](https://github.com/ClickHouse/ClickHouse/pull/55202) ([Duc Canh Le](https://github.com/canhld94)).
 * 修复文件系统缓存中的后台下载。 [#55252](https://github.com/ClickHouse/ClickHouse/pull/55252) ([Kseniia Sumarokova](https://github.com/kssenii)).
 * 避免压缩器因未完成缓冲区收尾而可能出现的内存泄漏。 [#55262](https://github.com/ClickHouse/ClickHouse/pull/55262) ([Azat Khuzhin](https://github.com/azat)).
 * 修复函数在稀疏列上的执行。 [#55275](https://github.com/ClickHouse/ClickHouse/pull/55275) ([Azat Khuzhin](https://github.com/azat)).

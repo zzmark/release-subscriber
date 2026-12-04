@@ -25,8 +25,8 @@
 
 * 新增 AzureBlobStorage 存储引擎和 azureBlobStorage 表函数，支持的功能集与 S3 存储引擎/表函数十分相似。\[#50604] ([https://github.com/ClickHouse/ClickHouse/pull/50604](https://github.com/ClickHouse/ClickHouse/pull/50604)) ([alesapin](https://github.com/alesapin)) ([SmitaRKulkarni](https://github.com/SmitaRKulkarni)。
 * 新增原生 ClickHouse Keeper 命令行客户端，可通过 `clickhouse keeper-client` 使用。 [#47414](https://github.com/ClickHouse/ClickHouse/pull/47414) ([pufit](https://github.com/pufit)).
-* 新增 `urlCluster` 表函数。重构所有 \*Cluster 表函数以减少重复代码。使结构推断适用于所有可能的 \*Cluster 函数签名和命名集合。关闭 [#38499](https://github.com/ClickHouse/ClickHouse/issues/38499)。[#45427](https://github.com/ClickHouse/ClickHouse/pull/45427) ([attack204](https://github.com/attack204))，Pavel Kruglov。
-* 查询缓存现在可用于生产工作负载，也支持包含 totals 和 extremes 修饰符的查询。 [#47977](https://github.com/ClickHouse/ClickHouse/pull/47977) ([Robert Schulze](https://github.com/rschu1ze)). [#48853](https://github.com/ClickHouse/ClickHouse/pull/48853) ([Robert Schulze](https://github.com/rschu1ze))。为保持向后兼容，将 `allow_experimental_query_cache` 设置标为废弃；该设置此前已在 [https://github.com/ClickHouse/ClickHouse/pull/47977](https://github.com/ClickHouse/ClickHouse/pull/47977) 中移除。[#49934](https://github.com/ClickHouse/ClickHouse/pull/49934) ([Timur Solodovnikov](https://github.com/tsolodov))。
+* 新增 `urlCluster` 表函数。重构所有 \*Cluster 表函数以减少重复代码。使结构推断适用于所有可能的 \*Cluster 函数签名和命名集合。关闭 [#38499](https://github.com/ClickHouse/ClickHouse/issues/38499)。 [#45427](https://github.com/ClickHouse/ClickHouse/pull/45427) ([attack204](https://github.com/attack204)), Pavel Kruglov.
+* 查询缓存现在可用于生产工作负载，也支持包含 totals 和 extremes 修饰符的查询。 [#47977](https://github.com/ClickHouse/ClickHouse/pull/47977) ([Robert Schulze](https://github.com/rschu1ze)). [#48853](https://github.com/ClickHouse/ClickHouse/pull/48853) ([Robert Schulze](https://github.com/rschu1ze)). 为保持向后兼容，将 `allow_experimental_query_cache` 设置标为废弃；该设置此前已在 [https://github.com/ClickHouse/ClickHouse/pull/47977](https://github.com/ClickHouse/ClickHouse/pull/47977) 中移除。 [#49934](https://github.com/ClickHouse/ClickHouse/pull/49934) ([Timur Solodovnikov](https://github.com/tsolodov)).
 * 地理数据类型（`Point`、`Ring`、`Polygon` 和 `MultiPolygon`）已达到生产可用状态。 [#50022](https://github.com/ClickHouse/ClickHouse/pull/50022) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 为 PostgreSQL、MySQL、MeiliSearch 和 SQLite 表引擎新增结构推断。关闭 [#49972](https://github.com/ClickHouse/ClickHouse/issues/49972)。 [#50000](https://github.com/ClickHouse/ClickHouse/pull/50000) ([Nikolay Degterinsky](https://github.com/evillique)).
 * `CREATE USER u IDENTIFIED BY 'p'` 这样的查询将根据服务器 `config.xml` 中的 `default_password_type` 设置自动确定密码类型。关闭 [#42915](https://github.com/ClickHouse/ClickHouse/issues/42915)。 [#44674](https://github.com/ClickHouse/ClickHouse/pull/44674) ([Nikolay Degterinsky](https://github.com/evillique)).
@@ -49,7 +49,7 @@
 * 新增 --input\_format\_csv\_trim\_whitespaces 选项。 [#50215](https://github.com/ClickHouse/ClickHouse/pull/50215) ([Alexey Gerasimchuk](https://github.com/Demilivor)).
 * 允许正则表达式树字典的 `dictGetAll` 函数以数组形式返回多个匹配项的值。关闭 [#50254](https://github.com/ClickHouse/ClickHouse/issues/50254)。 [#50255](https://github.com/ClickHouse/ClickHouse/pull/50255) ([Johann Gan](https://github.com/johanngan)).
 * 新增 `toLastDayOfWeek` 函数，将日期或日期时间向上取整到最近的周六或周日。 [#50315](https://github.com/ClickHouse/ClickHouse/pull/50315) ([Victor Krasnov](https://github.com/sirvickr)).
-* 支持通过指定 `ignore_data_skipping_indices` 忽略某个数据跳过索引。 [#50329](https://github.com/ClickHouse/ClickHouse/pull/50329) ([Boris Kuschel](https://github.com/bkuschel)).
+* 支持通过指定 `ignore_data_skipping_indices` 忽略某个数据跳数索引。 [#50329](https://github.com/ClickHouse/ClickHouse/pull/50329) ([Boris Kuschel](https://github.com/bkuschel)).
 * 新增 `system.user_processes` 表和 `SHOW USER PROCESSES` 查询，展示用户级内存信息和 ProfileEvents。 [#50492](https://github.com/ClickHouse/ClickHouse/pull/50492) ([János Benjamin Antal](https://github.com/antaljanosbenjamin)).
 * 新增服务器及格式设置 `display_secrets_in_show_and_select`，用于显示表、数据库、表函数和字典的机密信息。新增 `displaySecretsInShowAndSelect` 权限，控制哪些用户可以查看这些信息。 [#46528](https://github.com/ClickHouse/ClickHouse/pull/46528) ([Mike Kot](https://github.com/myrrc)).
 * 允许为属于同一 DATABASE 的所有表设置 ROW POLICY。 [#47640](https://github.com/ClickHouse/ClickHouse/pull/47640) ([Ilya Golshtein](https://github.com/ilejn)).
@@ -167,7 +167,7 @@
 * 支持非固定大小的 Decimal。关闭 [#49130](https://github.com/ClickHouse/ClickHouse/issues/49130)。 [#50586](https://github.com/ClickHouse/ClickHouse/pull/50586) ([Kruglov Pavel](https://github.com/Avogar)).
 
 <h4 id="buildtestingpackaging-improvement-7">
-  构建、测试与打包改进
+  构建/测试/打包改进
 </h4>
 
 * 改进 `keeper-bench`，所有内容均可通过 YAML/XML 文件自定义：- 请求生成器。- 每种请求生成器可拥有特定字段集。- 在 `multi` 键下进行相同配置即可生成多重请求。- 可为每个请求或多重请求中的子请求定义 `weight` 字段以控制分布。- 定义测试运行前需要建立的树。- 可定义主机并自定义所有超时，还能控制为每个主机生成的会话数。- 通过 `min_value` 和 `max_value` 字段定义的整数表示随机数生成器。 [#48547](https://github.com/ClickHouse/ClickHouse/pull/48547) ([Antonio Andelic](https://github.com/antonio2368)).
@@ -179,7 +179,7 @@
 * 将 idxd-config 的构建描述提取到独立 CMake 文件，避免未来被意外移除。 [#49651](https://github.com/ClickHouse/ClickHouse/pull/49651) ([jasperzhu](https://github.com/jinjunzh)).
 * 在 master 中新增启用分析器的 CI 检查。后续工作 [#49562](https://github.com/ClickHouse/ClickHouse/issues/49562)。 [#49668](https://github.com/ClickHouse/ClickHouse/pull/49668) ([Dmitry Novik](https://github.com/novikd)).
 * 切换到 LLVM/clang 16。 [#49678](https://github.com/ClickHouse/ClickHouse/pull/49678) ([Azat Khuzhin](https://github.com/azat)).
-* 允许使用 clang-17 构建 ClickHouse。 [#49851](https://github.com/ClickHouse/ClickHouse/pull/49851) ([Alexey Milovidov](https://github.com/alexey-milovidov)). [#50410](https://github.com/ClickHouse/ClickHouse/pull/50410) ([Alexey Milovidov](https://github.com/alexey-milovidov))。
+* 允许使用 clang-17 构建 ClickHouse。 [#49851](https://github.com/ClickHouse/ClickHouse/pull/49851) ([Alexey Milovidov](https://github.com/alexey-milovidov)). [#50410](https://github.com/ClickHouse/ClickHouse/pull/50410) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * ClickHouse 现在更容易集成到其他 CMake 项目中。（强烈不建议这样做——Alexey Milovidov。） [#49991](https://github.com/ClickHouse/ClickHouse/pull/49991) ([Amos Bird](https://github.com/amosbird)).
 * 修复 [#47151](https://github.com/ClickHouse/ClickHouse/issues/47151) 之后 QEMU 输出奇怪额外日志的问题。 [#50442](https://github.com/ClickHouse/ClickHouse/pull/50442) ([Mikhail f. Shiryaev](https://github.com/Felixoid)).
 * ClickHouse 可在 Linux RISC-V 6.1.22 上运行。关闭 [#50456](https://github.com/ClickHouse/ClickHouse/issues/50456)。 [#50457](https://github.com/ClickHouse/ClickHouse/pull/50457) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
@@ -189,7 +189,7 @@
 * 消除 libgsasl 中的 CVE-2022-2469 误报。 [#50404](https://github.com/ClickHouse/ClickHouse/pull/50404) ([Robert Schulze](https://github.com/rschu1ze)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-7">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * ActionsDAG：修复错误优化。 [#47584](https://github.com/ClickHouse/ClickHouse/pull/47584) ([Salvatore Mesoraca](https://github.com/aiven-sal)).
@@ -268,7 +268,7 @@
 * 修复两个参数均为常量时的 bitShift\* 函数。 [#50343](https://github.com/ClickHouse/ClickHouse/pull/50343) ([Kruglov Pavel](https://github.com/Avogar)).
 * 修复 Keeper 预处理请求时出现异常导致的死锁。 [#50387](https://github.com/ClickHouse/ClickHouse/pull/50387) ([frinkr](https://github.com/frinkr)).
 * 修复常量整数值的哈希计算。 [#50421](https://github.com/ClickHouse/ClickHouse/pull/50421) ([Robert Schulze](https://github.com/rschu1ze)).
-* 修复数据跳过索引的 merge\_tree\_min\_rows\_for\_seek/merge\_tree\_min\_bytes\_for\_seek 设置。 [#50432](https://github.com/ClickHouse/ClickHouse/pull/50432) ([Azat Khuzhin](https://github.com/azat)).
+* 修复数据跳数索引的 merge\_tree\_min\_rows\_for\_seek/merge\_tree\_min\_bytes\_for\_seek 设置。 [#50432](https://github.com/ClickHouse/ClickHouse/pull/50432) ([Azat Khuzhin](https://github.com/azat)).
 * 限制加载过期数据片段时正在执行的任务数量。 [#50450](https://github.com/ClickHouse/ClickHouse/pull/50450) ([Nikita Mikhaylov](https://github.com/nikitamikhaylov)).
 * Keeper 修复：安装快照后应用未提交状态。 [#50483](https://github.com/ClickHouse/ClickHouse/pull/50483) ([Antonio Andelic](https://github.com/antonio2368)).
 * 修复错误的常量折叠。 [#50536](https://github.com/ClickHouse/ClickHouse/pull/50536) ([Alexey Milovidov](https://github.com/alexey-milovidov)).

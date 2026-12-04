@@ -22,7 +22,7 @@ ClickHouse 26.6 是十周年版本，集中加入持续查询、假设性跳数�
 ## Breaking Change
 
 - 默认 x86 构建目标由 x86-64-v2（SSE4.2）提高到 x86-64-v3（AVX2）；老旧 CPU 需要改用 `amd64compat` 构建。
-- 插入去重默认切换为按整个插入块计算的 `new_unified_hash`，与旧版按 part/partition 去重的行为不同。
+- 插入去重默认切换为按整个插入块计算的 `new_unified_hash`，与旧版按数据片段/分区去重的行为不同。
 - `SYSTEM INSTRUMENT` 将 `parameters` 更名为 `arguments`，旧列名和语法不再受支持。
 - `ALTER TABLE ... REPLACE PARTITION ... FROM ...` 在源分区为空时默认报错，不再静默清空目标分区。
 - 移除长期未受支持的实验性查询去重设置，以及 KQL 的 `array_sort_asc`、`array_sort_desc` 系列函数。

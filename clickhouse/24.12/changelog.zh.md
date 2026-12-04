@@ -11,7 +11,7 @@
 </h4>
 
 * 函数 `greatest` 和 `least` 现在忽略 NULL 输入值，此前只要任一参数为 NULL 就返回 NULL。例如，`SELECT greatest(1, 2, NULL)` 现在返回 2。这使行为与 PostgreSQL 兼容，但同时破坏了与返回 NULL 的 MySQL 的兼容性。要保留原有行为，请将设置 `least_greatest_legacy_null_behavior`（默认 `false`）设为 `true`。 [#65519](https://github.com/ClickHouse/ClickHouse/pull/65519) [#73344](https://github.com/ClickHouse/ClickHouse/pull/73344) ([kevinyhzou](https://github.com/KevinyhZou)).
-* 新的 MongoDB 集成现在成为默认实现。希望使用旧 MongoDB 驱动（基于 Poco 驱动）的用户可启用服务器设置 `use_legacy_mongodb_integration`。 [#73359](https://github.com/ClickHouse/ClickHouse/pull/73359) ([Kirill Nikiforov](https://github.com/allmazz).
+* 新的 MongoDB 集成现在成为默认实现。希望使用旧 MongoDB 驱动（基于 Poco 驱动）的用户可启用服务器设置 `use_legacy_mongodb_integration`。 [#73359](https://github.com/ClickHouse/ClickHouse/pull/73359) ([Kirill Nikiforov](https://github.com/allmazz)).
 
 <h4 id="new-feature">
   新功能
@@ -33,7 +33,7 @@
 * 函数 `translate` 现在支持删除字符：当 `from` 参数的字符数多于 `to` 时，多出的字符会被删除。例如，`SELECT translate('clickhouse', 'clickhouse', 'CLICK')` 现在返回 `CLICK`。 [#71441](https://github.com/ClickHouse/ClickHouse/pull/71441) ([shuai.xu](https://github.com/shuai-xu)).
 
 <h4 id="experimental-features">
-  实验性功能s
+  实验性功能
 </h4>
 
 * 新增 MergeTree 设置 `allow_experimental_reverse_key`，允许 MergeTree 排序键使用降序排序。这对时间序列分析，尤其是 TopN 查询很有用。用法示例：`ENGINE = MergeTree ORDER BY (time DESC, key)`，即对 `time` 字段降序排序。 [#71095](https://github.com/ClickHouse/ClickHouse/pull/71095) ([Amos Bird](https://github.com/amosbird)).
@@ -89,10 +89,10 @@
 * 新增 S3 请求设置 `http_max_fields`、`http_max_field_name_size`、`http_max_field_value_size`，在备份或恢复期间解析 S3 API 响应时使用。 [#72778](https://github.com/ClickHouse/ClickHouse/pull/72778) ([Vitaly Baranov](https://github.com/vitlibar)).
 * Storage S3(Azure)Queue 仅在使用某份元数据的最后一张表被删除后，才删除 Keeper 中的该表元数据。 [#72810](https://github.com/ClickHouse/ClickHouse/pull/72810) ([Kseniia Sumarokova](https://github.com/kssenii)).
 * 新增 `JoinBuildTableRowCount`/`JoinProbeTableRowCount/JoinResultRowCount` 性能分析事件。 [#72842](https://github.com/ClickHouse/ClickHouse/pull/72842) ([Vladimir Cherkasov](https://github.com/vdimir)).
-* MergeTree 排序键和数据跳过索引支持子列。 [#72644](https://github.com/ClickHouse/ClickHouse/pull/72644) ([Pavel Kruglov](https://github.com/Avogar)).
+* MergeTree 排序键和数据跳数索引支持子列。 [#72644](https://github.com/ClickHouse/ClickHouse/pull/72644) ([Pavel Kruglov](https://github.com/Avogar)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 修复 MergeTree 可能出现相交数据片段的问题（将数据片段移至 detached 目录失败后可能发生，失败可能由对象存储操作引起）。 [#70476](https://github.com/ClickHouse/ClickHouse/pull/70476) ([Azat Khuzhin](https://github.com/azat)).

@@ -134,7 +134,7 @@
 * 在 `clickhouse-local` 中新增通用查询文本模糊测试器。 [#61508](https://github.com/ClickHouse/ClickHouse/pull/61508) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-7">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 修复 MergeTree 的 finished\_mutations\_to\_keep=0 行为（文档规定 0 表示保留全部）。 [#60031](https://github.com/ClickHouse/ClickHouse/pull/60031) ([Azat Khuzhin](https://github.com/azat)).

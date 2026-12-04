@@ -73,7 +73,7 @@ Context 中的锁
 ORC 条件下推
 外部聚合
 外部聚合的内存使用
-跳过索引
+跳数索引
 Map 下标访问
 大量数据片段的合并
 
@@ -428,7 +428,7 @@ OPTIMIZE TABLE test_table
 <section class="slide">
 <h2>ORC 条件下推</h2>
 
-<p>在 ORC 中使用 <b>数据跳过索引</b> ，与 Parquet 类似。</p>
+<p>在 ORC 中使用 <b>数据跳数索引</b> ，与 Parquet 类似。</p>
 
 <p>演示。</p>
 
@@ -464,7 +464,7 @@ sipHash64(frame) FROM window_test;
 </section>
 
 <section class="slide">
-<h2>更快的跳过索引</h2>
+<h2>更快的跳数索引</h2>
 
 <p>在不同数据粒度之间复用内存中的索引数据结构。</p>
 

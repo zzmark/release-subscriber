@@ -77,7 +77,7 @@
 * 修复文件系统缓存中 current\_elements\_num 有时不正确的问题。 [#51242](https://github.com/ClickHouse/ClickHouse/pull/51242) ([Kseniia Sumarokova](https://github.com/kssenii)).
 
 <h4 id="buildtestingpackaging-improvement-6">
-  构建、测试与打包改进
+  构建/测试/打包改进
 </h4>
 
 * 将内置 keeper-client 加入独立 Keeper 二进制文件。 [#50964](https://github.com/ClickHouse/ClickHouse/pull/50964) ([pufit](https://github.com/pufit)).
@@ -88,11 +88,11 @@
 * 将 Dockerfile 中巨大的 `RUN` 拆分为更小的条件式步骤；在同一 `RUN` 层中按需安装必要工具，随后移除。仅在开头升级一次操作系统，使用现代方式检查签名软件仓库。将基础镜像降为 ubuntu:20.04，以解决旧版 Docker 上的问题；升级 Go 版本以解决 Go 漏洞。 [#51504](https://github.com/ClickHouse/ClickHouse/pull/51504) ([Mikhail f. Shiryaev](https://github.com/Felixoid)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-6">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 正确报告可执行字典的加载状态。 [#48775](https://github.com/ClickHouse/ClickHouse/pull/48775) ([Anton Kozlov](https://github.com/tonickkozlov)).
-* 正确对数据跳过索引和投影执行变更操作。 [#50104](https://github.com/ClickHouse/ClickHouse/pull/50104) ([Amos Bird](https://github.com/amosbird)).
+* 正确对数据跳数索引和投影执行变更操作。 [#50104](https://github.com/ClickHouse/ClickHouse/pull/50104) ([Amos Bird](https://github.com/amosbird)).
 * 清理正在移动的数据片段。 [#50489](https://github.com/ClickHouse/ClickHouse/pull/50489) ([vdimir](https://github.com/vdimir)).
 * 修复聚合函数中 IP 类型哈希的向后兼容性。 [#50551](https://github.com/ClickHouse/ClickHouse/pull/50551) ([Yakov Olkhovskiy](https://github.com/yakov-olkhovskiy)).
 * 修复 Log 系列表在 TRUNCATE 后返回错误行数的问题。 [#50585](https://github.com/ClickHouse/ClickHouse/pull/50585) ([flynn](https://github.com/ucasfl)).

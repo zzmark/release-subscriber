@@ -103,7 +103,7 @@
 * 对会减少行数的合并重建投影。 [#62364](https://github.com/ClickHouse/ClickHouse/pull/62364) ([cangyin](https://github.com/cangyin)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-3">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 修复不受支持的实验性 MaterializedPostgreSQL 引擎在 PostgreSQL 数据库名含“-”时附加表的问题。 [#62730](https://github.com/ClickHouse/ClickHouse/pull/62730) ([takakawa](https://github.com/takakawa)).
@@ -171,7 +171,7 @@
 * 修复为插入获取连接时，所有连接尝试均失败所导致的未定义行为。 [#69390](https://github.com/ClickHouse/ClickHouse/pull/69390) ([Pablo Marcos](https://github.com/pamarcos)).
 * 关闭 [#69135](https://github.com/ClickHouse/ClickHouse/issues/69135)。如果尝试为 `cross` JOIN 复用已连接数据——尽管当前 ClickHouse 中不会发生——仍最好在 `reuseJoinedData` 中保留 `have_compressed`。 [#69404](https://github.com/ClickHouse/ClickHouse/pull/69404) ([lgbo](https://github.com/lgbo-ustc)).
 * `materialize()` 的参数为稀疏列时，返回完整列。 [#69429](https://github.com/ClickHouse/ClickHouse/pull/69429) ([Alexander Gololobov](https://github.com/davenger)).
-* 修复函数 `sqidDecode` 的 `LOGICAL_ERROR`（[#69450](https://github.com/ClickHouse/ClickHouse/issues/69450)）。 [#69451](https://github.com/ClickHouse/ClickHouse/pull/69451) ([Robert Schulze](https://github.com/rschu1ze)).
+* 修复函数 `sqidDecode` 的 `LOGICAL_ERROR` ([#69450](https://github.com/ClickHouse/ClickHouse/issues/69450))。 [#69451](https://github.com/ClickHouse/ClickHouse/pull/69451) ([Robert Schulze](https://github.com/rschu1ze)).
 * 快速修复 24.6 的 S3Queue 问题，或 Replicated 数据库中的 CREATE 查询问题。 [#69454](https://github.com/ClickHouse/ClickHouse/pull/69454) ([Kseniia Sumarokova](https://github.com/kssenii)).
 * 修复 `INSERT INTO ... SELECT` 或 `CREATE TABLE AS SELECT` 中数据块合并导致内存占用过高的情况。 [#69469](https://github.com/ClickHouse/ClickHouse/pull/69469) ([Yarik Briukhovetskyi](https://github.com/yariks5s)).
 * 表名含点号时，`SHOW COLUMNS` 和 `SHOW INDEX` 现在正确工作。 [#69514](https://github.com/ClickHouse/ClickHouse/pull/69514) ([Salvatore Mesoraca](https://github.com/aiven-sal)).

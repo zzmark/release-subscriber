@@ -26,13 +26,13 @@
   新功能
 </h4>
 
-* 新增通过遍历正则表达式树提取键的字典数据源，可用于解析 User-Agent。 [#40878](https://github.com/ClickHouse/ClickHouse/pull/40878) ([Vage Ogannisian](https://github.com/nooblose)). [#43858](https://github.com/ClickHouse/ClickHouse/pull/43858) ([Han Fei](https://github.com/hanfei1991))。
+* 新增通过遍历正则表达式树提取键的字典数据源，可用于解析 User-Agent。 [#40878](https://github.com/ClickHouse/ClickHouse/pull/40878) ([Vage Ogannisian](https://github.com/nooblose)). [#43858](https://github.com/ClickHouse/ClickHouse/pull/43858) ([Han Fei](https://github.com/hanfei1991)).
 * 新增参数化视图功能，现在可以为 View 表引擎指定查询参数。解决 [#40907](https://github.com/ClickHouse/ClickHouse/issues/40907)。 [#41687](https://github.com/ClickHouse/ClickHouse/pull/41687) ([SmitaRKulkarni](https://github.com/SmitaRKulkarni)).
 * 新增 `quantileInterpolatedWeighted`/`quantilesInterpolatedWeighted` 函数。 [#38252](https://github.com/ClickHouse/ClickHouse/pull/38252) ([Bharat Nallan](https://github.com/bharatnc)).
 * 为 `Map` 类型支持数组连接，类似于 Spark 中的 “explode” 函数。 [#43239](https://github.com/ClickHouse/ClickHouse/pull/43239) ([李扬](https://github.com/taiyang-li)).
 * 支持 SQL 标准中的二进制和十六进制字符串字面量。 [#43785](https://github.com/ClickHouse/ClickHouse/pull/43785) ([Mo Xuan](https://github.com/mo-avatar)).
 * 支持采用 Joda-Time 风格格式化 `DateTime`。请参阅 [Joda-Time 文档](https://joda-time.sourceforge.net/apidocs/org/joda/time/format/DateTimeFormat.html)。 [#43818](https://github.com/ClickHouse/ClickHouse/pull/43818) ([李扬](https://github.com/taiyang-li)).
-* 为 `formatDateTime` 实现小数秒格式化符（`%f`）。 [#44060](https://github.com/ClickHouse/ClickHouse/pull/44060) ([ltrk2](https://github.com/ltrk2)). [#44497](https://github.com/ClickHouse/ClickHouse/pull/44497) ([Alexander Gololobov](https://github.com/davenger))。
+* 为 `formatDateTime` 实现小数秒格式化符（`%f`）。 [#44060](https://github.com/ClickHouse/ClickHouse/pull/44060) ([ltrk2](https://github.com/ltrk2)). [#44497](https://github.com/ClickHouse/ClickHouse/pull/44497) ([Alexander Gololobov](https://github.com/davenger)).
 * 新增 `age` 函数，用完整单位数表示两个日期或日期时间值之间的差。关闭 [#41115](https://github.com/ClickHouse/ClickHouse/issues/41115)。 [#44421](https://github.com/ClickHouse/ClickHouse/pull/44421) ([Robert Schulze](https://github.com/rschu1ze)).
 * 为字典新增 `Null` 数据源。关闭 [#44240](https://github.com/ClickHouse/ClickHouse/issues/44240)。 [#44502](https://github.com/ClickHouse/ClickHouse/pull/44502) ([mayamika](https://github.com/mayamika)).
 * 允许通过 `s3_storage_class` 配置选项设置 S3 存储类别，例如 `<s3_storage_class>STANDARD/INTELLIGENT_TIERING</s3_storage_class>`。关闭 [#44443](https://github.com/ClickHouse/ClickHouse/issues/44443)。 [#44707](https://github.com/ClickHouse/ClickHouse/pull/44707) ([chen](https://github.com/xiedeyantu)).
@@ -74,7 +74,7 @@
 * 为以下表达式新增快速路径：- `col like '%%'`；- `col like '%'`；- `col not like '%'`；- `col not like '%'`；- `match(col, '.*')`。 [#45244](https://github.com/ClickHouse/ClickHouse/pull/45244) ([李扬](https://github.com/taiyang-li)).
 * 小幅改进过滤（WHERE 子句）中的常见正常执行路径优化。 [#45289](https://github.com/ClickHouse/ClickHouse/pull/45289) ([Nikita Taranov](https://github.com/nickitat)).
 * 为 `toUnixTimestamp64*` 提供单调性信息，以便在索引分析中进行更多代数优化。 [#44116](https://github.com/ClickHouse/ClickHouse/pull/44116) ([Nikita Taranov](https://github.com/nickitat)).
-* 允许将查询处理中临时数据（溢写到磁盘）的配置与文件系统缓存配合使用（占用缓存磁盘的空间）。这主要改善  [#43972](https://github.com/ClickHouse/ClickHouse/pull/43972) ([Vladimir C](https://github.com/vdimir)). [ClickHouse Cloud](https://console.clickhouse.cloud/)，但了解具体用法的用户也可以在自托管部署中使用。
+* 允许将查询处理中临时数据（溢写到磁盘）的配置与文件系统缓存配合使用（占用缓存磁盘的空间）。这主要改善 [#43972](https://github.com/ClickHouse/ClickHouse/pull/43972) ([Vladimir C](https://github.com/vdimir)). [ClickHouse Cloud](https://console.clickhouse.cloud/)，但了解具体用法的用户也可以在自托管部署中使用。
 * 使 `system.replicas` 表并行获取副本状态。关闭 [#43918](https://github.com/ClickHouse/ClickHouse/issues/43918)。 [#43998](https://github.com/ClickHouse/ClickHouse/pull/43998) ([Nikolay Degterinsky](https://github.com/evillique)).
 * 优化备份到 S3 时的内存消耗：现在直接将文件复制到 S3，不再使用可能占用大量内存的 `WriteBufferFromS3`。 [#45188](https://github.com/ClickHouse/ClickHouse/pull/45188) ([Vitaly Baranov](https://github.com/vitlibar)).
 * 为异步数据块 ID 新增缓存，可在启用异步插入去重时减少对 ZooKeeper 的请求数。 [#45106](https://github.com/ClickHouse/ClickHouse/pull/45106) ([Han Fei](https://github.com/hanfei1991)).
@@ -119,7 +119,7 @@
 * 为系统日志新增 `<storage_policy>` 配置参数。 [#45320](https://github.com/ClickHouse/ClickHouse/pull/45320) ([Stig Bakken](https://github.com/stigsb)).
 
 <h4 id="buildtestingpackaging-improvement-11">
-  构建、测试与打包改进
+  构建/测试/打包改进
 </h4>
 
 * 静态链接用 Rust 编写的 `skim` 库，用于 clickhouse client/local 历史记录的模糊搜索。 [#44239](https://github.com/ClickHouse/ClickHouse/pull/44239) ([Azat Khuzhin](https://github.com/azat)).
@@ -132,7 +132,7 @@
 * 推出一个展示 ClickHouse CI 状态的[网站](https://aretestsgreenyet.com/)。[源码](https://github.com/ClickHouse/aretestsgreenyet)。
 
 <h4 id="bug-fix">
-  缺陷修复
+  错误修复
 </h4>
 
 * 将域类型 IP（IPv4、IPv6）替换为原生类型，顺带修复代码中部分缺失的实现。 [#43221](https://github.com/ClickHouse/ClickHouse/pull/43221) ([Yakov Olkhovskiy](https://github.com/yakov-olkhovskiy)).
@@ -160,7 +160,7 @@
 * 修复 CSV 格式中带 CRLF 的布尔值读取。关闭 [#44401](https://github.com/ClickHouse/ClickHouse/issues/44401)。 [#44442](https://github.com/ClickHouse/ClickHouse/pull/44442) ([Kruglov Pavel](https://github.com/Avogar)).
 * 不在 LowCardinality 字典上执行 and/or/if/multiIf，因此结果类型不能是 LowCardinality。此前在某些情况下可能导致 `Illegal column ColumnLowCardinality` 错误。修复 [#43603](https://github.com/ClickHouse/ClickHouse/issues/43603)。 [#44469](https://github.com/ClickHouse/ClickHouse/pull/44469) ([Kruglov Pavel](https://github.com/Avogar)).
 * 修复使用 `max_streams_for_merge_tree_reading` 设置时的变更操作。 [#44472](https://github.com/ClickHouse/ClickHouse/pull/44472) ([Anton Popov](https://github.com/CurtizJ)).
-* 修复 GROUPING SETS 在 ASTSelectQuery::formatImpl 中可能发生的空指针解引用（[#43049](https://github.com/ClickHouse/ClickHouse/issues/43049)）。 [#44479](https://github.com/ClickHouse/ClickHouse/pull/44479) ([Robert Schulze](https://github.com/rschu1ze)).
+* 修复 GROUPING SETS 在 ASTSelectQuery::formatImpl 中可能发生的空指针解引用 ([#43049](https://github.com/ClickHouse/ClickHouse/issues/43049))。 [#44479](https://github.com/ClickHouse/ClickHouse/pull/44479) ([Robert Schulze](https://github.com/rschu1ze)).
 * 根据设置校验表函数参数、CAST 函数参数及 JSONAsObject 结构推断中的类型。 [#44501](https://github.com/ClickHouse/ClickHouse/pull/44501) ([Kruglov Pavel](https://github.com/Avogar)).
 * 修复 IN 函数处理 LowCardinality 和常量列的问题，关闭 [#44503](https://github.com/ClickHouse/ClickHouse/issues/44503)。 [#44506](https://github.com/ClickHouse/ClickHouse/pull/44506) ([Duc Canh Le](https://github.com/canhld94)).
 * 修复 `CREATE TABLE` 语句中 `DEFAULT` 表达式规范化的问题。执行 CREATE 查询期间，`in` 函数的第二个参数（或 `IN` 运算符的右操作数）可能被替换为其求值结果。修复 [#44496](https://github.com/ClickHouse/ClickHouse/issues/44496)。 [#44547](https://github.com/ClickHouse/ClickHouse/pull/44547) ([Alexander Tokmakov](https://github.com/tavplubix)).

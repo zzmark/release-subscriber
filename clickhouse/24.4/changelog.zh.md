@@ -116,7 +116,7 @@
 * 修复动态链接 OpenSSL 时的构建错误（注意：这种方式通常不受支持，仅 IBM s390x 平台需要）。 [#62888](https://github.com/ClickHouse/ClickHouse/pull/62888) ([Harry Lee](https://github.com/HarryLeeIBM)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-6">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 修复撤销 quorum 插入事务时的逻辑错误。 [#61953](https://github.com/ClickHouse/ClickHouse/pull/61953) ([Han Fei](https://github.com/hanfei1991)).

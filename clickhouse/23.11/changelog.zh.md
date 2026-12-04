@@ -31,7 +31,7 @@
 * 新增类似于 MySQL `FROM_DAYS` 的函数 `fromDaysSinceYearZero`。例如，`SELECT fromDaysSinceYearZero(739136)` 返回 `2023-09-08`。 [#56088](https://github.com/ClickHouse/ClickHouse/pull/56088) ([Joanna Hulboj](https://github.com/jh0x)).
 * 新增外部 Python 工具，无需使用 ClickHouse 即可查看备份并从中提取信息。 [#56268](https://github.com/ClickHouse/ClickHouse/pull/56268) ([Vitaly Baranov](https://github.com/vitlibar)).
 * 实现新设置 `preferred_optimize_projection_name`。若设为非空字符串，会尽可能使用指定投影，而非从所有候选投影中选择。 [#56309](https://github.com/ClickHouse/ClickHouse/pull/56309) ([Yarik Briukhovetskyi](https://github.com/yariks5s)).
-* 新增用于让出或辞去领导权的四字母命令（[https://github.com/ClickHouse/ClickHouse/issues/56352](https://github.com/ClickHouse/ClickHouse/issues/56352)）。  [#56354](https://github.com/ClickHouse/ClickHouse/pull/56354) ([Pradeep Chhetri](https://github.com/chhetripradeep)). [#56620](https://github.com/ClickHouse/ClickHouse/pull/56620) ([Pradeep Chhetri](https://github.com/chhetripradeep))。
+* 新增用于让出或辞去领导权的四字母命令 ([https://github.com/ClickHouse/ClickHouse/issues/56352](https://github.com/ClickHouse/ClickHouse/issues/56352))。 [#56354](https://github.com/ClickHouse/ClickHouse/pull/56354) ([Pradeep Chhetri](https://github.com/chhetripradeep)). [#56620](https://github.com/ClickHouse/ClickHouse/pull/56620) ([Pradeep Chhetri](https://github.com/chhetripradeep)).
 * 新增 SQL 函数 `arrayRandomSample(arr, k)`，从输入数组中抽取 k 个元素组成样本。此前只能用较不方便的语法实现类似功能，例如 `SELECT arrayReduce('groupArraySample(3)', range(10))`。 [#56416](https://github.com/ClickHouse/ClickHouse/pull/56416) ([Robert Schulze](https://github.com/rschu1ze)).
 * 新增对 `.npy` 文件中 `Float16` 类型数据的支持。解决了 [#56344](https://github.com/ClickHouse/ClickHouse/issues/56344)。 [#56424](https://github.com/ClickHouse/ClickHouse/pull/56424) ([Yarik Briukhovetskyi](https://github.com/yariks5s)).
 * 新增系统视图 `information_schema.statistics`，改善与 Tableau Online 的兼容性。 [#56425](https://github.com/ClickHouse/ClickHouse/pull/56425) ([Serge Klochkov](https://github.com/slvrtrn)).
@@ -137,7 +137,7 @@
 * 减少使用 `INCONSISTENT_METADATA_FOR_BACKUP`。尽可能继续扫描，而不是停止并从头重新扫描备份内容。 [#57385](https://github.com/ClickHouse/ClickHouse/pull/57385) ([Vitaly Baranov](https://github.com/vitlibar)).
 
 <h4 id="buildtestingpackaging-improvement-1">
-  构建、测试与打包改进
+  构建/测试/打包改进
 </h4>
 
 * 新增 SQLLogic 测试。 [#56078](https://github.com/ClickHouse/ClickHouse/pull/56078) ([Han Fei](https://github.com/hanfei1991)).
@@ -157,7 +157,7 @@
 * 在 CI 中将 clickhouse-client 的最大内存使用量设为 `1G`。 [#56873](https://github.com/ClickHouse/ClickHouse/pull/56873) ([Nikita Mikhaylov](https://github.com/nikitamikhaylov)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-1">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 修复实验性 Analyzer：当 INSERT SELECT 的子查询引用插入目标表时，应仅处理插入的数据块。 [#50857](https://github.com/ClickHouse/ClickHouse/pull/50857) ([Yakov Olkhovskiy](https://github.com/yakov-olkhovskiy)).

@@ -50,7 +50,7 @@
 </h4>
 
 * 现在对内存中的标记进行压缩，内存占用降至原来的约 1/3–1/6。 [#47290](https://github.com/ClickHouse/ClickHouse/pull/47290) ([Michael Kolupaev](https://github.com/al13n321)).
-* 此前版本中备份大量文件慢得令人难以置信，现在不再如此，而是快得令人难以置信。为备份 IO 操作引入独立线程池，可独立于其他线程池进行扩展并提升性能。 [#47251](https://github.com/ClickHouse/ClickHouse/pull/47251) ([Alexey Milovidov](https://github.com/alexey-milovidov)). [#47174](https://github.com/ClickHouse/ClickHouse/pull/47174) ([Nikita Mikhaylov](https://github.com/nikitamikhaylov))。在备份处理的最后阶段，使用 MultiRead 请求和重试机制收集元数据。[#47243](https://github.com/ClickHouse/ClickHouse/pull/47243) ([Nikita Mikhaylov](https://github.com/nikitamikhaylov))。如果备份和待恢复数据都在 S3 中，现在应使用服务端复制。[#47546](https://github.com/ClickHouse/ClickHouse/pull/47546) ([Vitaly Baranov](https://github.com/vitlibar))。
+* 此前版本中备份大量文件慢得令人难以置信，现在不再如此，而是快得令人难以置信。为备份 IO 操作引入独立线程池，可独立于其他线程池进行扩展并提升性能。 [#47251](https://github.com/ClickHouse/ClickHouse/pull/47251) ([Alexey Milovidov](https://github.com/alexey-milovidov)). [#47174](https://github.com/ClickHouse/ClickHouse/pull/47174) ([Nikita Mikhaylov](https://github.com/nikitamikhaylov)). 在备份处理的最后阶段，使用 MultiRead 请求和重试机制收集元数据。 [#47243](https://github.com/ClickHouse/ClickHouse/pull/47243) ([Nikita Mikhaylov](https://github.com/nikitamikhaylov)). 如果备份和待恢复数据都在 S3 中，现在应使用服务端复制。 [#47546](https://github.com/ClickHouse/ClickHouse/pull/47546) ([Vitaly Baranov](https://github.com/vitlibar)).
 * 修复带 `FINAL` 的查询中过量读取的问题。 [#47801](https://github.com/ClickHouse/ClickHouse/pull/47801) ([Nikita Taranov](https://github.com/nickitat)).
 * 服务器启动时，将 `max_final_threads` 设置为核心数（采用与 `max_threads` 相同的算法），以提高多 CPU 服务器上 `final` 执行的并发度。 [#47915](https://github.com/ClickHouse/ClickHouse/pull/47915) ([Nikita Taranov](https://github.com/nickitat)).
 * 允许为使用 CLICKHOUSE 数据源的 DIRECT 字典在多线程中执行读取流水线。启用方法是在 `CREATE DICTIONARY` 语句的数据源 `SETTINGS` 节中设置 `dictionary_use_async_executor=1`。 [#47986](https://github.com/ClickHouse/ClickHouse/pull/47986) ([Vladimir C](https://github.com/vdimir)).
@@ -126,11 +126,11 @@
 * 允许跳过行式输入格式中与未知枚举值相关的错误。 [#48133](https://github.com/ClickHouse/ClickHouse/pull/48133) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 
 <h4 id="buildtestingpackaging-improvement-9">
-  构建、测试与打包改进
+  构建/测试/打包改进
 </h4>
 
 * ClickHouse 现在使用 `C++23` 构建。 [#47424](https://github.com/ClickHouse/ClickHouse/pull/47424) ([Robert Schulze](https://github.com/rschu1ze)).
-* 在 AST Fuzzer 中对 `EXPLAIN` 查询进行模糊测试。[#47803](https://github.com/ClickHouse/ClickHouse/pull/47803) [#47852](https://github.com/ClickHouse/ClickHouse/pull/47852) ([flynn](https://github.com/ucasfl)).
+* 在 AST Fuzzer 中对 `EXPLAIN` 查询进行模糊测试。 [#47803](https://github.com/ClickHouse/ClickHouse/pull/47803) [#47852](https://github.com/ClickHouse/ClickHouse/pull/47852) ([flynn](https://github.com/ucasfl)).
 * 拆分压力测试与自动向后兼容性检查（现在称为升级检查）。 [#44879](https://github.com/ClickHouse/ClickHouse/pull/44879) ([Kruglov Pavel](https://github.com/Avogar)).
 * 更新 Docker 的 Ubuntu 镜像，以消除一些不实的安全报告。请注意，ClickHouse 没有依赖项，也不需要 Docker。 [#46784](https://github.com/ClickHouse/ClickHouse/pull/46784) ([Julio Jimenez](https://github.com/juliojimenez)).
 * 使用 “curl | sh” 下载 ClickHouse 时，新增提示以允许移除现有 `clickhouse` 下载文件。提示为 “ClickHouse binary clickhouse already exists. Overwrite? \[y/N]”（ClickHouse 二进制文件 clickhouse 已存在。是否覆盖？\[y/N]）。 [#46859](https://github.com/ClickHouse/ClickHouse/pull/46859) ([Dan Roscigno](https://github.com/DanRoscigno)).
@@ -144,7 +144,7 @@
 * 恢复原生 macOS 调试服务器构建的启动能力。注：此变更仅与开发有关，ClickHouse 官方构建使用交叉编译。 [#48050](https://github.com/ClickHouse/ClickHouse/pull/48050) ([Robert Schulze](https://github.com/rschu1ze)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-9">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 修复格式解析器重置，并测试 `Kafka` 中错误消息的处理。 [#45693](https://github.com/ClickHouse/ClickHouse/pull/45693) ([Kruglov Pavel](https://github.com/Avogar)).

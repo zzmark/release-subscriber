@@ -110,7 +110,7 @@
 * 新增字典主键类型校验选项。未启用时，对于简单布局，任意列类型均隐式转换为 UInt64。 [#66595](https://github.com/ClickHouse/ClickHouse/pull/66595) ([MikhailBurdukov](https://github.com/MikhailBurdukov)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-4">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 在 CREATE/REPLACE/RENAME/EXCHANGE 查询中检查循环依赖，发现时抛出异常。此前循环依赖可能导致服务器启动死锁。同时修复依赖关系创建中的部分缺陷。 [#65405](https://github.com/ClickHouse/ClickHouse/pull/65405) ([Kruglov Pavel](https://github.com/Avogar)).

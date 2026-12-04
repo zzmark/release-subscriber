@@ -63,7 +63,7 @@ Buffers 格式
 
 自动并行副本，并行副本正式发布（GA）
 更快的 ORDER BY LIMIT N
-混合 AND/OR 条件下的跳过索引
+混合 AND/OR 条件下的跳数索引
 跨 JOIN 的有序读取
 更快的延迟读取
 更快的 min-max 索引
@@ -351,7 +351,7 @@ select * from hits ORDER BY EventTime limit 100000 format Hash settings query_pl
 
 
 <section class="slide">
-<h2>更有效地应用数据跳过索引 🥧</h2>
+<h2>更有效地应用数据跳数索引 🥧</h2>
 
 <p>索引能否使用混合 AND/OR 的复杂条件？</p>
 
@@ -362,7 +362,7 @@ select * from hits ORDER BY EventTime limit 100000 format Hash settings query_pl
 </code></p>
 
 <p>在 <b>25.12</b> 之前，<span style="color: red;">只有主键</span>能使用复杂条件。</p>
-<p>从 <b>25.12</b> 起，<span style="color: green;">所有类型的数据跳过索引</span>都能使用复杂条件。</p>
+<p>从 <b>25.12</b> 起，<span style="color: green;">所有类型的数据跳数索引</span>都能使用复杂条件。</p>
 
 <p><b>25.12</b> 还加快了超大型 MinMax 索引的分析！</p>
 

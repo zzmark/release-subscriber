@@ -37,7 +37,7 @@
 * 在 `system.parts_columns` 表中添加 TTL 信息。 [#63200](https://github.com/ClickHouse/ClickHouse/pull/63200) ([litlig](https://github.com/litlig)).
 
 <h4 id="experimental-features-1">
-  实验性功能s
+  实验性功能
 </h4>
 
 * 实现 `Dynamic` 数据类型，允许存储任意类型的值，而无需预先知道所有类型。通过设置 `allow_experimental_dynamic_type` 启用 `Dynamic` 类型。参考：[#54864](https://github.com/ClickHouse/ClickHouse/issues/54864)。 [#63058](https://github.com/ClickHouse/ClickHouse/pull/63058) ([Kruglov Pavel](https://github.com/Avogar)).
@@ -111,7 +111,7 @@
 * 修复 aarch64 上 SIGSEGV 时的栈展开（由于信号栈过小）。 [#64058](https://github.com/ClickHouse/ClickHouse/pull/64058) ([Azat Khuzhin](https://github.com/azat)).
 
 <h4 id="bug-fix-1">
-  缺陷修复
+  错误修复
 </h4>
 
 * 默认禁用设置 `enable_vertical_final`。不应使用此功能，因为存在缺陷：[#64543](https://github.com/ClickHouse/ClickHouse/issues/64543)。 [#64544](https://github.com/ClickHouse/ClickHouse/pull/64544) ([Alexander Tokmakov](https://github.com/tavplubix)).

@@ -135,11 +135,11 @@
 * ClickHouse Keeper 支持 ZooKeeper `reconfig` 命令，通过 `keeper_server.enable_reconfiguration` 设置启用增量重配置。支持添加服务器、移除服务器和修改服务器优先级。此功能可能尚不完整。 [#49450](https://github.com/ClickHouse/ClickHouse/pull/49450) ([Mike Kot](https://github.com/myrrc)).
 
 <h4 id="buildtestingpackaging-improvement-5">
-  构建、测试与打包改进
+  构建/测试/打包改进
 </h4>
 
 * 在 CI 中新增面向 Linux RISC-V 64 的实验性 ClickHouse 构建。 [#31398](https://github.com/ClickHouse/ClickHouse/pull/31398) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
-* 新增启用分析器的集成测试检查。[#50926](https://github.com/ClickHouse/ClickHouse/pull/50926) [#52210](https://github.com/ClickHouse/ClickHouse/pull/52210) ([Dmitry Novik](https://github.com/novikd)).
+* 新增启用分析器的集成测试检查。 [#50926](https://github.com/ClickHouse/ClickHouse/pull/50926) [#52210](https://github.com/ClickHouse/ClickHouse/pull/52210) ([Dmitry Novik](https://github.com/novikd)).
 * 为 Rust 提供可复现构建。 [#52395](https://github.com/ClickHouse/ClickHouse/pull/52395) ([Azat Khuzhin](https://github.com/azat)).
 * 更新 Cargo 依赖。 [#51721](https://github.com/ClickHouse/ClickHouse/pull/51721) ([Raúl Marín](https://github.com/Algunenano)).
 * 使 `CHColumnToArrowColumn::fillArrowArrayWithArrayColumnData` 函数支持可空数组；ClickHouse 中不存在此类数组，但 Gluten 需要它们。 [#52112](https://github.com/ClickHouse/ClickHouse/pull/52112) ([李扬](https://github.com/taiyang-li)).
@@ -148,7 +148,7 @@
 * 检查不正确的标点格式，例如逗号前有空格的 `Hello ,world`，正确形式应为 `Hello, world`。 [#52549](https://github.com/ClickHouse/ClickHouse/pull/52549) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-5">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 修复 MaterializedPostgreSQL 的 syncTables。 [#49698](https://github.com/ClickHouse/ClickHouse/pull/49698) ([Kseniia Sumarokova](https://github.com/kssenii)).

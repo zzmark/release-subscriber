@@ -38,7 +38,7 @@ ClickHouse 24.1 引入实验性 Variant 联合类型，扩展字符串相似度�
 - 重写并行副本协调机制，改进缓存局部性和任务分配；分布式查询中的大型 `uniqExact` 状态可并行合并。
 - 使用原生缓冲区加速 HTTP 输出，优化纵向 FINAL、数组元素读取、非数值 MIN/MAX 和可空类型的 `multiIf`。
 - 降低 MergeTree 读取、横向及纵向合并、Keeper 和 S3 备份的内存消耗；新增 jemalloc 内存清理与性能分析控制命令。
-- `match` 可使用数据跳过索引和实验性倒排索引。
+- `match` 可使用数据跳数索引和实验性倒排索引。
 
 ## Bugfix / Security
 

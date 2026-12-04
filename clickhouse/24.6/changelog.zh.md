@@ -72,11 +72,11 @@
 * 移除纵向 FINAL 实现中的错误优化，并重新默认启用纵向 FINAL 算法。 [#64783](https://github.com/ClickHouse/ClickHouse/pull/64783) ([Duc Canh Le](https://github.com/canhld94)).
 * 从过滤表达式中移除 ALIAS 节点，略微改善带 `PREWHERE` 查询的性能（使用新分析器时）。 [#64793](https://github.com/ClickHouse/ClickHouse/pull/64793) ([Nikolai Kochetov](https://github.com/KochetovNicolai)).
 * 重新启用 OpenSSL 会话缓存。 [#65111](https://github.com/ClickHouse/ClickHouse/pull/65111) ([Robert Schulze](https://github.com/rschu1ze)).
-* 新增设置，允许在插入时禁用跳过索引和统计信息的物化（`materialize_skip_indexes_on_insert` 和 `materialize_statistics_on_insert`）。 [#64391](https://github.com/ClickHouse/ClickHouse/pull/64391) ([Anton Popov](https://github.com/CurtizJ)).
+* 新增设置，允许在插入时禁用跳数索引和统计信息的物化（`materialize_skip_indexes_on_insert` 和 `materialize_statistics_on_insert`）。 [#64391](https://github.com/ClickHouse/ClickHouse/pull/64391) ([Anton Popov](https://github.com/CurtizJ)).
 * 使用已分配内存大小计算行组大小，降低单线程模式下 Parquet 写入器的峰值内存。 [#64424](https://github.com/ClickHouse/ClickHouse/pull/64424) ([LiuNeng](https://github.com/liuneng1994)).
 * 改进稀疏列迭代器，减少对 `size` 的调用。 [#64497](https://github.com/ClickHouse/ClickHouse/pull/64497) ([Jiebin Sun](https://github.com/jiebinn)).
 * 更新备份到 Azure Blob Storage 时使用服务端复制的条件。 [#64518](https://github.com/ClickHouse/ClickHouse/pull/64518) ([SmitaRKulkarni](https://github.com/SmitaRKulkarni)).
-* 优化包含大量跳过索引的表进行纵向合并时的内存占用。 [#64580](https://github.com/ClickHouse/ClickHouse/pull/64580) ([Anton Popov](https://github.com/CurtizJ)).
+* 优化包含大量跳数索引的表进行纵向合并时的内存占用。 [#64580](https://github.com/ClickHouse/ClickHouse/pull/64580) ([Anton Popov](https://github.com/CurtizJ)).
 
 <h4 id="improvement-6">
   改进
@@ -113,7 +113,7 @@
 * 在旧分析器中禁止 `QUALIFY` 子句。旧分析器会忽略 `QUALIFY`，可能导致变更操作意外删除数据。 [#65356](https://github.com/ClickHouse/ClickHouse/pull/65356) ([Dmitry Novik](https://github.com/novikd)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-5">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 修复 Apache ORC 库的缺陷：修复写入时所有平台上无符号类型及 ARM 上 Int8 类型的 ORC 统计信息计算。 [#64563](https://github.com/ClickHouse/ClickHouse/pull/64563) ([Michael Kolupaev](https://github.com/al13n321)).
@@ -123,7 +123,7 @@
 * 修复 ClickHouse Keeper 关闭会话时导致摘要不匹配的缺陷。 [#65198](https://github.com/ClickHouse/ClickHouse/pull/65198) ([Aleksei Filatov](https://github.com/aalexfvk)).
 * 为 Distinct 组合器使用正确的内存对齐。此前使用该组合器时，错误的内存分配可能导致崩溃。 [#65379](https://github.com/ClickHouse/ClickHouse/pull/65379) ([Antonio Andelic](https://github.com/antonio2368)).
 * 修复 `DISTINCT` 与窗口函数组合时的崩溃。 [#64767](https://github.com/ClickHouse/ClickHouse/pull/64767) ([Igor Nikonov](https://github.com/devcrafter)).
-* 修复 'set' 跳过索引无法与 IN 和 indexHint() 配合工作的问题。 [#62083](https://github.com/ClickHouse/ClickHouse/pull/62083) ([Michael Kolupaev](https://github.com/al13n321)).
+* 修复 'set' 跳数索引无法与 IN 和 indexHint() 配合工作的问题。 [#62083](https://github.com/ClickHouse/ClickHouse/pull/62083) ([Michael Kolupaev](https://github.com/al13n321)).
 * 支持在给参数化视图赋值时执行函数。 [#63502](https://github.com/ClickHouse/ClickHouse/pull/63502) ([SmitaRKulkarni](https://github.com/SmitaRKulkarni)).
 * 修复 Parquet 内存跟踪。 [#63584](https://github.com/ClickHouse/ClickHouse/pull/63584) ([Michael Kolupaev](https://github.com/al13n321)).
 * 修复读取 `Tuple(Map(LowCardinality(String), String), ...)` 类型列的问题。 [#63956](https://github.com/ClickHouse/ClickHouse/pull/63956) ([Anton Popov](https://github.com/CurtizJ)).
@@ -173,7 +173,7 @@
 * 从客户端套接字读取请求正文或其部分内容时，若接收超时，返回 5xx 而非 200 OK。 [#65118](https://github.com/ClickHouse/ClickHouse/pull/65118) ([Julian Maicher](https://github.com/jmaicher)).
 * 修复对冲请求可能引发的崩溃。 [#65206](https://github.com/ClickHouse/ClickHouse/pull/65206) ([Azat Khuzhin](https://github.com/azat)).
 * 修复 Hashed 和 Hashed\_Array 字典短路求值的缺陷：可能读取未初始化数字，导致多种错误。 [#65256](https://github.com/ClickHouse/ClickHouse/pull/65256) ([jsc0218](https://github.com/jsc0218)).
-* 本 PR 确保在 IN 运算符的类型转换期间，始终可见常量（IN 的第二个参数）的类型。否则丢失类型信息可能导致部分转换失败，例如 DateTime 到 Date 的转换。修复（[#64487](https://github.com/ClickHouse/ClickHouse/issues/64487)）。 [#65315](https://github.com/ClickHouse/ClickHouse/pull/65315) ([pn](https://github.com/chloro-pn)).
+* 本 PR 确保在 IN 运算符的类型转换期间，始终可见常量（IN 的第二个参数）的类型。否则丢失类型信息可能导致部分转换失败，例如 DateTime 到 Date 的转换。修复 ([#64487](https://github.com/ClickHouse/ClickHouse/issues/64487))。 [#65315](https://github.com/ClickHouse/ClickHouse/pull/65315) ([pn](https://github.com/chloro-pn)).
 
 <h4 id="buildtestingpackaging-improvement-2">
   构建/测试/打包改进

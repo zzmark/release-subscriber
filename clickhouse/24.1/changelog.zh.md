@@ -138,7 +138,7 @@
 * 修复 x86\_64 与 ARM 混合集群中的聚合问题。 [#59132](https://github.com/ClickHouse/ClickHouse/pull/59132) ([Harry Lee](https://github.com/HarryLeeIBM)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-9">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 为嵌套的 LowCardinality 添加连接键转换。 [#51550](https://github.com/ClickHouse/ClickHouse/pull/51550) ([vdimir](https://github.com/vdimir)).

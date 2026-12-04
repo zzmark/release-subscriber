@@ -19,7 +19,7 @@
 </h4>
 
 * 改进 JSON 格式的结构推断：1）通过 `input_format_json_try_infer_named_tuples_from_objects` 设置，无需实验性 JSON 类型即可从 JSON 对象推断命名元组。此前不用实验性 JSON 类型时，只能将对象推断为 String 或 Map；现在可推断为命名 Tuple，其类型包含结构推断样本中读到的所有对象键，适用于没有稀疏对象的结构化 JSON 数据。该设置默认启用。2）通过 `input_format_json_read_arrays_as_strings`，允许将 JSON 数组解析到 String 列，有助于读取包含不同类型值的数组。3）通过 `input_format_json_infer_incomplete_types_as_strings`，允许对样本中类型未知的 JSON 键（`null`/`[]`/`{}`）使用 String 类型。JSON 格式现在可将任意值读入 String 列；对未知类型使用 String，可避免结构推断时报错 `Cannot determine type for column 'column_name' by first 25000 rows of data, most likely this column contains only Nulls or empty Arrays/Maps`，从而成功读取数据。 [#54427](https://github.com/ClickHouse/ClickHouse/pull/54427) ([Kruglov Pavel](https://github.com/Avogar)).
-* 为远程磁盘新增 IO 调度支持。`s3`、`s3_plain`、`hdfs` 和 `azure_blob_storage` 磁盘配置可包含 `read_resource`、`write_resource` 元素，保存资源名称。可在独立服务器配置节 `resources` 中配置资源调度策略。使用 `workload` 设置标记查询，并通过 `workload_classifiers` 配置节分类，实现不同资源调度目标。详见[文档](/docs/concepts/features/configuration/server-config/workload-scheduling)。新增 “bandwidth\_limit” IO 调度节点类型，可对经过节点的流量设置 `max_speed` 和 `max_burst` 限制。 [#47009](https://github.com/ClickHouse/ClickHouse/pull/47009) ([Sergei Trifonov](https://github.com/serxa)). [#54618](https://github.com/ClickHouse/ClickHouse/pull/54618) ([Sergei Trifonov](https://github.com/serxa))。
+* 为远程磁盘新增 IO 调度支持。`s3`、`s3_plain`、`hdfs` 和 `azure_blob_storage` 磁盘配置可包含 `read_resource`、`write_resource` 元素，保存资源名称。可在独立服务器配置节 `resources` 中配置资源调度策略。使用 `workload` 设置标记查询，并通过 `workload_classifiers` 配置节分类，实现不同资源调度目标。详见[文档](/docs/concepts/features/configuration/server-config/workload-scheduling)。新增 “bandwidth\_limit” IO 调度节点类型，可对经过节点的流量设置 `max_speed` 和 `max_burst` 限制。 [#47009](https://github.com/ClickHouse/ClickHouse/pull/47009) ([Sergei Trifonov](https://github.com/serxa)). [#54618](https://github.com/ClickHouse/ClickHouse/pull/54618) ([Sergei Trifonov](https://github.com/serxa)).
 * 新增基于 SSH 密钥的认证类型，仅适用于原生 TCP 协议。 [#41109](https://github.com/ClickHouse/ClickHouse/pull/41109) ([George Gamezardashvili](https://github.com/InfJoker)).
 * 为 MergeTree 表新增 `_block_number` 列。[#44532](https://github.com/ClickHouse/ClickHouse/issues/44532)。 [#47532](https://github.com/ClickHouse/ClickHouse/pull/47532) ([SmitaRKulkarni](https://github.com/SmitaRKulkarni)).
 * 为 `DROP TABLE` 查询新增 `IF EMPTY` 子句。 [#48915](https://github.com/ClickHouse/ClickHouse/pull/48915) ([Pavel Novitskiy](https://github.com/pnovitskiy)).
@@ -32,7 +32,7 @@
 * 新增 `decodeHTMLComponent` 函数。 [#54097](https://github.com/ClickHouse/ClickHouse/pull/54097) ([Bharat Nallan](https://github.com/bharatnc)).
 * 为 query\_log 表新增 `peak_threads_usage`。 [#54335](https://github.com/ClickHouse/ClickHouse/pull/54335) ([Alexey Gerasimchuck](https://github.com/Demilivor)).
 * clickhouse-client 新增 `SHOW FUNCTIONS` 支持。 [#54337](https://github.com/ClickHouse/ClickHouse/pull/54337) ([Julia Kartseva](https://github.com/wat-ze-hex)).
-* 新增 `toDaysSinceYearZero` 函数及 MySQL 兼容别名 `TO_DAYS`，返回自 `0001-01-01` 起经过的天数（采用前推格里高利历）。`toDaysSinceYearZero` 现在也支持 `DateTime` 和 `DateTime64` 参数。 [#54479](https://github.com/ClickHouse/ClickHouse/pull/54479) ([Robert Schulze](https://github.com/rschu1ze)). [#54856](https://github.com/ClickHouse/ClickHouse/pull/54856) ([Serge Klochkov](https://github.com/slvrtrn))。
+* 新增 `toDaysSinceYearZero` 函数及 MySQL 兼容别名 `TO_DAYS`，返回自 `0001-01-01` 起经过的天数（采用前推格里高利历）。`toDaysSinceYearZero` 现在也支持 `DateTime` 和 `DateTime64` 参数。 [#54479](https://github.com/ClickHouse/ClickHouse/pull/54479) ([Robert Schulze](https://github.com/rschu1ze)). [#54856](https://github.com/ClickHouse/ClickHouse/pull/54856) ([Serge Klochkov](https://github.com/slvrtrn)).
 * 新增 `YYYYMMDDtoDate`、`YYYYMMDDtoDate32`、`YYYYMMDDhhmmssToDateTime` 和 `YYYYMMDDhhmmssToDateTime64`，将整数编码的日期或日期时间（例如 20230911）转换为原生日期/日期时间类型。因此，它们提供与现有 `YYYYMMDDToDate`、`YYYYMMDDToDateTime`、`YYYYMMDDhhmmddToDateTime`、`YYYYMMDDhhmmddToDateTime64` 相反的功能。 [#54509](https://github.com/ClickHouse/ClickHouse/pull/54509) ([Quanfa Fu](https://github.com/dentiscalprum)) ([Robert Schulze](https://github.com/rschu1ze)).
 * 新增若干字符串距离函数，包括 `byteHammingDistance`、`editDistance`。 [#54935](https://github.com/ClickHouse/ClickHouse/pull/54935) ([flynn](https://github.com/ucasfl)).
 * 允许通过 `VALID UNTIL datetime` 子句指定用户凭据的到期日期，并可选指定时间。 [#51261](https://github.com/ClickHouse/ClickHouse/pull/51261) ([Nikolay Degterinsky](https://github.com/evillique)).
@@ -48,7 +48,7 @@
 * 优化按常量键分组。在 [https://github.com/ClickHouse/ClickHouse/pull/53529](https://github.com/ClickHouse/ClickHouse/pull/53529) 之后，可优化按 `_file/_path` 分组的查询。 [#53549](https://github.com/ClickHouse/ClickHouse/pull/53549) ([Kruglov Pavel](https://github.com/Avogar)).
 * 提升 `Decimal` 列排序性能，以及 ORDER BY 包含 `Decimal` 列时向 `MergeTree` 插入的性能；改善数据已排序或接近有序时的排序性能。 [#35961](https://github.com/ClickHouse/ClickHouse/pull/35961) ([Maksim Kita](https://github.com/kitaisreal)).
 * 提升大型查询分析性能。修复 [#51224](https://github.com/ClickHouse/ClickHouse/issues/51224)。 [#51469](https://github.com/ClickHouse/ClickHouse/pull/51469) ([frinkr](https://github.com/frinkr)).
-* 当从带 GROUP BY 的子查询选择数据时，将 `COUNT(DISTINCT ...)` 和各种 `uniq` 变体重写为 `count`。[#52082](https://github.com/ClickHouse/ClickHouse/pull/52082) [#52645](https://github.com/ClickHouse/ClickHouse/pull/52645) ([JackyWoo](https://github.com/JackyWoo)).
+* 当从带 GROUP BY 的子查询选择数据时，将 `COUNT(DISTINCT ...)` 和各种 `uniq` 变体重写为 `count`。 [#52082](https://github.com/ClickHouse/ClickHouse/pull/52082) [#52645](https://github.com/ClickHouse/ClickHouse/pull/52645) ([JackyWoo](https://github.com/JackyWoo)).
 * 移除手动调用 `mmap/mremap/munmap`，将这些工作交给 `jemalloc`，略微提升性能。 [#52792](https://github.com/ClickHouse/ClickHouse/pull/52792) ([Nikita Taranov](https://github.com/nickitat)).
 * 修复使用 NATS 时 CPU 消耗过高的问题。 [#54399](https://github.com/ClickHouse/ClickHouse/pull/54399) ([Vasilev Pyotr](https://github.com/vahpetr)).
 * 由于现在针对日期时间参数使用独立指令执行 `toString`，可稍微提升非日期时间参数的性能，并简化部分代码。延续 [#53680](https://github.com/ClickHouse/ClickHouse/issues/53680)。 [#54443](https://github.com/ClickHouse/ClickHouse/pull/54443) ([Yarik Briukhovetskyi](https://github.com/yariks5s)).
@@ -87,7 +87,7 @@
 * `RESTORE TABLE ON CLUSTER` 必须在各主机上创建 UUID 匹配的复制表，否则恢复后 ZooKeeper 路径中的 `{uuid}` 宏无法正确工作。此 PR 实现该要求。 [#53765](https://github.com/ClickHouse/ClickHouse/pull/53765) ([Vitaly Baranov](https://github.com/vitlibar)).
 * 新增恢复设置 `restore_broken_parts_as_detached`。为 true 时，RESTORE 遇到损坏数据片段不会停止，而是将所有损坏片段复制到 `detached` 目录，并添加 \`broken-from-backup' 前缀；为 false 时，遇到首个损坏片段即停止。默认 false。 [#53877](https://github.com/ClickHouse/ClickHouse/pull/53877) ([Vitaly Baranov](https://github.com/vitlibar)).
 * 为 HTTP 响应头 X-ClickHouse-Progress 和 X-ClickHouse-Summary 新增 `elapsed_ns` 字段。 [#54179](https://github.com/ClickHouse/ClickHouse/pull/54179) ([joelynch](https://github.com/joelynch)).
-* 为 keeper-client 实现 `reconfig`（[https://github.com/ClickHouse/ClickHouse/pull/49450](https://github.com/ClickHouse/ClickHouse/pull/49450)）、`sync` 和 `exists` 命令。 [#54201](https://github.com/ClickHouse/ClickHouse/pull/54201) ([pufit](https://github.com/pufit)).
+* 为 keeper-client 实现 `reconfig` ([https://github.com/ClickHouse/ClickHouse/pull/49450](https://github.com/ClickHouse/ClickHouse/pull/49450))、`sync` 和 `exists` 命令。 [#54201](https://github.com/ClickHouse/ClickHouse/pull/54201) ([pufit](https://github.com/pufit)).
 * `clickhouse-local` 和 `clickhouse-client` 现在允许多次指定 `--query`，例如 `./clickhouse-client --query "SELECT 1" --query "SELECT 2"`。这比 `./clickhouse-client --multiquery "SELECT  1;S ELECT 2"` 稍直观，更便于脚本生成（例如 `queries.push_back('--query "$q"')`），也更符合已有 `--queries-file` 参数的行为，例如 `./clickhouse client --queries-file queries1.sql --queries-file queries2.sql`。 [#54249](https://github.com/ClickHouse/ClickHouse/pull/54249) ([Robert Schulze](https://github.com/rschu1ze)).
 * 为 `formatReadableTimeDelta` 新增亚秒级精度。 [#54250](https://github.com/ClickHouse/ClickHouse/pull/54250) ([Andrey Zvonov](https://github.com/zvonand)).
 * 默认启用 `allow_remove_stale_moving_parts`。 [#54260](https://github.com/ClickHouse/ClickHouse/pull/54260) ([vdimir](https://github.com/vdimir)).
@@ -103,7 +103,7 @@
 * 新增数组与标量的乘法、除法和取模运算，支持两种操作数顺序，例如 `5 * [5, 5]` 和 `[5, 5] * 5` 都可以。 [#54608](https://github.com/ClickHouse/ClickHouse/pull/54608) ([Yarik Briukhovetskyi](https://github.com/yariks5s)).
 * 为 `keeper-client` 的 `rm` 命令新增可选 `version` 参数，以支持更安全的删除。 [#54708](https://github.com/ClickHouse/ClickHouse/pull/54708) ([János Benjamin Antal](https://github.com/antaljanosbenjamin)).
 * 禁止 systemd 强制终止服务器，因为使用 Buffer 表时这可能导致数据丢失。 [#54744](https://github.com/ClickHouse/ClickHouse/pull/54744) ([Azat Khuzhin](https://github.com/azat)).
-* 为系统表 `system.functions` 新增 `is_deterministic` 字段，表示在输入完全相同时，函数两次调用的结果是否稳定。[#54766](https://github.com/ClickHouse/ClickHouse/pull/54766) [#55035](https://github.com/ClickHouse/ClickHouse/pull/55035) ([Robert Schulze](https://github.com/rschu1ze)).
+* 为系统表 `system.functions` 新增 `is_deterministic` 字段，表示在输入完全相同时，函数两次调用的结果是否稳定。 [#54766](https://github.com/ClickHouse/ClickHouse/pull/54766) [#55035](https://github.com/ClickHouse/ClickHouse/pull/55035) ([Robert Schulze](https://github.com/rschu1ze)).
 * 修改并扩展 `information_schema` 中的视图，提高与 MySQL 对应视图的兼容性，使 Tableau Online 能连接 ClickHouse。具体包括：1. 将 `information_schema.tables.table_type` 的类型从 Enum8 改为 String。2. 为 `information_schema.table` 新增 `table_comment` 和 `table_collation` 字段。3. 新增 `information_schema.key_column_usage` 和 `referential_constraints` 视图。4. 将 `information_schema` 视图中的大写别名替换为实际大写列。 [#54773](https://github.com/ClickHouse/ClickHouse/pull/54773) ([Serge Klochkov](https://github.com/slvrtrn)).
 * 尝试缓存包含 `now`、`randomString`、`dictGet` 等非确定性函数的查询结果时，查询缓存现在返回错误。相比此前静默不缓存结果的行为，这可减少困惑和意外。 [#54801](https://github.com/ClickHouse/ClickHouse/pull/54801) ([Robert Schulze](https://github.com/rschu1ze)).
 * 禁止 `file`/`s3`/`url` 等存储使用 materialized/ephemeral/alias 特殊列，并修复从文件向 ephemeral 列插入的问题。关闭 [#53477](https://github.com/ClickHouse/ClickHouse/issues/53477)。 [#54803](https://github.com/ClickHouse/ClickHouse/pull/54803) ([Kruglov Pavel](https://github.com/Avogar)).
@@ -120,7 +120,7 @@
 * 新增 `timestamp` 函数，以兼容 MySQL。关闭 [#54275](https://github.com/ClickHouse/ClickHouse/issues/54275)。 [#54639](https://github.com/ClickHouse/ClickHouse/pull/54639) ([Nikolay Degterinsky](https://github.com/evillique)).
 
 <h4 id="buildtestingpackaging-improvement-3">
-  构建、测试与打包改进
+  构建/测试/打包改进
 </h4>
 
 * 将 ClickHouse 官方及 CI 构建的编译器从 Clang 16 升级到 17。 [#53831](https://github.com/ClickHouse/ClickHouse/pull/53831) ([Robert Schulze](https://github.com/rschu1ze)).
@@ -132,7 +132,7 @@
 * 将 base64 编解码库从 Turbo-Base64 替换为 aklomp-base64。二者在 x86 和 ARM 上均使用 SIMD 加速，但：1. 后者的 BSD-2 许可证更适合 ClickHouse，而 Turbo64 已转为 GPL-3；2. aklomp-base64 的 GitHub 星标更多，看起来更有持续发展前景；3. 其 API 稍好用，尽管这一点较主观；4. 无需为非线程安全初始化等缺陷编写绕行代码。注意：aklomp-base64 拒绝无填充的 base64 值，而 Turbo-Base64 尽力解码。RFC-4648 未规定填充是否必须，但在某些场景下，这可能是需要注意的行为变更。 [#54119](https://github.com/ClickHouse/ClickHouse/pull/54119) ([Mikhail Koviazin](https://github.com/mkmkme)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-3">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 修复零复制机制下的 REPLACE/MOVE PARTITION。注意，零复制机制为实验性功能。 [#54193](https://github.com/ClickHouse/ClickHouse/pull/54193) ([Alexander Tokmakov](https://github.com/tavplubix)).
@@ -179,7 +179,7 @@
 * 避免将可能包含交替分支的正则表达式匹配用作键条件。 [#54696](https://github.com/ClickHouse/ClickHouse/pull/54696) ([Yakov Olkhovskiy](https://github.com/yakov-olkhovskiy)).
 * 修复 ReplacingMergeTree 的纵向合并与清理。 [#54706](https://github.com/ClickHouse/ClickHouse/pull/54706) ([SmitaRKulkarni](https://github.com/SmitaRKulkarni)).
 * 修复 ORDER BY 后虚拟列值不正确的问题。 [#54811](https://github.com/ClickHouse/ClickHouse/pull/54811) ([Michael Kolupaev](https://github.com/al13n321)).
-* 修复未使用分析器时通过 indexHint 过滤数据片段。[#54825](https://github.com/ClickHouse/ClickHouse/pull/54825) [#54449](https://github.com/ClickHouse/ClickHouse/pull/54449) ([Azat Khuzhin](https://github.com/azat)).
+* 修复未使用分析器时通过 indexHint 过滤数据片段。 [#54825](https://github.com/ClickHouse/ClickHouse/pull/54825) [#54449](https://github.com/ClickHouse/ClickHouse/pull/54449) ([Azat Khuzhin](https://github.com/azat)).
 * 修复 Keeper 关闭时的段错误。 [#54841](https://github.com/ClickHouse/ClickHouse/pull/54841) ([Antonio Andelic](https://github.com/antonio2368)).
 * 修复 MaterializedPostgreSQL 中的 `Invalid number of rows in Chunk`。 [#54844](https://github.com/ClickHouse/ClickHouse/pull/54844) ([Kseniia Sumarokova](https://github.com/kssenii)).
 * 将已废弃格式设置移到独立章节。 [#54855](https://github.com/ClickHouse/ClickHouse/pull/54855) ([Kruglov Pavel](https://github.com/Avogar)).

@@ -18,12 +18,12 @@ description: ClickHouse 25.3 LTS 的中文更新总结、原始 Changelog、简�
 
 ## 概览
 
-ClickHouse 25.3 是长期支持版本，JSON、Dynamic 和 Variant 数据类型达到生产可用状态。版本引入 SSH 接口、重新实现的用户态页缓存，以及可复用筛选结果的查询条件缓存；外部文件查询可自动使用集群表函数，并新增实验性 AWS Glue 与 Unity Catalog 集成。升级时应注意复制数据库清空限制和数据跳过索引缓存回退。
+ClickHouse 25.3 是长期支持版本，JSON、Dynamic 和 Variant 数据类型达到生产可用状态。版本引入 SSH 接口、重新实现的用户态页缓存，以及可复用筛选结果的查询条件缓存；外部文件查询可自动使用集群表函数，并新增实验性 AWS Glue 与 Unity Catalog 集成。升级时应注意复制数据库清空限制和数据跳数索引缓存回退。
 
 ## Breaking Change
 
 - 禁止清空复制数据库。
-- 回退数据跳过索引缓存。
+- 回退数据跳数索引缓存。
 
 ## New Feature
 

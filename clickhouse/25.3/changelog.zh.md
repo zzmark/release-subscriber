@@ -5,7 +5,7 @@
 #### 向后不兼容变更
 
 * 禁止清空复制数据库。 [#76651](https://github.com/ClickHouse/ClickHouse/pull/76651) ([Bharat Nallan](https://github.com/bharatnc)).
-* 回退数据跳过索引缓存。 [#77447](https://github.com/ClickHouse/ClickHouse/pull/77447) ([Nikita Mikhaylov](https://github.com/nikitamikhaylov)).
+* 回退数据跳数索引缓存。 [#77447](https://github.com/ClickHouse/ClickHouse/pull/77447) ([Nikita Mikhaylov](https://github.com/nikitamikhaylov)).
 
 #### 新功能
 
@@ -18,7 +18,7 @@
 * 新增函数 `arraySymmetricDifference`，返回多个数组参数中未在所有参数里都出现的元素。例如：`SELECT arraySymmetricDifference([1, 2], [2, 3])` 返回 `[1, 3]`。（问题 [#61673](https://github.com/ClickHouse/ClickHouse/issues/61673)）。 [#76231](https://github.com/ClickHouse/ClickHouse/pull/76231) ([Filipp Abapolov](https://github.com/pheepa)).
 * 允许通过存储引擎/表函数设置 `iceberg_metadata_file_path ` 显式指定 Iceberg 要读取的元数据文件。修复 [#47412](https://github.com/ClickHouse/ClickHouse/issues/47412)。 [#77318](https://github.com/ClickHouse/ClickHouse/pull/77318) ([alesapin](https://github.com/alesapin)).
 * 新增 `keccak256` 哈希函数，常用于区块链实现，尤其是基于 EVM 的系统。 [#76669](https://github.com/ClickHouse/ClickHouse/pull/76669) ([Arnaud Briche](https://github.com/arnaudbriche)).
-* 新增三个函数：按规范实现的 `icebergTruncate`（[https://iceberg.apache.org/spec/#truncate-transform-details](https://iceberg.apache.org/spec/#truncate-transform-details)），以及 `toYearNumSinceEpoch` 和 `toMonthNumSinceEpoch`。`Iceberg` 引擎的分区裁剪支持 `truncate` 变换。 [#77403](https://github.com/ClickHouse/ClickHouse/pull/77403) ([alesapin](https://github.com/alesapin)).
+* 新增三个函数：按规范实现的 `icebergTruncate` ([https://iceberg.apache.org/spec/#truncate-transform-details](https://iceberg.apache.org/spec/#truncate-transform-details))，以及 `toYearNumSinceEpoch` 和 `toMonthNumSinceEpoch`。`Iceberg` 引擎的分区裁剪支持 `truncate` 变换。 [#77403](https://github.com/ClickHouse/ClickHouse/pull/77403) ([alesapin](https://github.com/alesapin)).
 * 支持 `LowCardinality(Decimal)` 数据类型，见 [#72256](https://github.com/ClickHouse/ClickHouse/issues/72256)。 [#72833](https://github.com/ClickHouse/ClickHouse/pull/72833) ([zhanglistar](https://github.com/zhanglistar)).
 * 性能事件 `FilterTransformPassedRows` 和 `FilterTransformPassedBytes` 将显示查询执行期间经过过滤的行数和字节数。 [#76662](https://github.com/ClickHouse/ClickHouse/pull/76662) ([Onkar Deshpande](https://github.com/onkar)).
 * 支持直方图指标类型。其接口与 Prometheus 客户端基本一致，只需调用 `observe(value)`，即可递增该值所在桶的计数器。直方图指标通过 `system.histogram_metrics` 提供。 [#75736](https://github.com/ClickHouse/ClickHouse/pull/75736) ([Miсhael Stetsyuk](https://github.com/mstetsyuk)).
@@ -71,7 +71,7 @@
 * 备份/恢复设置 `allow_s3_native_copy` 现在支持三种值：- `False`：不使用 S3 原生复制；- `True`（旧默认值）：ClickHouse 先尝试 S3 原生复制，失败后回退到读取再写入的方式；- `'auto'`（新默认值）：ClickHouse 先比较源端与目标端的凭据。若相同，则尝试 S3 原生复制，随后可能回退到读取再写入；若不同，则直接采用读取再写入的方式。 [#77401](https://github.com/ClickHouse/ClickHouse/pull/77401) ([Vitaly Baranov](https://github.com/vitlibar)).
 * DeltaLake 表引擎的 delta kernel 支持使用 AWS 会话令牌和环境凭据。 [#77661](https://github.com/ClickHouse/ClickHouse/pull/77661) ([Kseniia Sumarokova](https://github.com/kssenii)).
 
-#### 缺陷修复（正式稳定版本中用户可感知的异常行为）
+#### 错误修复（官方稳定版中用户可见的异常行为）
 
 * 修复异步分布式 INSERT 在处理待发送批次时卡住的问题，例如因 `No such file or directory` 而卡住。 [#72939](https://github.com/ClickHouse/ClickHouse/pull/72939) ([Azat Khuzhin](https://github.com/azat)).
 * 改进索引分析期间的日期时间转换，强制隐式 Date 到 DateTime 转换采用饱和行为，解决日期时间取值范围限制导致的潜在索引分析不准确问题。修复 [#73307](https://github.com/ClickHouse/ClickHouse/issues/73307)。同时修复 `date_time_overflow_behavior = 'ignore'`（默认值）时的显式 `toDateTime` 转换。 [#73326](https://github.com/ClickHouse/ClickHouse/pull/73326) ([Amos Bird](https://github.com/amosbird)).
@@ -87,7 +87,7 @@
 * 修复修改主键包含子列的表后出现的 `Not found column in block` 错误。此项跟进 [https://github.com/ClickHouse/ClickHouse/pull/72644](https://github.com/ClickHouse/ClickHouse/pull/72644)，依赖 [https://github.com/ClickHouse/ClickHouse/pull/74403](https://github.com/ClickHouse/ClickHouse/pull/74403)。 [#76686](https://github.com/ClickHouse/ClickHouse/pull/76686) ([Nikolai Kochetov](https://github.com/KochetovNicolai)).
 * 为 NULL 短路求值添加性能测试并修复相关问题。 [#76708](https://github.com/ClickHouse/ClickHouse/pull/76708) ([李扬](https://github.com/taiyang-li)).
 * 在完成输出写缓冲区之前先将其刷新。修复某些输出格式（例如 `JSONEachRowWithProgressRowOutputFormat`）在完成阶段产生的 `LOGICAL_ERROR`。 [#76726](https://github.com/ClickHouse/ClickHouse/pull/76726) ([Antonio Andelic](https://github.com/antonio2368)).
-* 新增对 MongoDB 二进制 UUID 的支持（[#74452](https://github.com/ClickHouse/ClickHouse/issues/74452)）- 修复使用表函数时向 MongoDB 下推 WHERE 的问题（[#72210](https://github.com/ClickHouse/ClickHouse/issues/72210)）- 调整 MongoDB 与 ClickHouse 的类型映射，使 MongoDB 二进制 UUID 只能解析为 ClickHouse UUID，以避免今后的歧义和意外行为。- 修复 OID 映射并保持向后兼容。 [#76762](https://github.com/ClickHouse/ClickHouse/pull/76762) ([Kirill Nikiforov](https://github.com/allmazz)).
+* 新增对 MongoDB 二进制 UUID 的支持 ([#74452](https://github.com/ClickHouse/ClickHouse/issues/74452)) - 修复使用表函数时向 MongoDB 下推 WHERE 的问题 ([#72210](https://github.com/ClickHouse/ClickHouse/issues/72210)) - 调整 MongoDB 与 ClickHouse 的类型映射，使 MongoDB 二进制 UUID 只能解析为 ClickHouse UUID，以避免今后的歧义和意外行为。- 修复 OID 映射并保持向后兼容。 [#76762](https://github.com/ClickHouse/ClickHouse/pull/76762) ([Kirill Nikiforov](https://github.com/allmazz)).
 * 修复 JSON 子列并行反序列化前缀时的异常处理。 [#76809](https://github.com/ClickHouse/ClickHouse/pull/76809) ([Pavel Kruglov](https://github.com/Avogar)).
 * 修复 lgamma 函数对负整数的行为。 [#76840](https://github.com/ClickHouse/ClickHouse/pull/76840) ([Ilya Kataev](https://github.com/IlyaKataev)).
 * 修复对显式定义的主键进行反向键分析的问题。类似于 [#76654](https://github.com/ClickHouse/ClickHouse/issues/76654)。 [#76846](https://github.com/ClickHouse/ClickHouse/pull/76846) ([Amos Bird](https://github.com/amosbird)).

@@ -11,7 +11,7 @@
 </h4>
 
 * 移除误添加的系统表 `generate_series` 和 `generateSeries`，它们来自 [#59390](https://github.com/ClickHouse/ClickHouse/issues/59390)。 [#71091](https://github.com/ClickHouse/ClickHouse/pull/71091) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
-* 移除 `StorageExternalDistributed`。关闭 [#70600](https://github.com/ClickHouse/ClickHouse/issues/70600)。[#71176](https://github.com/ClickHouse/ClickHouse/pull/71176)（[flynn](https://github.com/ucasfl)）。
+* 移除 `StorageExternalDistributed`。关闭 [#70600](https://github.com/ClickHouse/ClickHouse/issues/70600)。 [#71176](https://github.com/ClickHouse/ClickHouse/pull/71176) ([flynn](https://github.com/ucasfl)).
 * Kafka、NATS 和 RabbitMQ 表引擎现在各有 `SOURCES` 权限层级中的独立授权。为创建这些引擎表的非默认数据库用户补充授权。 [#71250](https://github.com/ClickHouse/ClickHouse/pull/71250) ([Christoph Wurm](https://github.com/cwurm)).
 * 执行前检查完整变更查询，包括子查询，避免意外运行无效查询并积累阻塞有效变更的失效任务。 [#71300](https://github.com/ClickHouse/ClickHouse/pull/71300) ([Christoph Wurm](https://github.com/cwurm)).
 * 将文件系统缓存设置 `skip_download_if_exceeds_query_cache` 重命名为 `filesystem_cache_skip_download_if_exceeds_per_query_cache_write_limit`。 [#71578](https://github.com/ClickHouse/ClickHouse/pull/71578) ([Kseniia Sumarokova](https://github.com/kssenii)).
@@ -105,7 +105,7 @@
 * 授权后检查默认数据库是否存在。修复 [#71097](https://github.com/ClickHouse/ClickHouse/issues/71097)。 [#71140](https://github.com/ClickHouse/ClickHouse/pull/71140) ([Konstantin Bogdanov](https://github.com/thevar1able)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-1">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * `ATTACH PART` 期间被去重的数据片段不再一直保留 `attaching_` 前缀。 [#65636](https://github.com/ClickHouse/ClickHouse/pull/65636) ([Kirill](https://github.com/kirillgarbar)).

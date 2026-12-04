@@ -29,7 +29,7 @@ ClickHouse 26.2 是冬季常规版本，重点推进全文与向量搜索、可�
 
 ## New Feature
 
-- 文本索引和用于量化位压缩向量的 `QBit` 类型达到生产就绪；向量搜索可利用集群副本分摊向量索引分片的搜索负载。
+- 文本索引和用于量化位压缩向量的 `QBit` 类型达到生产就绪；向量搜索可利用集群副本分摊向量索引数据片段的搜索负载。
 - ClickStack 可直接从 ClickHouse 使用，并新增 `system.jemalloc_stats`、`system.jemalloc_profile_text`、`system.tokenizers`、`system.user_defined_functions`、`system.fail_points` 等诊断系统表。
 - 新增 TOTP 认证、`lazy_load_tables` 延迟加载、按时间刷新持续输入块、Google BigLake 目录集成，以及 Glue 目录基于角色的访问。
 - 新增 `primes` 表函数与 `system.primes`、`xxh3_128` 哈希函数、OKLAB/sRGB 色彩转换函数和 `OPTIMIZE ... DRY RUN PARTS` 合并模拟。

@@ -105,7 +105,7 @@
 * 新增设置 enable\_add\_distinct\_to\_in\_subqueries。启用后，ClickHouse 会自动为分布式查询中 IN 子句的子查询添加 DISTINCT，可显著缩小分片间传输的临时表，提高网络效率。注意，这是一种权衡：减少网络传输的同时，每个节点需要额外执行合并（去重）。当网络传输是瓶颈且合并成本可以接受时启用此设置。 [#81908](https://github.com/ClickHouse/ClickHouse/pull/81908) ([fhw12345](https://github.com/fhw12345)).
 * 减少可执行用户自定义函数的查询内存跟踪开销。 [#83929](https://github.com/ClickHouse/ClickHouse/pull/83929) ([Eduard Karacharov](https://github.com/korowa)).
 * 在 `DeltaLake` 存储中实现 `delta-kernel-rs` 内部过滤（统计信息和分区裁剪）。 [#84006](https://github.com/ClickHouse/ClickHouse/pull/84006) ([Kseniia Sumarokova](https://github.com/kssenii)).
-* 更细粒度地禁用依赖即时更新或补丁数据片段所更新列的数据跳过索引。现在仅对受即时变更操作或补丁数据片段影响的数据片段禁用索引，此前会对全部数据片段禁用。 [#84241](https://github.com/ClickHouse/ClickHouse/pull/84241) ([Anton Popov](https://github.com/CurtizJ)).
+* 更细粒度地禁用依赖即时更新或补丁数据片段所更新列的数据跳数索引。现在仅对受即时变更操作或补丁数据片段影响的数据片段禁用索引，此前会对全部数据片段禁用。 [#84241](https://github.com/ClickHouse/ClickHouse/pull/84241) ([Anton Popov](https://github.com/CurtizJ)).
 * 为加密命名集合的 encrypted\_buffer 分配最少所需内存。 [#84432](https://github.com/ClickHouse/ClickHouse/pull/84432) ([Pablo Marcos](https://github.com/pamarcos)).
 * 改进布隆过滤器索引（普通、ngram 和 token）的支持：第一个参数为常量数组（集合）、第二个参数为索引列（子集）时也可利用索引，提高查询效率。 [#84700](https://github.com/ClickHouse/ClickHouse/pull/84700) ([Doron David](https://github.com/dorki)).
 * 减少 Keeper 存储锁的争用。 [#84732](https://github.com/ClickHouse/ClickHouse/pull/84732) ([Antonio Andelic](https://github.com/antonio2368)).
@@ -191,7 +191,7 @@
 * 函数 `nested` 支持内部数组。 [#85719](https://github.com/ClickHouse/ClickHouse/pull/85719) ([Nikolai Kochetov](https://github.com/KochetovNicolai)).
 * 外部库的全部内存分配现在对 ClickHouse 内存跟踪器可见，并被正确计入。这可能导致某些查询报告的内存用量“增加”，或因 `MEMORY_LIMIT_EXCEEDED` 失败。 [#84082](https://github.com/ClickHouse/ClickHouse/pull/84082) ([Nikita Mikhaylov](https://github.com/nikitamikhaylov)).
 
-#### 缺陷修复（正式稳定版本中用户可见的异常行为）
+#### 错误修复（官方稳定版中用户可见的异常行为）
 
 * 此 PR 修复通过 REST 目录查询 Iceberg 表时的元数据解析。…… [#80562](https://github.com/ClickHouse/ClickHouse/pull/80562) ([Saurabh Kumar Ojha](https://github.com/saurabhojha)).
 * 修复 DDLWorker 和 DatabaseReplicatedDDLWorker 中的 markReplicasActive。 [#81395](https://github.com/ClickHouse/ClickHouse/pull/81395) ([Tuan Pham Anh](https://github.com/tuanpach)).
@@ -274,7 +274,7 @@
 * 修复 `additional_table_filters expression` 设置中 `IN (subquery)` 的 `Not-ready Set`。 [#85210](https://github.com/ClickHouse/ClickHouse/pull/85210) ([Nikolai Kochetov](https://github.com/KochetovNicolai)).
 * 移除 SYSTEM DROP REPLICA 查询期间不必要的 `getStatus()` 调用，修复后台删除表时抛出 `Shutdown for storage is called` 异常的情况。 [#85220](https://github.com/ClickHouse/ClickHouse/pull/85220) ([Nikolay Degterinsky](https://github.com/evillique)).
 * 修复 `DeltaLake` 引擎 delta-kernel 实现中的竞态。 [#85221](https://github.com/ClickHouse/ClickHouse/pull/85221) ([Kseniia Sumarokova](https://github.com/kssenii)).
-* 修复 `DeltaLake` 引擎禁用 delta-kernel 时读取分区数据的问题。该问题在 25.7 中引入（[https://github.com/ClickHouse/ClickHouse/pull/81136](https://github.com/ClickHouse/ClickHouse/pull/81136)）。 [#85223](https://github.com/ClickHouse/ClickHouse/pull/85223) ([Kseniia Sumarokova](https://github.com/kssenii)).
+* 修复 `DeltaLake` 引擎禁用 delta-kernel 时读取分区数据的问题。该问题在 25.7 中引入 ([https://github.com/ClickHouse/ClickHouse/pull/81136](https://github.com/ClickHouse/ClickHouse/pull/81136))。 [#85223](https://github.com/ClickHouse/ClickHouse/pull/85223) ([Kseniia Sumarokova](https://github.com/kssenii)).
 * 为 CREATE OR REPLACE 和 RENAME 查询补充缺失的表名长度检查。 [#85326](https://github.com/ClickHouse/ClickHouse/pull/85326) ([Michael Kolupaev](https://github.com/al13n321)).
 * 修复 DEFINER 被删除时，在 Replicated 数据库的新副本上创建可刷新物化视图。 [#85327](https://github.com/ClickHouse/ClickHouse/pull/85327) ([Nikolay Degterinsky](https://github.com/evillique)).
 * 修复 Iceberg 写入复杂类型。 [#85330](https://github.com/ClickHouse/ClickHouse/pull/85330) ([Konstantin Vedernikov](https://github.com/scanhex12)).

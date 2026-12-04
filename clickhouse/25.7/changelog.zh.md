@@ -26,7 +26,7 @@
 * 现在支持工作负载设置 `max_waiting_queries`，可限制查询队列大小。达到上限后，所有后续查询都会以 `SERVER_OVERLOADED` 错误终止。 [#81250](https://github.com/ClickHouse/ClickHouse/pull/81250) ([Oleg Doronin](https://github.com/dorooleg)).
 * 新增金融函数：`financialInternalRateOfReturnExtended`（`XIRR`）、`financialInternalRateOfReturn`（`IRR`）、`financialNetPresentValueExtended`（`XNPV`）、`financialNetPresentValue`（`NPV`）。 [#81599](https://github.com/ClickHouse/ClickHouse/pull/81599) ([Joanna Hulboj](https://github.com/jh0x)).
 * 新增地理空间函数 `polygonsIntersectCartesian` 和 `polygonsIntersectSpherical`，用于检查两个多边形是否相交。 [#81882](https://github.com/ClickHouse/ClickHouse/pull/81882) ([Paul Lamb](https://github.com/plamb)).
-* MergeTree 系列表支持 `_part_granule_offset` 虚拟列，表示每行在其数据片段中所属数据粒度/标记的从零开始的索引。解决了 [#79572](https://github.com/ClickHouse/ClickHouse/issues/79572)。  [#82341](https://github.com/ClickHouse/ClickHouse/pull/82341) ([Amos Bird](https://github.com/amosbird)). [#82341](https://github.com/ClickHouse/ClickHouse/pull/82341) ([Amos Bird](https://github.com/amosbird))
+* MergeTree 系列表支持 `_part_granule_offset` 虚拟列，表示每行在其数据片段中所属数据粒度/标记的从零开始的索引。解决了 [#79572](https://github.com/ClickHouse/ClickHouse/issues/79572)。 [#82341](https://github.com/ClickHouse/ClickHouse/pull/82341) ([Amos Bird](https://github.com/amosbird)). [#82341](https://github.com/ClickHouse/ClickHouse/pull/82341) ([Amos Bird](https://github.com/amosbird))
 * 新增 SQL 函数 `colorSRGBToOkLCH` 和 `colorOkLCHToSRGB`，用于在 sRGB 和 OkLCH 色彩空间之间转换颜色。 [#83679](https://github.com/ClickHouse/ClickHouse/pull/83679) ([Fgrtue](https://github.com/Fgrtue)).
 * 允许在 `CREATE USER` 查询中为用户名使用参数。 [#81387](https://github.com/ClickHouse/ClickHouse/pull/81387) ([Diskein](https://github.com/Diskein)).
 * `system.formats` 表现在包含格式的扩展信息，例如 HTTP 内容类型、结构推断能力等。 [#81505](https://github.com/ClickHouse/ClickHouse/pull/81505) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
@@ -45,7 +45,7 @@
 
 #### 性能改进
 
-* 引入异步日志。日志输出到慢速设备时，不再延迟查询。限制队列中保留的最大条目数。  [#82516](https://github.com/ClickHouse/ClickHouse/pull/82516) ([Raúl Marín](https://github.com/Algunenano)). [#83214](https://github.com/ClickHouse/ClickHouse/pull/83214) ([Raúl Marín](https://github.com/Algunenano))。
+* 引入异步日志。日志输出到慢速设备时，不再延迟查询。限制队列中保留的最大条目数。 [#82516](https://github.com/ClickHouse/ClickHouse/pull/82516) ([Raúl Marín](https://github.com/Algunenano)). [#83214](https://github.com/ClickHouse/ClickHouse/pull/83214) ([Raúl Marín](https://github.com/Algunenano)).
 * 默认启用并行分布式 INSERT SELECT，采用各分片独立执行 INSERT SELECT 的模式，参见设置 `parallel_distributed_insert_select`。 [#83040](https://github.com/ClickHouse/ClickHouse/pull/83040) ([Igor Nikonov](https://github.com/devcrafter)).
 * 聚合查询仅包含一个针对非 `Nullable` 列的 `count()` 函数时，会在哈希表探测期间完整内联聚合逻辑，避免分配和维护任何聚合状态，显著减少内存使用和 CPU 开销。部分解决了 [#81982](https://github.com/ClickHouse/ClickHouse/issues/81982)。 [#82104](https://github.com/ClickHouse/ClickHouse/pull/82104) ([Amos Bird](https://github.com/amosbird)).
 * 优化 `HashJoin` 性能：在仅有一个键列的常见情况下，移除对哈希表的额外遍历；当 `null_map` 和 `join_mask` 检查恒为 `true`/`false` 时，也将其消除。 [#82308](https://github.com/ClickHouse/ClickHouse/pull/82308) ([Nikita Taranov](https://github.com/nickitat)).
@@ -139,7 +139,7 @@
 * 使加载和添加投影时某些场景下的异常消息更易读。 [#83728](https://github.com/ClickHouse/ClickHouse/pull/83728) ([Robert Schulze](https://github.com/rschu1ze)).
 * 引入配置选项，以跳过 `clickhouse-server` 的二进制校验和完整性检查。解决了 [#83637](https://github.com/ClickHouse/ClickHouse/issues/83637)。 [#83749](https://github.com/ClickHouse/ClickHouse/pull/83749) ([Rafael Roquetto](https://github.com/rafaelroquetto)).
 
-#### 缺陷修复（正式稳定版本中用户可见的异常行为）
+#### 错误修复（官方稳定版中用户可见的异常行为）
 
 * 修复 `clickhouse-benchmark` 的 `--reconnect` 选项默认值错误；该值曾在 [#79465](https://github.com/ClickHouse/ClickHouse/issues/79465) 中被误改。 [#82677](https://github.com/ClickHouse/ClickHouse/pull/82677) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 修复 `CREATE DICTIONARY` 格式化不一致的问题。解决了 [#82105](https://github.com/ClickHouse/ClickHouse/issues/82105)。 [#82829](https://github.com/ClickHouse/ClickHouse/pull/82829) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
@@ -240,9 +240,9 @@
 * 引入向后兼容设置，使新 Analyzer 在名称冲突时可以引用 WITH 子句中的外层别名。修复了 [#82700](https://github.com/ClickHouse/ClickHouse/issues/82700)。 [#83797](https://github.com/ClickHouse/ClickHouse/pull/83797) ([Dmitry Novik](https://github.com/novikd)).
 * 修复关闭过程中清理库桥接器时递归锁定上下文导致的死锁。 [#83824](https://github.com/ClickHouse/ClickHouse/pull/83824) ([Azat Khuzhin](https://github.com/azat)).
 
-#### 构建、测试与打包改进
+#### 构建/测试/打包改进
 
-* 为 ClickHouse 词法分析器构建最小 C 库（10 KB），用于 [#80977](https://github.com/ClickHouse/ClickHouse/issues/80977)。为独立词法分析器添加测试，并新增测试标签 `fasttest-only`。  [#81347](https://github.com/ClickHouse/ClickHouse/pull/81347) ([Alexey Milovidov](https://github.com/alexey-milovidov)). [#82472](https://github.com/ClickHouse/ClickHouse/pull/82472) ([Yakov Olkhovskiy](https://github.com/yakov-olkhovskiy))。
+* 为 ClickHouse 词法分析器构建最小 C 库（10 KB），用于 [#80977](https://github.com/ClickHouse/ClickHouse/issues/80977)。为独立词法分析器添加测试，并新增测试标签 `fasttest-only`。 [#81347](https://github.com/ClickHouse/ClickHouse/pull/81347) ([Alexey Milovidov](https://github.com/alexey-milovidov)). [#82472](https://github.com/ClickHouse/ClickHouse/pull/82472) ([Yakov Olkhovskiy](https://github.com/yakov-olkhovskiy)).
 * 添加 Nix 子模块输入检查。 [#81691](https://github.com/ClickHouse/ClickHouse/pull/81691) ([Konstantin Bogdanov](https://github.com/thevar1able)).
 * 修复在本机运行集成测试时可能遇到的一系列问题。 [#82135](https://github.com/ClickHouse/ClickHouse/pull/82135) ([Oleg Doronin](https://github.com/dorooleg)).
 * 在 Mac 和 FreeBSD 上编译 SymbolIndex（但仅可在 Linux、FreeBSD 等 ELF 系统上工作）。 [#82347](https://github.com/ClickHouse/ClickHouse/pull/82347) ([Alexey Milovidov](https://github.com/alexey-milovidov)).

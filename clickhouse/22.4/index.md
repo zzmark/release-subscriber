@@ -43,6 +43,7 @@ ClickHouse 22.4 扩展时间序列查询能力，支持在 `ORDER BY ... WITH FI
 ## Bugfix / Security
 
 - 因模糊测试发现内存安全问题而禁用 `session_log`；为新建用户的 SHA256 密码加入随机盐，降低密码存储泄露后的攻击风险。
+- 更新 unixodbc 以缓解 CVE-2018-7485（官方说明由于 ClickHouse 为 ODBC 实现了自身的隔离层，该 CVE 并不影响 ClickHouse）。
 - 修复物化视图重启后不更新、`Object` 子列丢失、多分区插入、投影检查和稀疏列变更操作等问题。
 - 修复 IPv4/IPv6 转换、短路求值、`throwIf`、`HashJoin`、分区裁剪及 Keeper 连接稳定性问题。
 - 修复远程文件系统缓存并发和死锁问题，并在 URL 结构推断前及 Hive 访问时遵循主机白名单。

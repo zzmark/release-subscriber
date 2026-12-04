@@ -39,7 +39,7 @@ ClickHouse 25.12 推出针对对象存储优化的文本索引 v3，并以动态
 
 ## Performance
 
-- ORDER BY/LIMIT 使用动态阈值和数据跳过索引减少读取行数，较大 LIMIT 也可受益于延迟物化；所有数据跳过索引支持混合 AND/OR 条件，大型 MinMax 索引分析延迟降低。
+- ORDER BY/LIMIT 使用动态阈值和数据跳数索引减少读取行数，较大 LIMIT 也可受益于延迟物化；所有数据跳数索引支持混合 AND/OR 条件，大型 MinMax 索引分析延迟降低。
 - 自动并行副本根据单节点执行统计判断是否值得分布式运行，由 `automatic_parallel_replicas_mode` 控制；此功能仍属实验性，当前支持的查询范围有限。
 - 新增实验性 DPsize JOIN 重排算法，默认 JOIN 重排上限提高至 10，并启用列统计信息优化。ANTI JOIN 支持运行时过滤器，LEFT/INNER JOIN 可保留左表读取顺序。
 - 文本索引可在 PREWHERE 中使用，并为 LIKE、equals、has 等条件提供预过滤；改进原地过滤、哈希表预取、SIMD 逻辑运算、T64 解压和数值排序。

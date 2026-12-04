@@ -41,7 +41,7 @@ ClickHouse 26.4 是春季月度版本，带来 39 项新功能、45 项性能优
 
 ## Performance
 
-- SELECT 可依据 min/max 统计信息直接裁剪整个数据部件；新表默认自动创建 `minmax`、`uniq` 统计信息，并在后台合并时物化以降低插入开销。
+- SELECT 可依据 min/max 统计信息直接裁剪整个数据片段；新表默认自动创建 `minmax`、`uniq` 统计信息，并在后台合并时物化以降低插入开销。
 - LIKE 查询和短语搜索可利用文本索引；文本索引现已正式可用，不再受兼容性设置意外关闭。
 - 优化 Hash Join、Concurrent Hash Join、低基数整数键连接、Top-K 动态过滤、分布式索引分析以及正则表达式公共前缀的主键裁剪。
 - AArch64 上的向量化数学函数获得 NEON/SVE 加速，Float 与 String 转换热点路径提速约 1.5–3 倍。

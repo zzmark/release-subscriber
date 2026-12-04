@@ -41,7 +41,7 @@
 
 #### 性能改进
 
-* 支持在读取期间使用数据跳过索引过滤数据片段，减少不必要的索引读取。由新设置 `use_skip_indexes_on_data_read` 控制（默认禁用）。解决 [#75774](https://github.com/ClickHouse/ClickHouse/issues/75774)，并包含与 [#81021](https://github.com/ClickHouse/ClickHouse/issues/81021) 共用的部分基础工作。 [#81526](https://github.com/ClickHouse/ClickHouse/pull/81526) ([Amos Bird](https://github.com/amosbird)).
+* 支持在读取期间使用数据跳数索引过滤数据片段，减少不必要的索引读取。由新设置 `use_skip_indexes_on_data_read` 控制（默认禁用）。解决 [#75774](https://github.com/ClickHouse/ClickHouse/issues/75774)，并包含与 [#81021](https://github.com/ClickHouse/ClickHouse/issues/81021) 共用的部分基础工作。 [#81526](https://github.com/ClickHouse/ClickHouse/pull/81526) ([Amos Bird](https://github.com/amosbird)).
 * 新增 JOIN 顺序优化，可自动重排 JOIN 以提升性能（由 `query_plan_optimize_join_order_limit` 设置控制）。目前统计信息支持有限，主要依赖存储引擎提供的行数估算；后续版本会增加更完善的统计采集与基数估算。**如果升级后 JOIN 查询出现问题**，可暂时设置 `SET query_plan_use_new_logical_join_step = 0` 禁用新实现，并报告问题以便调查。**关于 USING 子句标识符解析的说明**：更改 `OUTER JOIN ... USING` 子句中合并列的解析，使行为更一致：此前在 OUTER JOIN 中同时选择 USING 列和限定列（`a, t1.a, t2.a`）时，USING 列会错误解析为 `t1.a`，对右表中没有左表匹配的行显示 0/NULL。现在无论查询中还存在什么标识符，USING 子句的标识符始终解析为合并列，限定标识符则解析为未合并列。例如：\`\`\`sql SELECT a, t1.a, t2.a FROM (SELECT 1 as a WHERE 0) t1 FULL JOIN (SELECT 2 as a) t2 USING (a) -- Before: a=0, t1.a=0, t2.a=2 (incorrect - 'a' resolved to t1.a) -- After: a=2, t1.a=0, t2.a=2 (correct - 'a' is coalesced). [#80848](https://github.com/ClickHouse/ClickHouse/pull/80848) ([Vladimir Cherkasov](https://github.com/vdimir)).
 * 数据湖支持分布式 `INSERT SELECT`。 [#86783](https://github.com/ClickHouse/ClickHouse/pull/86783) ([scanhex12](https://github.com/scanhex12)).
 * 改进 `func(primary_column) = 'xx'` 和 `column in (xxx)` 等条件的 PREWHERE 优化。 [#85529](https://github.com/ClickHouse/ClickHouse/pull/85529) ([李扬](https://github.com/taiyang-li)).
@@ -97,7 +97,7 @@
 * 为 `parseDateTime` 函数启用短路求值。 [#87184](https://github.com/ClickHouse/ClickHouse/pull/87184) ([Pavel Kruglov](https://github.com/Avogar)).
 * 为 `system.parts_columns` 新增 `statistics` 列。 [#87259](https://github.com/ClickHouse/ClickHouse/pull/87259) ([Han Fei](https://github.com/hanfei1991)).
 
-#### 缺陷修复（正式稳定版本中用户可见的异常行为）
+#### 错误修复（官方稳定版中用户可见的异常行为）
 
 * 对于复制数据库和内部复制表，仅在发起节点验证 ALTER 查询结果，修复已提交的 ALTER 查询在其他节点卡住的情况。 [#83849](https://github.com/ClickHouse/ClickHouse/pull/83849) ([János Benjamin Antal](https://github.com/antaljanosbenjamin)).
 * 限制 `BackgroundSchedulePool` 中各类任务的数量，避免某一类任务占满全部槽位、其他任务饥饿，也避免任务相互等待导致死锁。由服务器设置 `background_schedule_pool_max_parallel_tasks_per_type_ratio` 控制。 [#84008](https://github.com/ClickHouse/ClickHouse/pull/84008) ([Alexander Tokmakov](https://github.com/tavplubix)).
@@ -118,7 +118,7 @@
 * 为数据湖 Hive 目录 URL 解析添加输入清理。关闭 [#86018](https://github.com/ClickHouse/ClickHouse/issues/86018)。 [#86092](https://github.com/ClickHouse/ClickHouse/pull/86092) ([rajat mohan](https://github.com/rajatmohan22)).
 * 修复动态调整文件系统缓存大小时的逻辑错误。关闭 [#86122](https://github.com/ClickHouse/ClickHouse/issues/86122)。关闭 [https://github.com/ClickHouse/clickhouse-core-incidents/issues/473](https://github.com/ClickHouse/clickhouse-core-incidents/issues/473)。 [#86130](https://github.com/ClickHouse/ClickHouse/pull/86130) ([Kseniia Sumarokova](https://github.com/kssenii)).
 * 在 DatabaseReplicatedSettings 中为 `logs_to_keep` 使用 `NonZeroUInt64`。 [#86142](https://github.com/ClickHouse/ClickHouse/pull/86142) ([Tuan Pham Anh](https://github.com/tuanpach)).
-* 修复使用设置`index_granularity_bytes = 0` 创建的表（如 `ReplacingMergeTree`）在执行带数据跳过索引的 `FINAL` 查询时抛出异常的问题。 [#86147](https://github.com/ClickHouse/ClickHouse/pull/86147) ([Shankar Iyer](https://github.com/shankar-iyer)).
+* 修复使用设置`index_granularity_bytes = 0` 创建的表（如 `ReplacingMergeTree`）在执行带数据跳数索引的 `FINAL` 查询时抛出异常的问题。 [#86147](https://github.com/ClickHouse/ClickHouse/pull/86147) ([Shankar Iyer](https://github.com/shankar-iyer)).
 * 移除未定义行为并修复 Iceberg 分区表达式解析问题。 [#86166](https://github.com/ClickHouse/ClickHouse/pull/86166) ([Daniil Ivanik](https://github.com/divanik)).
 * 修复同一次 INSERT 中含常量和非常量数据块时的崩溃。 [#86230](https://github.com/ClickHouse/ClickHouse/pull/86230) ([Azat Khuzhin](https://github.com/azat)).
 * 通过 SQL 创建磁盘时，默认处理来自 `/etc/metrika.xml` 的包含配置。 [#86232](https://github.com/ClickHouse/ClickHouse/pull/86232) ([alekar](https://github.com/alekar)).

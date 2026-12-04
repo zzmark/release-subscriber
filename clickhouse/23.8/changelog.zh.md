@@ -38,7 +38,7 @@
 * 支持 `TRUNCATE DATABASE` 操作。 [#53261](https://github.com/ClickHouse/ClickHouse/pull/53261) ([Bharat Nallan](https://github.com/bharatnc)).
 * 新增 `max_threads_for_indexes` 设置，限制主键处理使用的线程数量。 [#53313](https://github.com/ClickHouse/ClickHouse/pull/53313) ([jorisgio](https://github.com/jorisgio)).
 * 重新加入带密钥的 SipHash 函数。 [#53525](https://github.com/ClickHouse/ClickHouse/pull/53525) ([Salvatore Mesoraca](https://github.com/aiven-sal)).
-* （[#52755](https://github.com/ClickHouse/ClickHouse/issues/52755)、[#52895](https://github.com/ClickHouse/ClickHouse/issues/52895)）新增 `arrayRotateLeft`、`arrayRotateRight`、`arrayShiftLeft`、`arrayShiftRight` 函数。 [#53557](https://github.com/ClickHouse/ClickHouse/pull/53557) ([Mikhail Koviazin](https://github.com/mkmkme)).
+* ([#52755](https://github.com/ClickHouse/ClickHouse/issues/52755), [#52895](https://github.com/ClickHouse/ClickHouse/issues/52895)) 新增 `arrayRotateLeft`、`arrayRotateRight`、`arrayShiftLeft`、`arrayShiftRight` 函数。 [#53557](https://github.com/ClickHouse/ClickHouse/pull/53557) ([Mikhail Koviazin](https://github.com/mkmkme)).
 * 为 `system.clusters` 新增 `name` 列，作为 cluster 的别名。 [#53605](https://github.com/ClickHouse/ClickHouse/pull/53605) ([irenjj](https://github.com/irenjj)).
 * 高级仪表盘现在允许批量编辑（保存/加载）。 [#53608](https://github.com/ClickHouse/ClickHouse/pull/53608) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 高级仪表盘新增最大化图表及移动图表的选项。 [#53622](https://github.com/ClickHouse/ClickHouse/pull/53622) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
@@ -153,7 +153,7 @@
 * 忽略表定义中的外键以改善 MySQL 兼容性，使用户无需重写 SQL 中的外键部分。参见 [#53380](https://github.com/ClickHouse/ClickHouse/issues/53380)。 [#53864](https://github.com/ClickHouse/ClickHouse/pull/53864) ([jsc0218](https://github.com/jsc0218)).
 
 <h4 id="buildtestingpackaging-improvement-4">
-  构建、测试与打包改进
+  构建/测试/打包改进
 </h4>
 
 * 不向动态链接器暴露 ClickHouse 二进制文件中的符号，可能修复 [#43933](https://github.com/ClickHouse/ClickHouse/issues/43933)。 [#47475](https://github.com/ClickHouse/ClickHouse/pull/47475) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
@@ -178,7 +178,7 @@
 * 通过清理部分依赖并移除重复项，小幅改进 CMake 构建。每个提交均包含所做变更的简要说明。 [#53759](https://github.com/ClickHouse/ClickHouse/pull/53759) ([Amos Bird](https://github.com/amosbird)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-an-official-stable-release-4">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 构建包含多个标记的实验性 Annoy 索引时，不重置索引。 [#51325](https://github.com/ClickHouse/ClickHouse/pull/51325) ([Tian Xinhui](https://github.com/xinhuitian)).
@@ -188,7 +188,7 @@
 * 修复压缩标记的校验和。 [#51777](https://github.com/ClickHouse/ClickHouse/pull/51777) ([SmitaRKulkarni](https://github.com/SmitaRKulkarni)).
 * 修复 CSV 尽力解析将逗号错误地作为日期时间一部分的问题。 [#51950](https://github.com/ClickHouse/ClickHouse/pull/51950) ([Kruglov Pavel](https://github.com/Avogar)).
 * 可执行 UDF 带参数时不抛出异常。 [#51961](https://github.com/ClickHouse/ClickHouse/pull/51961) ([Nikita Taranov](https://github.com/nickitat)).
-* 修复 `ALTER DELETE` 查询中数据跳过索引和投影的重新计算。 [#52530](https://github.com/ClickHouse/ClickHouse/pull/52530) ([Anton Popov](https://github.com/CurtizJ)).
+* 修复 `ALTER DELETE` 查询中数据跳数索引和投影的重新计算。 [#52530](https://github.com/ClickHouse/ClickHouse/pull/52530) ([Anton Popov](https://github.com/CurtizJ)).
 * MaterializedMySQL：修复 ReadBuffer::read 中的无限循环。 [#52621](https://github.com/ClickHouse/ClickHouse/pull/52621) ([Val Doroshchuk](https://github.com/valbok)).
 * 仅在 `clickhouse` 方言下加载补全建议。 [#52628](https://github.com/ClickHouse/ClickHouse/pull/52628) ([János Benjamin Antal](https://github.com/antaljanosbenjamin)).
 * 按需初始化和销毁 ares 通道。 [#52634](https://github.com/ClickHouse/ClickHouse/pull/52634) ([Arthur Passos](https://github.com/arthurpassos)).
@@ -213,7 +213,7 @@
 * 禁用新的 Parquet 编码器。 [#53130](https://github.com/ClickHouse/ClickHouse/pull/53130) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 修复 “Not-ready Set” 异常。 [#53162](https://github.com/ClickHouse/ClickHouse/pull/53162) ([Nikolai Kochetov](https://github.com/KochetovNicolai)).
 * 修复 PostgreSQL 引擎中的字符转义。 [#53250](https://github.com/ClickHouse/ClickHouse/pull/53250) ([Nikolay Degterinsky](https://github.com/evillique)).
-* 实验性 session\_log 表：新增 session\_log 测试，修复登录与退出不一致的问题；修复登录成功与退出记录不一致。 [#53255](https://github.com/ClickHouse/ClickHouse/pull/53255) ([Alexey Gerasimchuck](https://github.com/Demilivor)). [#53302](https://github.com/ClickHouse/ClickHouse/pull/53302) ([Alexey Gerasimchuck](https://github.com/Demilivor))。
+* 实验性 session\_log 表：新增 session\_log 测试，修复登录与退出不一致的问题；修复登录成功与退出记录不一致。 [#53255](https://github.com/ClickHouse/ClickHouse/pull/53255) ([Alexey Gerasimchuck](https://github.com/Demilivor)). [#53302](https://github.com/ClickHouse/ClickHouse/pull/53302) ([Alexey Gerasimchuck](https://github.com/Demilivor)).
 * 修复向 DateTime 添加亚秒级时间间隔。 [#53309](https://github.com/ClickHouse/ClickHouse/pull/53309) ([Michael Kolupaev](https://github.com/al13n321)).
 * 修复字典中的 “Context has expired” 错误。 [#53342](https://github.com/ClickHouse/ClickHouse/pull/53342) ([Alexey Milovidov](https://github.com/alexey-milovidov)).
 * 修复普通投影 AST 格式不正确的问题。 [#53347](https://github.com/ClickHouse/ClickHouse/pull/53347) ([Amos Bird](https://github.com/amosbird)).
@@ -229,7 +229,7 @@
 * 修复启用 do\_not\_merge\_across\_partitions\_select\_final 时从 ReplacingMergeTree 查询的问题。 [#53511](https://github.com/ClickHouse/ClickHouse/pull/53511) ([Vasily Nemkov](https://github.com/Enmk)).
 * 关闭时首先刷新异步插入队列。 [#53547](https://github.com/ClickHouse/ClickHouse/pull/53547) ([joelynch](https://github.com/joelynch)).
 * 修复在稀疏列上连接时的崩溃。 [#53548](https://github.com/ClickHouse/ClickHouse/pull/53548) ([vdimir](https://github.com/vdimir)).
-* 修复 Set 数据跳过索引中函数参数错误时可能出现的未定义行为。 [#53559](https://github.com/ClickHouse/ClickHouse/pull/53559) ([Azat Khuzhin](https://github.com/azat)).
+* 修复 Set 数据跳数索引中函数参数错误时可能出现的未定义行为。 [#53559](https://github.com/ClickHouse/ClickHouse/pull/53559) ([Azat Khuzhin](https://github.com/azat)).
 * 修复实验性倒排索引中可能出现的未定义行为。 [#53560](https://github.com/ClickHouse/ClickHouse/pull/53560) ([Azat Khuzhin](https://github.com/azat)).
 * 修复插值表达式错误使用源列，而非 SELECT 表达式中同名别名列的问题。 [#53572](https://github.com/ClickHouse/ClickHouse/pull/53572) ([Yakov Olkhovskiy](https://github.com/yakov-olkhovskiy)).
 * 修复 EXPLAIN PLAN index=1 中被排除粒度单元的数量。 [#53616](https://github.com/ClickHouse/ClickHouse/pull/53616) ([wangxiaobo](https://github.com/wzb5212)).

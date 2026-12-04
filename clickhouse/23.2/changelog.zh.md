@@ -34,7 +34,7 @@
 * 新增两个函数，允许为 SipHash{64,128} 指定用户自定义的键/种子。 [#45513](https://github.com/ClickHouse/ClickHouse/pull/45513) ([Salvatore Mesoraca](https://github.com/aiven-sal)).
 * 允许使用三参数版本的 `format` 表函数。关闭 [#45808](https://github.com/ClickHouse/ClickHouse/issues/45808)。 [#45873](https://github.com/ClickHouse/ClickHouse/pull/45873) ([FFFFFFFHHHHHHH](https://github.com/FFFFFFFHHHHHHH)).
 * 为 `JodaTime` 格式新增 'x'、'w'、'S' 支持。参见 [https://joda-time.sourceforge.net/apidocs/org/joda/time/format/DateTimeFormat.html](https://joda-time.sourceforge.net/apidocs/org/joda/time/format/DateTimeFormat.html)。 [#46073](https://github.com/ClickHouse/ClickHouse/pull/46073) ([zk\_kiger](https://github.com/zk-kiger)).
-* 支持窗口函数 `ntile`。([lgbo](https://github.com/lgbo-ustc))。
+* 支持窗口函数 `ntile`。([lgbo](https://github.com/lgbo-ustc)).
 * 新增 `final` 设置，隐式对每张表应用 `FINAL` 修饰符。 [#40945](https://github.com/ClickHouse/ClickHouse/pull/40945) ([Arthur Passos](https://github.com/arthurpassos)).
 * 新增 `arrayPartialSort` 和 `arrayPartialReverseSort` 函数。 [#46296](https://github.com/ClickHouse/ClickHouse/pull/46296) ([Joanna Hulboj](https://github.com/jh0x)).
 * 新增 HTTP 参数 `client_protocol_version`，允许为采用 Native 格式的 HTTP 响应设置客户端协议版本。[#40397](https://github.com/ClickHouse/ClickHouse/issues/40397)。 [#46360](https://github.com/ClickHouse/ClickHouse/pull/46360) ([Geoff Genz](https://github.com/genzgd)).
@@ -47,7 +47,7 @@
 
 * 当 PREWHERE 条件由多个条件合取而成（cond1 AND cond2 AND ...）时，新增逻辑会将需要读取相同列的条件分组为多个步骤。每一步都会计算完整条件中的相应部分，并可能据此过滤结果行，使后续步骤读取更少的行，从而节省 IO 带宽并减少计算。目前此逻辑默认禁用，确认不会导致回归后，将在后续某个版本中默认启用，因此非常鼓励用户参与测试。可通过两个设置控制：“enable\_multiple\_prewhere\_read\_steps” 和 “move\_all\_conditions\_to\_prewhere”。 [#46140](https://github.com/ClickHouse/ClickHouse/pull/46140) ([Alexander Gololobov](https://github.com/davenger)).
 * 新增选项，在表分区键与分组键兼容时独立聚合各分区。由 `allow_aggregate_partitions_independently` 设置控制。由于适用范围有限，默认禁用（请参阅文档）。 [#45364](https://github.com/ClickHouse/ClickHouse/pull/45364) ([Nikita Taranov](https://github.com/nickitat)).
-* 允许对 Compact 格式的数据片段使用纵向合并算法，从而大幅降低 ClickHouse 服务器后台操作的内存占用。关闭 [#46084](https://github.com/ClickHouse/ClickHouse/issues/46084)。[#45681](https://github.com/ClickHouse/ClickHouse/pull/45681) [#46282](https://github.com/ClickHouse/ClickHouse/pull/46282) ([Anton Popov](https://github.com/CurtizJ)).
+* 允许对 Compact 格式的数据片段使用纵向合并算法，从而大幅降低 ClickHouse 服务器后台操作的内存占用。关闭 [#46084](https://github.com/ClickHouse/ClickHouse/issues/46084)。 [#45681](https://github.com/ClickHouse/ClickHouse/pull/45681) [#46282](https://github.com/ClickHouse/ClickHouse/pull/46282) ([Anton Popov](https://github.com/CurtizJ)).
 * 通过使用批量读取器优化 `Parquet` 读取器。 [#45878](https://github.com/ClickHouse/ClickHouse/pull/45878) ([LiuNeng](https://github.com/liuneng1994)).
 * 新增基于 Linux 异步 [io\_uring](https://kernel.dk/io_uring.pdf) 子系统的 `local_filesystem_read_method` 读取方式 `io_uring`，与默认 `pread` 方式相比，几乎在所有场景下都能提高读取性能。 [#38456](https://github.com/ClickHouse/ClickHouse/pull/38456) ([Saulius Valatka](https://github.com/sauliusvl)).
 * 在逻辑等价时，重写以 `if` 表达式为参数的聚合函数。例如，`avg(if(cond, col, null))` 可改写为 avgIf(cond, col)，有助于提升性能。 [#44730](https://github.com/ClickHouse/ClickHouse/pull/44730) ([李扬](https://github.com/taiyang-li)).
@@ -109,7 +109,7 @@
 * 将 `num_processed_files` 列拆分为 `num_files`（用于 BACKUP）和 `files_read`（用于 RESTORE）；将 `processed_files_size` 列拆分为 `total_size`（用于 BACKUP）和 `bytes_read`（用于 RESTORE）。 [#45800](https://github.com/ClickHouse/ClickHouse/pull/45800) ([Vitaly Baranov](https://github.com/vitlibar)).
 * 支持 `SHOW ENGINES` 查询，以兼容 MySQL。 [#45859](https://github.com/ClickHouse/ClickHouse/pull/45859) ([Filatenkov Artur](https://github.com/FArthur-cmd)).
 * 改进混淆器对查询的处理方式。 [#45867](https://github.com/ClickHouse/ClickHouse/pull/45867) ([Raúl Marín](https://github.com/Algunenano)).
-* 改进转换为 Date 时对边界值 65535（2149-06-06）的处理。[#46042](https://github.com/ClickHouse/ClickHouse/pull/46042) [#45914](https://github.com/ClickHouse/ClickHouse/pull/45914) ([Joanna Hulboj](https://github.com/jh0x)).
+* 改进转换为 Date 时对边界值 65535（2149-06-06）的处理。 [#46042](https://github.com/ClickHouse/ClickHouse/pull/46042) [#45914](https://github.com/ClickHouse/ClickHouse/pull/45914) ([Joanna Hulboj](https://github.com/jh0x)).
 * 新增 `check_referential_table_dependencies` 设置，在 `DROP TABLE` 时检查引用依赖关系。此 PR 解决 [#38326](https://github.com/ClickHouse/ClickHouse/issues/38326)。 [#45936](https://github.com/ClickHouse/ClickHouse/pull/45936) ([Vitaly Baranov](https://github.com/vitlibar)).
 * 修复 `tupleElement`，使其在参数为 `Null` 时返回 `Null`。关闭 [#45894](https://github.com/ClickHouse/ClickHouse/issues/45894)。 [#45952](https://github.com/ClickHouse/ClickHouse/pull/45952) ([flynn](https://github.com/ucasfl)).
 * 没有文件匹配 S3 通配符时抛出错误。关闭 [#45587](https://github.com/ClickHouse/ClickHouse/issues/45587)。 [#45957](https://github.com/ClickHouse/ClickHouse/pull/45957) ([chen](https://github.com/xiedeyantu)).
@@ -138,7 +138,7 @@
 * 服务器启动时不加载命名集合，改为首次访问时加载。 [#46607](https://github.com/ClickHouse/ClickHouse/pull/46607) ([Kseniia Sumarokova](https://github.com/kssenii)).
 
 <h4 id="buildtestingpackaging-improvement-10">
-  构建、测试与打包改进
+  构建/测试/打包改进
 </h4>
 
 * 引入 LLVM 运行时实现的 GWP-ASan。关闭 [#27039](https://github.com/ClickHouse/ClickHouse/issues/27039)。 [#45226](https://github.com/ClickHouse/ClickHouse/pull/45226) ([Han Fei](https://github.com/hanfei1991)).
@@ -153,7 +153,7 @@
 * 将 Intel QPL 从 v0.3.0 升级到 v1.0.0。2. 构建 libaccel-config，并将其静态链接到 QPL 库，代替动态链接。 [#45809](https://github.com/ClickHouse/ClickHouse/pull/45809) ([jasperzhu](https://github.com/jinjunzh)).
 
 <h4 id="bug-fix-user-visible-misbehavior-in-official-stable-release">
-  缺陷修复（正式稳定版本中用户可见的异常行为）
+  错误修复（官方稳定版中用户可见的异常行为）
 </h4>
 
 * 在 `StorageRabbitMQ` 中严格按照 `rabbitmq_flush_interval_ms` 或 `rabbitmq_max_block_size` 刷新数据。关闭 [#42389](https://github.com/ClickHouse/ClickHouse/issues/42389)，关闭 [#45160](https://github.com/ClickHouse/ClickHouse/issues/45160)。 [#44404](https://github.com/ClickHouse/ClickHouse/pull/44404) ([Kseniia Sumarokova](https://github.com/kssenii)).

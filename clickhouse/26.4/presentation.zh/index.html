@@ -39,7 +39,7 @@
 
 <section class="slide" style="background: url(https://presentations.clickhouse.com/2026-release-26.4/pictures/back2.jpg); background-size: cover;">
 <h2><span class="hilite">26.4 版本</span></h2>
-<p><span class="hilite">ClickHouse「春季」版本。</span></p>
+<p><span class="hilite">ClickHouse“春季”版本。</span></p>
 <p><span class="hilite">— 39 项新功能 🌷</span></p>
 <p><span class="hilite">— 45 项性能优化 🐇</span></p>
 <p><span class="hilite">— 238 项缺陷修复 🐝</span></p>
@@ -147,7 +147,7 @@ SELECT stem('information', 'finnish');
 <br/><b>min/max_insert_block_size_rows/bytes</b> 采用新行为：</p>
 
 <p>&mdash; 将插入块合并为更接近 <b>max_insert_block_size_*</b> 的数据块；
-<br/>&mdash; 减少频繁小批量插入产生的小数据部件；
+<br/>&mdash; 减少频繁小批量插入产生的小数据片段；
 <br/>&mdash; 降低写放大，减少后台合并。</p>
 
 <p>为保证兼容性，默认仍保留旧行为。</p>
@@ -663,7 +663,7 @@ SELECT JSONAllPaths(data) FROM j;
 <p>&mdash; 为每个适用的列创建 <b>minmax</b> 和 <b>uniq</b> 统计信息。
 <br/>&mdash; 在后台合并期间构建，<b>不会增加插入开销</b>。
 <br/>&mdash; 优化器可将其用于谓词选择率估算、JOIN 重排序，
-<br/>&emsp;以及新的基于 min/max 的数据部件裁剪优化。</p>
+<br/>&emsp;以及新的基于 min/max 的数据片段裁剪优化。</p>
 
 <!-- Demo:
 

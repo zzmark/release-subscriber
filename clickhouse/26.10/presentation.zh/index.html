@@ -398,7 +398,7 @@ use_query_condition_cache_for_time_conditions 的说明）。演示时应使用�
 已使用滑动边界核对：表 `recent`（2,000 万行，t = now() - rand() % 3600 s，ORDER BY tuple()），
 每约 30 秒执行 SELECT count() FROM recent WHERE t >= now() - INTERVAL 2 MINUTE AND msg LIKE '%error%'（网格步长：1 分钟）：
   23:18:40 读取 20000000 行；23:19:10 读取 16679295 行（下一分钟：向下舍入的键等于先前向上舍入的键）。
-  （后续执行读取 0 行，只是因为没有新数据到达，且数据分片的 min/max 统计信息将其裁剪掉。）
+  （后续执行读取 0 行，只是因为没有新数据到达，且数据片段的 min/max 统计信息将其裁剪掉。）
 机器负载很高（平均负载 100–270），时间仅供参考；读取行数准确。
 
 -->
@@ -898,7 +898,7 @@ FROM s3('s3://clickhouse-public-datasets/hits_compatible/hits.parquet')
 WHERE URL LIKE '%google%' AND SearchPhrase != '' GROUP BY SearchPhrase …
 </code></p>
 <p style="margin-top: 0.3em;">示例：S3 上的 Parquet，两者均启用文件系统缓存：<b><span style="color: red;">0.8</span> 秒</b> → <b><span style="color: green;">0.16</span> 秒。</b></p>
-<p style="margin-top: 0.3em;">— 文件和对象存储中的 Wide <b>MergeTree</b> 数据分片，以及 <b>Parquet</b>。</p>
+<p style="margin-top: 0.3em;">— 文件和对象存储中的 Wide <b>MergeTree</b> 数据片段，以及 <b>Parquet</b>。</p>
 <!-- 演示（服务器，96 核，当时平均负载约 170；每个查询：先进行 2 轮（关闭、开启）预热，再交错进行 5 轮
      use_columns_cache = 0 / 1；显示最小值；use_query_condition_cache = 0，use_query_cache = 0；脚本 /home/ubuntu/rel2610/cc/bench.sh）：
 
@@ -930,7 +930,7 @@ count() WHERE URL LIKE '%google%' 0.634 -> 1.035（不使用缓存时，字符�
 使用缓存时内存占用低得多（URL LIKE 查询从 2.89 GiB -> 137 MiB）。值得报告为性能问题。
 
 服务器设置：columns_cache_size（未设置时：columns_cache_size_to_ram_ratio = 0.1），columns_cache_policy SLRU。
-仅适用于具有 UUID 的数据库（Atomic、Replicated）中的表；仅限 wide 数据分片。
+仅适用于具有 UUID 的数据库（Atomic、Replicated）中的表；仅限 wide 数据片段。
 
 -->
 <p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者： Alexey Milovidov.</p>
@@ -1129,7 +1129,7 @@ storage_configuration:
             endpoint: https://s3.eu-west-1.amazonaws.com/bucket/data/
             <b style="color: green;">enable_hard_links</b>: 1
 </code></p>
-<p style="margin-top: 0.3em;">— mutation 后的数据分片引用旧分片中未变化的文件。
+<p style="margin-top: 0.3em;">— mutation 后的数据片段引用旧数据片段中未变化的文件。
 <br/>— 默认关闭：旧版服务器无法读取包含硬链接的磁盘。</p>
 <!-- 历史（已核对）：plain_rewritable 在 24.4 出现；89f28f3c18f（2024-04-24）“明确禁止 plain 上的 ALTER 和 mutation”；
 81a7862ed42（2024-05-16，Julia Kartseva）“允许 plain_rewritable 的某些 ALTER TABLE 命令”——仅 MODIFY/RESET SETTING 和注释。
@@ -1145,8 +1145,8 @@ storage_configuration:
 CREATE TABLE t_pr_links (id UInt64, status String, payload String) ENGINE = MergeTree ORDER BY id SETTINGS disk = 'pr_links';
 INSERT INTO t_pr_links SELECT number, 'new', repeat('x', 100) FROM numbers(1000000);
 ALTER TABLE t_pr_links UPDATE status = 'done' WHERE id % 2 = 0 SETTINGS mutations_sync = 2;   -- done 500000 / new 500000
-ALTER TABLE t_pr_links ADD COLUMN flag UInt8; ALTER TABLE t_pr_links DROP COLUMN payload SETTINGS mutations_sync = 2;   -- 数据分片 all_1_1_0_3
-对已执行 mutation 的数据分片运行 cat <disk>/__meta/<dir>/prefix.path：
+ALTER TABLE t_pr_links ADD COLUMN flag UInt8; ALTER TABLE t_pr_links DROP COLUMN payload SETTINGS mutations_sync = 2;   -- 数据片段 all_1_1_0_3
+对已执行 mutation 的数据片段运行 cat <disk>/__meta/<dir>/prefix.path：
   store/3a7/3a77281f-.../all_1_1_0_3/
   文件数：15
   id.bin      ogaterbtbiwfsoddccenkwnhnpoownta/id.bin   4004915     <- 另一个目录的 blob（共享）
@@ -1167,7 +1167,7 @@ blob 还是共享 blob，这一点对 S3 很重要。未针对真实 S3 测试�
 <br/>— 仅需少量全盘列举即可获取所有目录的文件；
 <br/>— 按路径加锁：耗时较长的 <b>DROP TABLE</b> 不再阻塞
 <br/>　同一磁盘上的所有插入与合并；
-<br/>— 删除数据分片时使用一次批量删除，无需复制。</p>
+<br/>— 删除数据片段时使用一次批量删除，无需复制。</p>
 <!-- 数据来自 PR #121412：ATTACH DATABASE datasets ... SETTINGS disk = disk(type = 's3_plain_rewritable', endpoint = 'https://data.clickhouse.com/public-datasets/db/',
      no_sign_request = true, readonly = true), lazy_load_tables = true; SELECT * FROM datasets.census2012_rdns LIMIT 100;
      “已加载 36401 个目录的元数据”——修改前 116 秒，修改后 37 秒（501234 个对象；修改前 S3ListObjects 36468，S3GetObject 45644）。
