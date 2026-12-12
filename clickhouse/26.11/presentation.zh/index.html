@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <title>ClickHouse：26.11 版本发布会</title>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:image" content="https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/preview.jpg">
+    <meta property="og:title" content="ClickHouse：26.11 版本发布会">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/preview.jpg">
+    <link rel="stylesheet" href="https://presentations.clickhouse.com/shower/themes/clickhouse/styles/styles.css">
+
+    <style>
+        code { display: block; white-space: pre; background-color: #EEE; }
+        p.cloud { text-align: center; line-height: 1.6; font-size: 12pt; }
+        p.cloud span { color: gray; padding: 0 20px 0 20px; white-space: nowrap; }
+        .hilite { background: rgba(255, 255, 255, 80%); padding: 5px; }
+        .slide table tr:not(:last-of-type)>* { background: none; }
+        .zoomable { cursor: zoom-in; }
+        .zoomable.zoomed { position: fixed; left: 0; top: 0; width: 100% !important; height: 100%; object-fit: contain; background: #000; z-index: 50; cursor: zoom-out; }
+    </style>
+</head>
+<body class="shower list">
+    <header class="caption">
+        <h1>ClickHouse：26.11 版本发布会</h1>
+        <p>作者：Alexey Milovidov，2026-11-24。</p>
+    </header>
+    <section class="slide" id="cover" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/back1.jpg); background-size: cover;">
+        <h1 style="margin-top: 15px; line-height: 110%; font-size: 56pt; color: white; -webkit-text-stroke: 1.5px black; paint-order: stroke fill; text-align: center;">ClickHouse 26.11 版本</h1>
+    </section>
+
+<section class="slide">
+<h2>ClickHouse 26.11 版本</h2>
+<p>1.（50 分钟）ClickHouse 26.11 的新变化。</p>
+<p>2.（10 分钟）问答。</p>
+</section>
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/back2.jpg); background-size: cover;">
+<h2><span class="hilite">感恩节版本 26.11</span></h2>
+<p><span class="hilite">&mdash; 95 项新功能 🥧</span></p>
+<p><span class="hilite">&mdash; 364 项性能优化 🌽</span></p>
+<p><span class="hilite">&mdash; 932 项修复 🧣</span></p>
+</section>
+<!-- 功能计数 = 40 项新功能 + 54 项实验性功能 + 1 项含新功能的向后不兼容变更
+     （clickhouse-local 在不同运行之间保留 ~/.local/share/clickhouse-local 中的数据，#116042；其他 47 条向后不兼容变更
+     均为移除、限制、安全加固、重命名或默认值切换）。
+     性能 = 364 条性能改进；错误修复 = 932 条 Bug Fix。
+     于 2026-11-24 根据 master 分支 CHANGELOG.md 中的“ClickHouse release 26.11, 2026-11-24”章节统计
+     ——发布会开始前若 Changelog 有变动，请重新统计。 -->
+<!--
+
+小功能：
+
+数组组合数学函数
+JSONRemove, JSONExtractLeafValues
+新的地理信息函数：length*、polygonMinimumRotatedRectangleCartesian、exteriorRing* 等
+Parquet 中的 GEOMETRY 与 GEOGRAPHY
+CLI 中的 Vim 模式
+FirstApplicable 压缩编解码器
+针对任意 profile event 的配额
+JSON 中的 SHARED 路径
+Prometheus 的 /federate 端点
+SHUFFLE
+声明式函数签名
+
+性能：
+
+更快的自适应聚合器——同时展示 ClickBench 页面（含 QPS）
+更快的 GROUP BY
+Parquet、Iceberg 等的列缓存，参考 https://github.com/ClickHouse/ClickBench/pull/2914
+Parquet、Iceberg 的 TopK、PREWHERE、查询条件缓存（多项改进）
+更快的 ORC 格式及漏洞修复
+更快的 JOIN（DPSub 算法等）：在版本基准测试上展示
+更快的窗口函数
+plain_rewritable 磁盘上的快照
+……能否指出其他重要优化项？
+
+有趣功能：
+
+Vortex
+INSERT RETURNING
+PUT 上传
+
+安全：
+
+文件系统隔离
+还有哪些与安全相关的变更——如隐藏指针、ASLR 等？
+system.connections
+
+数据湖：
+
+Iceberg 中对 Variant 的支持
+Iceberg 优化：摘自 https://pastila.nl/?cafebabe/b49935a7f1b270aea3605c15033ee804.claude.jsonl#0u0HD2Eo5QoS9EyHQTYMpw==
+ClickBench 上的 Iceberg
+
+附加内容：
+
+Loom
+JSONBench 回归 https://clickhouse.com/blog/jsonbench-is-back-clickhouse-still-leads
+FAA 故障分析 https://clickhouse.com/blog/faa-outage-clickhouse-format-png
+ClickHouse Observability 发布
+ClickHouse Security 发布
+Langfuse 中 AI Gateway 发布
+Postgres 正式可用（GA）发布
+可观测性 UI https://clickhouse.com/blog/observability-ui-is-dead-whats-next
+
+线下交流会
+
+塞浦路斯
+re:Invent
+...
+
+阅读角：
+
+认识 GroeneAI
+Loom
+可观测性 UI 已死
+Agent 分析基准测试
+新版基于代价的 JOIN 优化器
+...
+
+-->
+<!-- 上述清单之外的幻灯片（用于回答其中的开放问题及补充内容，可按需删减）：
+     小功能：“用 SQL 求解旅行商问题”（数组组合数学函数的演示）。
+     性能，“其他重要优化项”：“更快的 DISTINCT”（并行 DISTINCT、基数分区的 count(DISTINCT)）；“还有 350 多项改进”（列表）。
+       JOIN 部分共三页：DPsub 优化器、其他 JOIN 改进、版本基准测试截图。
+     有趣功能：Vortex 的 ClickBench 截图。
+     安全，“其他安全相关变更”：“随处隐藏内存地址”和“更多安全加固”。
+     附加内容：各项发布各占一页；FAA 故障为文字页加动画。 -->
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/back3.jpg); background-size: cover;">
+<h2 style="color: black; -webkit-text-stroke: 1.5px white; paint-order: stroke fill;">小巧实用的功能</h2>
+</section>
+
+<section class="slide">
+<h2>排列与组合</h2>
+
+<p style="margin-top: -0.3em;">新增三个数组函数：</p>
+
+<p><code style="font-size: 11.5pt; line-height: 1.3;">SELECT <b style="color: green;">arrayPermutations</b>(['a', 'b', 'c']);
+<span style="color: gray;">-- [['a','b','c'],['a','c','b'],['b','a','c'],['b','c','a'],['c','a','b'],['c','b','a']]</span>
+
+SELECT <b style="color: green;">arrayPartialPermutations</b>(['gold', 'silver', 'bronze'], 2);
+<span style="color: gray;">-- [['gold','silver'],['gold','bronze'],['silver','gold'],['silver','bronze'], ...]</span>
+
+SELECT <b style="color: green;">arrayCombinations</b>(['🍕', '🍔', '🌮', '🍣'], 2);
+<span style="color: gray;">-- [['🍕','🍔'],['🍕','🌮'],['🍕','🍣'],['🍔','🌮'],['🍔','🍣'],['🌮','🍣']]</span>
+</code></p>
+
+<p style="margin-top: 0.3em;">&mdash; 按位置枚举：相同元素会产生重复结果。
+<br/>&mdash; 结果大小受 <b>function_range_max_elements_in_block</b> 限制。</p>
+
+<!-- 演示：
+
+SELECT arrayPermutations(['a','b','c']);                     -- [['a','b','c'],['a','c','b'],['b','a','c'],['b','c','a'],['c','a','b'],['c','b','a']]
+SELECT arrayPartialPermutations([1,2,3], 2);                 -- [[1,2],[1,3],[2,1],[2,3],[3,1],[3,2]]
+SELECT arrayPartialPermutations(['gold','silver','bronze'], 2);
+  -- [['gold','silver'],['gold','bronze'],['silver','gold'],['silver','bronze'],['bronze','gold'],['bronze','silver']]
+SELECT arrayCombinations(['a','b','c','d'], 2);              -- [['a','b'],['a','c'],['a','d'],['b','c'],['b','d'],['c','d']]
+SELECT arrayCombinations([1,1,2], 2);                        -- [[1,1],[1,2],[1,2]]  (by positions, not by values)
+SELECT length(arrayPermutations(range(8)));                  -- 40320
+SELECT length(arrayCombinations(range(49), 6));              -- 13983816 (the lottery), 0.4 sec.
+k = 0 时返回 [[]]。每个生成的数组会按其长度加 1 计入 function_range_max_elements_in_block（默认 5 亿）。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Michael Artemov。</p>
+</section>
+
+<section class="slide">
+<h2>用 SQL 求解旅行商问题</h2>
+
+<p><code style="font-size: 11pt; line-height: 1.3;">WITH [('Amsterdam', 4.90, 52.37), ('Berlin', 13.40, 52.52), ('Paris', 2.35, 48.86),
+      ('Madrid', -3.70, 40.42), ('Rome', 12.50, 41.90), ('Vienna', 16.37, 48.21),
+      ('Prague', 14.42, 50.09), ('Lisbon', -9.14, 38.72), ('London', -0.13, 51.51)] AS cities
+SELECT arrayMap(c -> c.1, route) AS path,
+       round(arraySum(arrayMap((a, b) -> geoDistance(a.2, a.3, b.2, b.3),
+           route, arrayRotateLeft(route, 1))) / 1000) AS km
+FROM (SELECT arrayJoin(<b style="color: green;">arrayPermutations</b>(cities)) AS route)
+WHERE route[1].1 = 'Amsterdam'
+ORDER BY km LIMIT 1;
+
+<span style="color: gray;">path: ['Amsterdam','Berlin','Prague','Vienna','Rome','Madrid','Lisbon','Paris','London']
+km:   5904</span>
+</code></p>
+
+<p style="margin-top: 0.3em;">9 座城市，362&thinsp;880 条路线：<b>0.2 秒。</b></p>
+
+<!-- 演示：幻灯片中的原始查询（FORMAT Vertical）。在 26.11.1.2934 上测试：测试机耗时 0.203 秒。
+路线是闭合的（arrayRotateLeft 将每座城市与下一座城市配对，并将最后一座与第一座配对）。
+WHERE 固定了起点城市，因此每个环路按方向仅列出一次。 -->
+</section>
+
+<section class="slide">
+<h2>面向字符串格式 JSON 的函数</h2>
+
+<p style="margin-top: -0.3em;"><b>JSONRemove</b> (<b>JSON_REMOVE</b>)——按 JSONPath 移除成员：</p>
+
+<p style="margin-top: -0.5em;"><code style="font-size: 12pt; line-height: 1.3;">SELECT <b style="color: green;">JSONRemove</b>('{"user":"alice","password":"qwerty","tags":["a","b","c"]}',
+                  '$.password', '$.tags[0]');
+
+<span style="color: gray;">-- {"user":"alice","tags":["b","c"]}</span>
+</code></p>
+
+<p><b>JSONExtractLeafValues</b>——提取全部标量值，适用于文本索引：</p>
+
+<p style="margin-top: -0.5em;"><code style="font-size: 12pt; line-height: 1.3;">SELECT <b style="color: green;">JSONExtractLeafValues</b>(
+    '{"level":"error","msg":"disk full","ctx":{"host":"db-7","codes":[28,5]}}');
+
+<span style="color: gray;">-- ['error','disk full','db-7','28','5']</span>
+
+CREATE TABLE logs (ts DateTime, body String,
+    INDEX idx <b style="color: green;">JSONExtractLeafValues(body)</b> TYPE text(tokenizer = 'splitByNonAlpha'))
+</code></p>
+
+<!-- 演示：
+
+SELECT JSONRemove('{"user":"alice","password":"qwerty","tags":["a","b","c"]}', '$.password', '$.tags[0]');   -- {"user":"alice","tags":["b","c"]}
+SELECT JSON_REMOVE('{"a":{"b":1,"c":2},"d":[1,2,3]}', '$.a.b', '$.d[1]');                                     -- {"a":{"c":2},"d":[1,3]}
+SELECT JSONRemove('{"a":1}', '$.x');                                                                          -- {"a":1}  （路径不存在时不移除任何内容）
+SELECT JSONExtractLeafValues('{"level":"error","msg":"disk full","ctx":{"host":"db-7","codes":[28,5]}}');     -- ['error','disk full','db-7','28','5']
+SELECT JSONExtractLeafPathsAndValues('{"level":"error","msg":"disk full","ctx":{"host":"db-7","codes":[28,5]}}');
+  -- [('level','error'),('msg','disk full'),('ctx.host','db-7'),('ctx.codes[0]','28'),('ctx.codes[1]','5')]
+SELECT JSONExtractLeafValues('{"level":"error","secret":{"token":"abc"},"ctx":{"host":"db-7"}}', '^secret');  -- ['error','db-7']  (skip_regex)
+第三个参数指定数组处理方式：'elements'（默认）、'string'、'skip'。
+
+CREATE TABLE logs_raw (ts DateTime, body String, INDEX idx JSONExtractLeafValues(body) TYPE text(tokenizer = 'splitByNonAlpha')) ENGINE = MergeTree ORDER BY ts;
+INSERT INTO logs_raw SELECT now() - number, format('{{"level":"{}","msg":"request {} done","ctx":{{"host":"db-{}","user":"u{}"}}}}',
+    ['info','warn','error'][number % 3 + 1], number, number % 100, number % 1000) FROM numbers(1000000);
+SELECT count() FROM logs_raw WHERE hasAnyTokens(JSONExtractLeafValues(body), 'u777');     -- 1000
+EXPLAIN indexes = 1 ...  ->  ReadFromTextIndexCount (Trivial count from text index (idx, token = "u777"))
+对于 JSON 数据类型的列，对应函数为 JSONAllValues。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Minh Vu, Rohit。</p>
+</section>
+
+<section class="slide">
+<h2>新增地理信息函数</h2>
+
+<p style="margin-top: -0.3em;">线段长度计算：平面、球面以及 WGS84 椭球面。</p>
+
+<p><code style="font-size: 12pt; line-height: 1.3;">WITH [(4.9041, 52.3676), (2.3522, 48.8566), (-0.1276, 51.5072)]::LineString AS route
+SELECT <b style="color: green;">lengthSpheroid</b>(route) / 1000;   <span style="color: gray;">-- 774 km: Amsterdam &rarr; Paris &rarr; London</span>
+</code></p>
+
+<p style="line-height: 1.5;">&mdash; <b>lengthCartesian</b> (<b>ST_Length</b>), <b>lengthSpherical</b>, <b>lengthSpheroid</b>;
+<br/>&mdash; <b>exteriorRing</b>, <b>interiorRingN</b>, <b>pointN</b>
+<br/>&emsp; (<b>ST_ExteriorRing</b>, <b>ST_InteriorRingN</b>, <b>ST_PointN</b>);
+<br/>&mdash; <b>polygonMinimumRotatedRectangleCartesian</b>——
+<br/>&emsp; 包含几何图形的最小旋转外接矩形。</p>
+
+<p>此外：支持将 Point、LineString、Polygon 通过 <b>CAST</b> 转换为对应的 Multi- 类型。</p>
+
+<!-- 演示：
+
+WITH [(4.9041, 52.3676), (2.3522, 48.8566), (-0.1276, 51.5072)]::LineString AS route
+SELECT lengthCartesian(route), lengthSpherical(route), round(lengthSpheroid(route) / 1000) AS km;
+  -- 7.9701783891060245   0.1213924431316363（弧度）   774
+SELECT lengthSpheroid([(4.9041, 52.3676), (2.3522, 48.8566)]::LineString) / 1000, geoDistance(4.9041, 52.3676, 2.3522, 48.8566) / 1000;
+  -- 430.2432（椭球面测地线，Karney 算法）   430.3155（大圆距离）
+WITH [[(0,0),(10,0),(10,10),(0,10),(0,0)],[(2,2),(4,2),(4,4),(2,4),(2,2)]]::Polygon AS p
+SELECT exteriorRing(p), interiorRingN(p, 1), pointN(exteriorRing(p)::LineString, 2);
+  -- [(0,0),(10,0),(10,10),(0,10),(0,0)]   [(2,2),(4,2),(4,4),(2,4),(2,2)]   (10,0)
+SELECT polygonMinimumRotatedRectangleCartesian([[(0,0),(2,1),(4,4),(1,3),(0,0)]]::Polygon);
+  -- [[(-0.69,0.46),(2.38,5.08),(4,4),(0.92,-0.62),(-0.69,0.46)]]  （类似于 PostGIS 中的 ST_OrientedEnvelope；基于凸包的旋转卡壳算法）
+SELECT readWKT('LINESTRING (0 0, 3 4, 3 10)') AS g, toTypeName(g), lengthCartesian(g), ST_Length(g);   -- Geometry 11 11
+坐标格式为 (经度, 纬度)。Polygon 没有“长度”概念：请改用 perimeter* 系列函数。
+转换为 Multi- 类型：#127140 (Groene AI)：“CAST 现可将 Point、LineString 和 Polygon 转换为 MultiPoint、MultiLineString 和 MultiPolygon”（Improvement）。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Pulkit Chauhan。</p>
+</section>
+
+<section class="slide">
+<h2 style="font-size: 30pt;">Parquet 中的 GEOMETRY 与 GEOGRAPHY</h2>
+
+<p style="margin-top: -0.3em;">Parquet 格式的新增逻辑类型，支持读取与写入：</p>
+
+<p><code style="font-size: 12pt; line-height: 1.3;">INSERT INTO FUNCTION file('places.parquet')
+SELECT name, loc FROM places   <span style="color: gray;">-- loc Point</span>
+SETTINGS <b style="color: green;">output_format_parquet_geometry_logical_type</b> = 1;
+
+SELECT count() FROM file('places.parquet')
+WHERE pointInPolygon(loc, [(10., 10.), (11., 10.), (11., 11.), (10., 11.)]);
+<span style="color: gray;">-- 76 of 77 row groups are skipped by the bounding boxes</span>
+</code></p>
+
+<p style="margin-top: 0.3em; line-height: 1.5;">&mdash; 读取为 ClickHouse 地理类型：<b>Point</b>、<b>Polygon</b>、&hellip;、<b>Geometry</b>；
+<br/>&mdash; <b>GeospatialStatistics</b>（边界框）用于裁剪行组；
+<br/>&mdash; 同样支持读取 GeoParquet 1.1 原生（GeoArrow）编码。</p>
+
+<!-- 演示：
+
+INSERT INTO FUNCTION file('cities_geo.parquet') SELECT 'p' || number AS name, (number / 1e6 * 360 - 180, sin(number) * 80)::Point AS loc
+FROM numbers(10000000) SETTINGS output_format_parquet_geometry_logical_type = 1, engine_file_truncate_on_insert = 1, output_format_parquet_row_group_size = 100000;
+SELECT num_row_groups, columns[2].logical_type, row_groups[1].columns[2].geospatial_statistics FROM file('cities_geo.parquet', ParquetMetadata);
+  -- 77   Geometry(crs=)   (-180,-132.90588,-79.99999999878669,79.99999997572104,NULL,NULL,NULL,NULL,[1])
+SELECT count() FROM file('cities_geo.parquet') WHERE pointInPolygon(loc, [(10., 10.), (11., 10.), (11., 11.), (10., 11.)]);   -- 7
+  -- query_log: read_rows 130818, ProfileEvents ParquetPrunedRowGroups = 76, ParquetReadRowGroups = 1, 322 ms
+未启用该设置时，地理列仍按以往方式以 WKB BYTE_ARRAY 形式写入并附带 GeoParquet `geo` 元数据；启用后，
+该列的逻辑类型为 Geometry，且文件携带 GeospatialStatistics 而非 min/max。
+该设置默认关闭，因为不识别此逻辑类型的读取器（如 20 版之前的 Arrow C++ / pyarrow）无法打开此类文件。
+GEOGRAPHY 会读入相同的类型；不表示 CRS 和边插值方式。
+GeoParquet 1.1 原生编码：#129121。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Alexey Milovidov。</p>
+</section>
+
+<section class="slide">
+<h2>客户端中的 Vim 模式</h2>
+
+<p><code style="font-size: 16pt; line-height: 1.4;">$ clickhouse-client <b style="color: green;">--vim</b>
+</code></p>
+
+<p style="margin-top: 0.5em;">&mdash; 默认进入插入模式；按 <b>Esc</b> 切换到普通模式；
+<br/>&mdash; 光标移动：<b>h j k l w b e 0 $ f t % gg G</b> &hellip;
+<br/>&mdash; 操作符 <b>d</b>、<b>c</b> 可配合次数与文本对象：<b>d2w</b>、<b>ciw</b>、<b>dd</b>、&hellip;
+<br/>&mdash; 按 <b>Enter</b> 换行；按 <b>Ctrl+J</b> 执行查询；
+<br/>&mdash; 按 <b>v</b> 在 <b>$EDITOR</b> 中打开查询。</p>
+
+<!-- 演示：clickhouse-client --vim（同样适用于 clickhouse-local）
+输入：SELECT 123 AS x  Esc  bbb  cw456  Esc  Ctrl+J    -> 456
+      XSELECT 7  Esc  0  x   -> SELECT 7;    SELECT 1  Esc  A  " + 41"   -> SELECT 1 + 41;    "SELECT 5 5 AS y"  Esc 0 w dw   -> SELECT 5 AS y
+在 26.11.1.2934 上通过伪终端验证：x、A、dw、cw 均可按预期编辑当前行。
+摘自 PR (#111218) 新增文档：“输入默认处于插入模式；Esc 切换到普通模式，支持移动命令 (h, j, k, l, w, b, e, 0, $, f, t, %, gg, G, ...)、
+带次数和文本对象的操作符 (d, c) (iw, aw, ...) …… 在 vim 模式下，插入模式按 Enter 会插入新行，普通模式按 Enter 会移至下一行；
+按 Ctrl + j 提交查询。在普通模式下，按 v 可在编辑器中打开当前查询（嵌入式客户端中不可用）。
+历史记录搜索快捷键 (Ctrl + r, Ctrl + s, Ctrl + t, Alt + r) 以及 Alt + # 在普通模式下同样有效。”
+基于 ClickHouse 的 replxx 分支实现。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Isak Ellmer。</p>
+</section>
+
+<section class="slide">
+<h2 style="font-size: 30pt;">根据数据类型选择编解码器</h2>
+
+<p style="margin-top: -0.3em;"><b>FirstApplicable</b> 会选用第一个适用于该列类型的编解码器：</p>
+
+<p style="margin-top: -0.5em;"><code style="font-size: 12pt; line-height: 1.3;">CREATE TABLE t (id UInt64, x Float32, s String)
+ENGINE = MergeTree ORDER BY id
+SETTINGS default_compression_codec = '<b style="color: green;">FirstApplicable(PCO, ZSTD(3))</b>';
+
+<span style="color: gray;">-- id, x: PCO;  s: ZSTD(3);  the sizes of strings: PCO</span>
+</code></p>
+
+<p style="margin-top: 0.3em;">备选方案中可包含 <b>Multiple</b> 编解码器：
+<br/>&emsp; <b>FirstApplicable(Multiple(T64, ZSTD(3)), ZSTD(3))</b>。</p>
+
+<p style="margin-top: 0.3em;">示例：ClickBench <b>hits</b> 表，包含 77 个数值列和 28 个 String 列：</p>
+<p style="margin-top: -0.5em;">&mdash; <b>EventTime</b>：<b>ZSTD(3)：<span style="color: red;">254</span> MiB。</b> &nbsp; <b>PCO：<span style="color: green;">120</span> MiB。</b>
+<br/>&mdash; 全部数值列：<b><span style="color: red;">3.87</span> GiB</b> &rarr; <b><span style="color: green;">3.27</span> GiB</b>；字符串列仍使用 ZSTD(3)。</p>
+
+<!-- 演示（服务器，26.11.1.2934；两份 ClickBench hits 表副本，1 亿行，105 列，ORDER BY (CounterID, EventDate, UserID, EventTime, WatchID)）：
+
+SET enable_pco_codec = 1;   -- PCO 仍受该设置控制（默认禁用）；而使用 ALP（现已 GA）或 T64 时无需额外设置
+CREATE TABLE hits_zstd (...) ENGINE = MergeTree ORDER BY (...) SETTINGS default_compression_codec = 'ZSTD(3)';
+CREATE TABLE hits_fa   (...) ENGINE = MergeTree ORDER BY (...) SETTINGS default_compression_codec = 'FirstApplicable(PCO, ZSTD(3))';
+INSERT INTO hits_zstd SELECT * FROM hits;  INSERT INTO hits_fa SELECT * FROM hits;
+SELECT if(type LIKE '%String%', 'strings', 'numbers') AS kind, count() / 2 AS columns, formatReadableSize(sumIf(data_compressed_bytes, table = 'hits_zstd')),
+       formatReadableSize(sumIf(data_compressed_bytes, table = 'hits_fa')) FROM system.columns WHERE table IN ('hits_zstd', 'hits_fa') GROUP BY kind WITH TOTALS;
+  numbers   77 columns   3.87 GiB -> 3.27 GiB  (x1.18)
+  strings   28 columns   4.90 GiB -> 4.91 GiB  （两者均使用 ZSTD(3)；字符串长度本身为数值，走 PCO）
+  total    105 columns   8.77 GiB -> 8.18 GiB  (x1.07)
+各列详情 (ZSTD(3) -> PCO)：EventTime 254.41 -> 120.49 MiB, LocalEventTime 254.49 -> 120.69, ClientEventTime 255.84 -> 123.55（2.1 倍；DateTime，未排序）；
+  Sex 15.29 -> 9.63 MiB, RefererRegionID 31.64 -> 21.63, FetchTiming 24.70 -> 16.91, ResponseStartTiming 54.59 -> 39.90, UserID 158.73 -> 135.82,
+  WatchID 763.31 -> 739.72（随机 64 位 ID，1.03 倍）；略差：RefererHash 298.11 -> 303.75, FUniqID 163.76 -> 167.83, WindowClientWidth 46.28 -> 48.70。
+代价在于写入速度：在（繁忙的）测试机上，INSERT 1 亿行使用 ZSTD(3) 耗时 3 分 38 秒，使用 PCO 约耗时 10.5 分钟。
+该幻灯片初版曾使用一个小型示例（100 万个顺序 ID：LZ4 3.82 MiB，PCO 7.69 KiB）：
+CREATE TABLE fa3 (id UInt64, x Float32, s String) ENGINE = MergeTree ORDER BY id SETTINGS default_compression_codec = 'FirstApplicable(PCO, ZSTD(3))';
+INSERT INTO fa3 SELECT number, number / 7, toString(number) FROM numbers(1000000);   -- id 7.69 KiB, x 109.07 KiB, s 623.18 KiB
+CREATE TABLE fa (..., ts DateTime CODEC(FirstApplicable(PCO, ZSTD(3))), name String CODEC(FirstApplicable(PCO, ZSTD(3))), tags Array(String) CODEC(...))   -- 接受
+CREATE TABLE fa2 (id UInt64 CODEC(FirstApplicable(Multiple(Delta, ZSTD(3)), ZSTD(3))), s String CODEC(FirstApplicable(Multiple(T64, ZSTD(3)), LZ4)))      -- 接受
+摘自 MergeTree 设置 default_compression_codec 的说明：“其备选编解码器中至少须有一项适用于任意数据类型，
+且其中不允许包含有损编解码器。”
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Alexey Milovidov。</p>
+</section>
+
+<section class="slide">
+<h2>针对任意 Profile Event 的配额</h2>
+
+<p style="margin-top: -0.3em;">按名称限制 <b>system.events</b> 中 1800 多个计数器中的任意一项：</p>
+
+<p><code style="font-size: 12pt; line-height: 1.3;">CREATE QUOTA network_egress FOR INTERVAL 1 day
+    MAX <b style="color: green;">S3GetObject</b> = 100000, <b style="color: green;">NetworkSendBytes</b> = '100G' TO user1;
+
+CREATE QUOTA scan_budget FOR INTERVAL 1 hour
+    MAX <b style="color: green;">SelectedMarks</b> = 2000, <b style="color: green;">OSCPUVirtualTimeMicroseconds</b> = '10M' TO analyst;
+
+<span style="color: gray;">-- Quota for user `analyst` for 3600s has been exceeded:
+-- SelectedMarks = 2445/2000. (QUOTA_EXCEEDED)</span>
+</code></p>
+
+<p style="margin-top: 0.3em;">&mdash; 可用于 SQL 以及 <b>users.yaml</b> 配置文件；
+<br/>&mdash; 用量查看：<b>system.quota_usage</b> 中的 <b>profile_events</b>、<b>max_profile_events</b>。</p>
+
+<!-- 演示：
+
+CREATE USER analyst IDENTIFIED WITH no_password;
+CREATE TABLE events (x UInt64) ENGINE = MergeTree ORDER BY x;  INSERT INTO events SELECT number FROM numbers(10000000);
+GRANT SELECT ON default.events TO analyst;  GRANT SELECT ON system.quota_usage TO analyst;
+CREATE QUOTA scan_budget FOR INTERVAL 1 hour MAX SelectedMarks = 2000, OSCPUVirtualTimeMicroseconds = '10M' TO analyst;
+SHOW CREATE QUOTA scan_budget;   -- CREATE QUOTA scan_budget FOR INTERVAL 1 hour MAX OSCPUVirtualTimeMicroseconds = 10000000, SelectedMarks = 2000 TO analyst
+clickhouse client --user analyst -q "SELECT count() FROM events WHERE NOT ignore(x)"     -- 成功（1223 个标记）
+clickhouse client --user analyst -q "SELECT profile_events, max_profile_events FROM system.quota_usage"
+  -- {'OSCPUVirtualTimeMicroseconds':219340,'SelectedMarks':1223}   {'OSCPUVirtualTimeMicroseconds':10000000,'SelectedMarks':2000}
+clickhouse client --user analyst -q "SELECT count() FROM events WHERE NOT ignore(x)"     -- 成功：用量变为 2445，将在下一条查询时检查
+clickhouse client --user analyst -q "SELECT count() FROM events WHERE NOT ignore(x)"
+  -- Code: 201. Quota for user `analyst` for 3600s has been exceeded: SelectedMarks = 2445/2000. Interval will end at ... Name of quota template: `scan_budget`. (QUOTA_EXCEEDED)
+幻灯片上的第一个示例来自 Changelog 条目 (#117004)。
+SELECT count() FROM system.events SETTINGS system_events_show_zero_values = 1;   -- 在 26.11.1.2934 上为 1878
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Alexey Milovidov。</p>
+</section>
+
+<section class="slide">
+<h2>JSON 中的 SHARED 类型化路径</h2>
+
+<p style="margin-top: -0.3em;">类型化路径查询很快，但每条路径对应一组独立文件。
+<br/>一旦数量达到数百个，数据片段就会包含过多文件：</p>
+
+<p><code style="font-size: 14pt; line-height: 1.3;">CREATE TABLE t (data JSON(
+    <b style="color: green;">SHARED</b> user_id UInt32,
+    <b style="color: green;">SHARED</b> status String,
+    ...))
+</code></p>
+
+<p style="margin-top: 0.3em;">&mdash; 共享路径一起保存在固定数量的文件中；
+<br/>&mdash; 读取单条路径时仍只解码该路径。</p>
+
+<p>示例：200 个类型化路径：<b>每个数据片段 <span style="color: red;">431</span> 个文件</b> &rarr; <b><span style="color: green;">37</span> 个文件</b>。</p>
+
+<!-- 演示（服务器，26.11.1.2934）：
+
+CREATE TABLE j_typed  (id UInt64, data JSON(k0 UInt32, k1 UInt32, ..., k199 UInt32)) ENGINE = MergeTree ORDER BY id SETTINGS min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0;
+CREATE TABLE j_shared (id UInt64, data JSON(SHARED k0 UInt32, ..., SHARED k199 UInt32)) ENGINE = MergeTree ORDER BY id SETTINGS min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0;
+INSERT INTO ... SELECT number, toJSONString(mapFromArrays(arrayMap(i -> 'k' || toString(i), range(200)), arrayMap(i -> number * i % 1000, range(200)))) FROM numbers(1000000);
+OPTIMIZE TABLE ... FINAL;
+ls <part> | wc -l:   j_typed 431 个文件 (data.k0.bin, data.k0.cmrk2, ...),   j_shared 37 个文件 (data.object_shared_data.0.data.bin, ...paths_marks..., ...structure...)
+磁盘占用：j_typed 34.12 MiB，j_shared 53.61 MiB（偏随机的 UInt32 值；共享格式会将一个粒度内的所有路径一起压缩）。
+SELECT sum(data.k77)：两者均为 0.002..0.003 秒（热运行）；ReadCompressedBytes：268 KB（typed）对比 829 KB（shared）；FileOpen 为 1 对比 3。
+MergeTree 设置 object_typed_shared_data_serialization_version = 'v1'：“对每个粒度按路径顺序存储每条 SHARED 路径的数据，
+并在 marks 流中记录每条路径数据的起始位置，从而在读取部分路径时仅解码这些路径”。
+收益在于每个数据片段的文件数和对象存储请求数减少，而非扫描速度。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Pavel Kruglov。</p>
+</section>
+
+<section class="slide">
+<h2>Prometheus 联邦抓取</h2>
+
+<p style="margin-top: -0.3em;">Prometheus 服务器可通过标准的 <b>/federate</b> 端点
+<br/>从 <b>TimeSeries</b> 表抓取指标序列 🧪：</p>
+
+<p style="margin-top: -0.5em;"><code style="font-size: 11pt; line-height: 1.25;">$ curl 'http://clickhouse:9363<b style="color: green;">/federate</b>?match[]=node_load1'
+
+<span style="color: gray;"># TYPE node_load1 untyped
+node_load1{instance="db-1:9100",job="node"} 0.316 1795485442726
+node_load1{instance="db-2:9100",job="node"} 0.416 1795485442726
+node_load1{instance="db-3:9100",job="node"} 0.516 1795485442726</span>
+</code></p>
+
+<p style="margin-top: -0.5em;"><code style="font-size: 11pt; line-height: 1.25;"><span style="color: gray;">$ cat prometheus.yml</span>
+
+scrape_configs:
+  - job_name: clickhouse
+    honor_labels: true
+    metrics_path: <b style="color: green;">/federate</b>
+    params: { 'match[]': ['{job="node"}'] }
+    static_configs: [{ targets: ['clickhouse:9363'] }]
+</code></p>
+
+<!-- 演示（测试服务器上的 config.d/prometheus.xml；等价 YAML 配置）：
+
+prometheus:
+    port: 9263
+    handlers:
+        w:   { url: /write, handler: { type: write, table: default.prom } }
+        api: { url_prefix: /prometheus, handler: { type: api_v1, table: default.prom } }
+        fed: { url: /federate, handler: { type: query, table: default.prom } }
+需配置 Profile 设置：allow_experimental_time_series_table = 1, enable_time_series_aggregate_functions = 1（均为 PrivatePreview 级别）。
+CREATE TABLE prom ENGINE = TimeSeries;
+数据：手工构造的 Prometheus remote-write 请求（protobuf + snappy），包含 3 个实例的 node_cpu_seconds_total、node_load1、up -> POST /write -> 204。
+curl 'http://127.0.0.1:9263/federate?match[]=node_load1'
+  # TYPE node_load1 untyped
+  node_load1{instance="db-1:9100",job="node"} 0.316 1795485442726
+  node_load1{instance="db-2:9100",job="node"} 0.41600000000000004 1795485442726
+  node_load1{instance="db-3:9100",job="node"} 0.516 1795485442726
+curl -g 'http://127.0.0.1:9263/federate?match[]={job="node",__name__=~"up|node_cpu.*"}'    -- 9 个序列，按 # TYPE 行分组
+curl 'http://127.0.0.1:9263/prometheus/api/v1/federate?match[]=up'                          -- 同样由合并后的 api_v1 处理器提供服务
+返回每个匹配序列最近 5 分钟内的最新样本；跳过过期序列；未传 match[] 时返回空响应（与 Prometheus 一致）。
+该 PR 将输出与 Prometheus 3.5.0 进行了对比：单指标族查询的响应字节级完全一致。
+幻灯片上的 prometheus.yml 为标准 Prometheus federation 配置，此处未实际运行（测试机上未部署 Prometheus 服务器）。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Valery Petrov。</p>
+</section>
+
+<section class="slide">
+<h2>SHUFFLE 🧪</h2>
+
+<p style="margin-top: -0.3em;">可替代 <b>ORDER BY</b> 的子句：按均匀随机顺序返回行。</p>
+
+<p><code style="font-size: 14pt; line-height: 1.3;">SET allow_experimental_shuffle_query = 1;
+
+SELECT * FROM hits <b style="color: green;">SHUFFLE</b>;
+SELECT * FROM hits <b style="color: green;">SHUFFLE LIMIT 10</b>;  <span style="color: gray;">-- a uniform random sample</span>
+</code></p>
+
+<p style="margin-top: 0.3em;">&mdash; 时间复杂度从 O(n log n) 降至 O(n)；并行执行；支持分布式查询；
+<br/>&mdash; 配合 <b>LIMIT</b> 使用时：每个线程内执行蓄水池抽样，完全无需排序；
+<br/>&mdash; <b>ORDER BY rand()</b> 现已采用相同方式执行。</p>
+
+<p>示例：对 3 亿个数字执行 <b>ORDER BY rand()</b>：
+<br/><b>26.10：<span style="color: red;">18.8</span> 秒。</b> &nbsp; <b>26.11：<span style="color: green;">0.94</span> 秒。</b></p>
+
+<!-- 演示（服务器，26.11.1.2934 对比 26.10.11.12，max_threads = 16，三次运行）：
+
+SELECT number FROM numbers_mt(300000000) ORDER BY rand() SETTINGS max_bytes_before_external_sort = 0, max_bytes_ratio_before_external_sort = 0 FORMAT Null
+  26.10: 18.76 sec      26.11: 1.02 / 0.94 sec      26.11 with query_plan_use_shuffle_for_order_by_rand = 0: 18.4 sec
+  EXPLAIN on 26.11:  Shuffle (Shuffle for ORDER BY rand())  /  Shuffle key: rand() ASC
+  注意：仅当禁用外部排序（shuffle 不会溢写到磁盘）或存在 LIMIT 时，才会改写完整的 ORDER BY rand()：
+  在默认的 max_bytes_ratio_before_external_sort = 0.5 且无 LIMIT 时，查询仍会进行排序（18.5 秒）。幻灯片中的数据是在
+  禁用外部排序下测得的。ORDER BY rand() 无需启用实验性设置。
+SELECT number FROM numbers_mt(300000000) SHUFFLE SETTINGS allow_experimental_shuffle_query = 1 FORMAT Null      -- 0.57 sec
+SELECT number FROM numbers_mt(1000000000) SHUFFLE LIMIT 5                                                        -- 0.019 sec
+SELECT number FROM numbers_mt(1000000000) ORDER BY rand() LIMIT 5                                                -- 在两个版本上均为 0.09 秒（top-N 排序）
+EXPLAIN PIPELINE SELECT x FROM events SHUFFLE LIMIT 5:
+  MergingShuffledTransform 35 → 1  /  ReservoirSampleTransform × 35  /  MergeTreeSelect × 35     （外加其他列的延迟物化）
+设置：allow_experimental_shuffle_query（默认 0），query_plan_use_shuffle_for_order_by_rand（默认 1）。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：kaguya sama, koz9va。</p>
+</section>
+
+<section class="slide">
+<h2>声明式函数签名 🧪</h2>
+
+<p style="margin-top: -0.3em;"><code style="font-size: 10.5pt; line-height: 1.3;">SELECT name, <b style="color: green;">signature</b> FROM system.functions;
+
+<span style="color: gray;">substring          (StringOrFixedString | Enum, NativeNumber, [NativeNumber]) -> String
+if                 (MaybeNullable(UInt8) | Nothing, T1, T2) -> leastSupertypeOrVariant(T1, T2)
+arrayMap           (Function((Any, ...), R : Any), Array, ...) -> Array(R)
+toStartOfInterval  (DateOrDateTime, const Interval, [const DateOrDateTime], [const String])
+                   -> DateOrDateTime
+geoDistance        (A : Number, B : Number, C : Number, D : Number)
+                   -> selectIf(anyFloat64(A, B, C, D), Float64, Float32)</span>
+</code></p>
+
+<p style="margin-top: 0.3em;">&mdash; 一套由类型匹配器与类型函数构成的小型语言；
+<br/>&mdash; 统一检查参数并推断返回类型，
+<br/>&emsp; 无需在每个函数中手写代码；
+<br/>&mdash; 1525 个函数中已有 1380 个配备签名。</p>
+
+<p style="margin-top: 0.3em;">2018 年提出 (<a href="https://github.com/ClickHouse/ClickHouse/pull/3775">#3775</a>)——2026 年实现。</p>
+
+<!-- 演示：
+
+SELECT name, signature FROM system.functions WHERE name IN ('substring', 'if', 'arrayMap', 'toStartOfInterval', 'geoDistance', 'plus', 'concat', 'dictGet') FORMAT Vertical;
+  plus: (Any, Any) -> Any          concat: ([Any], ...) -> String        dictGet: (const String, const String | Tuple, Any) -> Any
+SELECT countIf(signature != ''), count() FROM system.functions WHERE alias_to = '' AND NOT is_aggregate;   -- 1380  1525
+摘自 PR (#104948，“Declarative function signatures, continuation of #3775”)：#3775 为作者本人于 2018 年提交的提案。
+“目前已完成转换的函数中仅约 30% 真正由 DSL 主导；其余仅为装饰性说明”——对于其余函数（如含类型提升的算术函数等），
+签名仅作文档展示，实际仍执行旧的 getReturnTypeImpl。
+语法：匹配器（UInt、Number、Array(T)、MaybeNullable(T)、Function((args), R)、`T : Any` 捕获）、类型函数（leastSupertype 等）、
+可变参数位置（...）、可选位置 [T]、`const` 参数以及使用 | 的多选分支。
+该 PR 基于 2018 年的设计，共包含 191 个名为“Function signatures: round N — ...”的小提交。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Alexey Milovidov。</p>
+</section>
+
+<!-- SECTION:SMALL-END -->
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/back4.jpg); background-size: cover;">
+<h2 style="line-height: 1.2; margin-left: -1em; color: yellow; white-space: nowrap;">性能改进</h2>
+</section>
+
+<section class="slide">
+<h2 style="font-size: 30pt;">多不同键场景下更快的 GROUP BY</h2>
+
+<p style="margin-top: -0.3em;"><b>自适应聚合器</b>在 26.8 版本引入：高频键保留
+<br/>在每线程小型哈希表中，低频键路由到各分区。</p>
+
+<p>在 26.11 中速度大幅提升，内存占用更少：</p>
+
+<p><code style="font-size: 12pt; line-height: 1.3;">SELECT WatchID, ClientIP, count(), sum(IsRefresh), avg(ResolutionWidth)
+FROM hits GROUP BY WatchID, ClientIP ORDER BY count() DESC LIMIT 10;
+</code></p>
+
+<p style="margin-top: 0.3em;"><b>26.10：<span style="color: red;">0.47</span> 秒，<span style="color: red;">4.9</span> GB。</b> &nbsp; <b>26.11：<span style="color: green;">0.24</span> 秒，<span style="color: green;">1.9</span> GB。</b></p>
+
+<p style="margin-top: 0.3em;">当需要溢写到磁盘时（限制为 500 MB）：
+<br/><b>26.10：<span style="color: red;">3.69</span> 秒。</b> &nbsp; <b>26.11：<span style="color: green;">0.73</span> 秒。</b></p>
+
+<!-- 演示（同一台机器上的两个服务器实例，26.10.11.12 与 26.11.1.2934，使用同一份单数据片段的 ClickBench hits 表（1 亿行），
+     均绑定到相同的 32 个核心，max_threads = 32，交替运行三次取最小值；机器为共享环境且负载较高，需在空闲机器上复测）：
+
+全部 43 条 ClickBench 查询，热运行：总计从 4.92 秒降至 3.32 秒，几何平均提速 1.31 倍。
+Q32  GROUP BY WatchID, ClientIP ... ORDER BY c DESC LIMIT 10     26.10: 0.472 s, 4896 MiB    26.11: 0.236 s, 1920 MiB
+Q16  GROUP BY UserID, SearchPhrase ORDER BY COUNT(*) DESC LIMIT 10   0.278 s, 2709 MiB   ->   0.110 s, 1261 MiB
+Q18  GROUP BY UserID, minute(EventTime), SearchPhrase                0.424 s, 4679 MiB   ->   0.189 s, 1712 MiB
+Q15  GROUP BY UserID                                                 0.076 s,  642 MiB   ->   0.044 s,  436 MiB
+Q33  GROUP BY URL                                                    0.524 s, 6877 MiB   ->   0.402 s, 5350 MiB
+Q35  GROUP BY ClientIP, ClientIP - 1, ...                            0.065 s,  618 MiB   ->   0.036 s,  359 MiB
+
+使用 SETTINGS max_bytes_before_external_group_by = '500M', max_bytes_ratio_before_external_group_by = 0：
+Q32   26.10: 3.69 s（其余轮次 10–11 秒）, 2444 MiB    26.11: 0.73 s, 594 MiB
+Q16   26.10: 2.53 s, 980 MiB                          26.11: 0.31 s, 559 MiB
+Q33 (GROUP BY URL)   1.81 s, 3054 MiB   ->   1.74 s, 661 MiB
+
+数据来自 PR (#123531, c8a.16xlarge, 64 threads)：13 条 ClickBench 聚合查询，64 线程下几何平均提速 1.62 倍，16 线程下提速 1.47 倍，最高可达 2.9 倍；
+500 MiB 限制下发生溢写时，较上一版自适应聚合器几何平均提速 6.2 倍。
+26.11 中的后续改进：更小的暂存记录 (#128495, #131003)，通过单元格索引而非两级转换进行合并 (#129565, #131527, #131549)，
+合并线程间共享 top-K 裁剪 (#130281)，Nullable 键 (#131551)，降低 192 线程下的开销 (#131902, #131904, #131905, #131956)。
+算法说明摘自 26.8 Changelog (#111459)：“每个线程先在各自的哈希表中聚合，达到 adaptive_aggregator_freeze_threshold 个键后冻结该表，
+使高频键得以继续在可驻留缓存的小型哈希表中无协调地更新，而低频键则按哈希路由到各桶的积压队列中，并在桶并行合并阶段仅聚合一次”。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Nihal Z. Miaji。</p>
+</section>
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/cb_hot.png) center / contain no-repeat; background-color: #04293a;">
+<a href="https://benchmark.clickhouse.com/#metric=hot&amp;history=clickhouse/c6a.metal.json" target="_blank" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%;"></a>
+</section>
+<!-- ClickBench，c6a.metal 上 `clickhouse` 条目的历史趋势视图，热运行（Hot Run），深色主题，截图于 2026-11-24。
+     https://benchmark.clickhouse.com/#metric=hot&history=clickhouse/c6a.metal.json
+     柱状图表示相对于历史最佳结果的相对耗时。摘自 ClickBench 仓库结果文件（c6a.metal 上 43 条查询热运行总耗时）：
+     2026-10-21：4.10 秒；2026-11-23：2.30 秒（1.78 倍）。c8g.metal-48xl：2.68 秒 -> 1.63 秒。c6a.4xlarge：16.0 秒 -> 10.1 秒。
+     该条目每天都会安装来自 master 的最新构建版本。 -->
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/cb_qps.png) center / contain no-repeat; background-color: #04293a;">
+<a href="https://benchmark.clickhouse.com/#metric=qps&amp;history=clickhouse/c6a.metal.json" target="_blank" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%;"></a>
+</section>
+<!-- ClickBench，同一历史趋势视图，并发 QPS（越高越好），截图于 2026-11-24。
+     https://benchmark.clickhouse.com/#metric=qps&history=clickhouse/c6a.metal.json
+     摘自结果文件（concurrent_qps, c6a.metal）：2026-07：7.5；2026-10-21：20.5；2026-11-23：29.0。c8g.metal-48xl：38.5 -> 44.5。
+     并发测试自 2026-05-11 起开始运行。 -->
+
+<section class="slide">
+<h2>更快的 GROUP BY</h2>
+
+<p style="margin-top: -0.3em;">&mdash; 键中包含<b>数值列 + 单个 String 列</b>：采用新哈希表，
+<br/>&emsp; 将短字符串直接保存在键内部。</p>
+
+<p style="margin-top: -0.5em;"><code style="font-size: 12pt; line-height: 1.3;">SELECT UserID, minute(EventTime) AS m, SearchPhrase, count() FROM hits
+GROUP BY UserID, m, SearchPhrase ORDER BY count() DESC LIMIT 10;
+</code></p>
+<p style="margin-top: 0.3em;"><b>26.10：<span style="color: red;">0.42</span> 秒，<span style="color: red;">4.7</span> GB。</b> &nbsp; <b>26.11：<span style="color: green;">0.19</span> 秒，<span style="color: green;">1.7</span> GB。</b></p>
+
+<p>&mdash; <b>ORDER BY count() LIMIT n</b>：仅合并有望进入前列的分组——
+<br/>&emsp; 同样适用于 <b>sum</b>、<b>min</b>、<b>max</b>、<b>uniqExact</b>。
+<br/>&mdash; 带 GROUP BY 的 <b>count(DISTINCT)</b>：状态可并行合并。
+<br/>&mdash; <b>Nullable</b> 键、单个 <b>LowCardinality</b> 键：最高提速 2.5 倍。</p>
+
+<!-- 演示（测试环境与上一页相同：hits 表，26.10.11.12 对比 26.11.1.2934，32 线程，3 次取最小值）：
+
+Q18  SELECT UserID, extract(minute FROM EventTime) AS m, SearchPhrase, COUNT(*) FROM hits GROUP BY UserID, m, SearchPhrase ORDER BY COUNT(*) DESC LIMIT 10
+     26.10: 0.424 s, 4679 MiB     26.11: 0.189 s, 1712 MiB
+     (#129180，设置 enable_fixed_and_packed_string_keys_in_aggregation：“将最长 11 字节的字符串直接保存在键内；
+      当定长键可放入 4 字节时支持最长 15 字节的字符串，对键仅计算一次哈希，并将含空字符串的键存储为窄定长键”。
+      该查询同样受益于上一页中自适应聚合器的改进。)
+Q8   SELECT RegionID, COUNT(DISTINCT UserID) AS u FROM hits GROUP BY RegionID ORDER BY u DESC LIMIT 10        0.169 s -> 0.117 s
+Q9   同上，增加 sum, count, avg                                                                             0.185 s -> 0.121 s
+     (#117153 并行合并 uniqExact 状态：“在多核机器上 ClickBench Q8/Q9 热运行提速约 3 倍”)
+Q10  SELECT MobilePhoneModel, COUNT(DISTINCT UserID) ... GROUP BY MobilePhoneModel                          0.080 s -> 0.032 s
+Q13  SELECT SearchPhrase, COUNT(DISTINCT UserID) ... GROUP BY SearchPhrase                                  0.177 s -> 0.110 s
+针对 GROUP BY ... ORDER BY aggregate LIMIT n 的阈值算法：#116101，设置 query_plan_aggregation_bucket_top_k；结果保持精确。
+Nullable 键：#126098（“典型键集耗时减少 12–26%，且在分组基数较少时最高可达 2.5 倍速”）。
+带 count 的 LowCardinality 键：#128149（“最高提速 2.5 倍”）。未在本地实测。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Nihal Z. Miaji, Alexey Milovidov, Groene AI。</p>
+</section>
+
+<section class="slide">
+<h2>更快的 DISTINCT</h2>
+
+<p style="margin-top: -0.3em;">最终的 <b>DISTINCT</b> 阶段现可在多个线程上并行执行：</p>
+
+<p><code style="font-size: 14pt; line-height: 1.3;">SELECT DISTINCT UserID, SearchPhrase FROM hits;
+</code></p>
+<p style="margin-top: 0.3em;"><b>26.10：<span style="color: red;">7.30</span> 秒。</b> &nbsp; <b>26.11：<span style="color: green;">0.51</span> 秒。</b></p>
+
+<p><b>count(DISTINCT)</b> 与 <b>uniqExact</b> 采用基数分区（radix partitioning）：</p>
+
+<p><code style="font-size: 14pt; line-height: 1.3;">SELECT count(DISTINCT UserID) FROM hits;
+</code></p>
+<p style="margin-top: 0.3em;"><b>26.10：<span style="color: red;">0.089</span> 秒，<span style="color: red;">1051</span> MB。</b> &nbsp; <b>26.11：<span style="color: green;">0.028</span> 秒，<span style="color: green;">264</span> MB。</b></p>
+
+<!-- 演示（相同环境：hits 表，26.10.11.12 对比 26.11.1.2934，32 线程，3 次取最小值，FORMAT Null）：
+
+SELECT DISTINCT UserID, SearchPhrase FROM hits        26.10: 7.303 s     26.11: 0.507 s    (x14)
+SELECT DISTINCT WatchID FROM hits                     26.10: 4.284 s     26.11: 0.654 s    (x6.5)
+SELECT DISTINCT UserID FROM hits                      26.10: 0.929 s     26.11: 0.163 s    (x5.7)
+SELECT count() FROM (SELECT DISTINCT URL FROM hits)   26.10: 4.731 s     26.11: 0.886 s    (x5.3)
+  设置 allow_parallel_distinct（默认 1），#114550。“在未指定 ORDER BY 时，这可能会改变 DISTINCT 返回行的顺序，而该顺序本就未作定义。”
+Q4  SELECT COUNT(DISTINCT UserID) FROM hits           26.10: 0.089 s, 1051 MiB     26.11: 0.028 s, 264 MiB
+Q5  SELECT COUNT(DISTINCT SearchPhrase) FROM hits     26.10: 0.154 s,  973 MiB     26.11: 0.086 s, 318 MiB
+  设置 optimize_uniq_exact_radix_partitioning，#123552、#127252 (支持所有类型：#127280)。旧设置 count_distinct_optimization 现已废弃。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Alexey Milovidov, Raúl Marín。</p>
+</section>
+
+<section class="slide">
+<h2 style="font-size: 30pt;">Parquet 与数据湖的列缓存 🧪</h2>
+
+<p style="margin-top: -0.3em;">列缓存将反序列化后的列保留在内存中。
+<br/>在 26.10 中该特性支持 MergeTree，现已支持 <b>Parquet</b>：</p>
+
+<p>&mdash; 本地文件、<b>S3</b>、<b>Azure</b>；<b>Iceberg</b>、<b>Delta Lake</b>、<b>Paimon</b> 表；
+<br/>&mdash; 缓存的列以零拷贝方式共享；</p>
+
+<p><code style="font-size: 14pt; line-height: 1.3;">SET <b style="color: green;">use_columns_cache</b> = 1;
+</code></p>
+
+<p style="margin-top: 0.3em;">示例：ClickBench，43 条查询热运行，c6a.metal：</p>
+<p style="margin-top: -0.5em;"><b>Parquet：<span style="color: red;">4.46</span> &rarr; <span style="color: green;">3.07</span> 秒。</b> &nbsp; <b>S3 上的 Parquet：<span style="color: red;">8.86</span> &rarr; <span style="color: green;">5.27</span> 秒。</b>
+<br/><span style="color: gray;">对比之下，MergeTree：2.74 &rarr; 2.29 秒。</span></p>
+
+<!-- 数据来自 https://github.com/ClickHouse/ClickBench/pull/2914 (“Experiment: enable the columns cache by default in the ClickHouse entries”)，
+     对比 PR 分支上 2026-11-15 的结果文件与 main 上同日期文件；43 条查询热运行总耗时（第 2、3 轮取最小值）：
+                                         c6a.metal        c8g.metal-48xl     c6a.4xlarge       比率几何平均值 (c6a.metal)
+       clickhouse (MergeTree)            2.74 -> 2.29     2.08 -> 1.55       10.78 -> 10.43    x1.12
+       clickhouse-parquet                4.46 -> 3.07     3.38 -> 2.21       15.98 -> 14.68    x1.32
+       clickhouse-parquet-partitioned    4.64 -> 3.18     3.40 -> 2.22       16.09 -> 14.39    x1.30
+       clickhouse-datalake (S3)          8.86 -> 5.27     5.70 -> 3.17       18.82 -> 17.03    x1.37
+       clickhouse-datalake-partitioned   7.15 -> 4.97     4.43 -> 3.32       17.58 -> 14.82    x1.31
+     在该 PR 中，Parquet 与数据湖条目也从 clickhouse-local 切换为 clickhouse-server（File(Parquet) 表 / S3 表），
+     因为内存缓存无法在 clickhouse-local 的多次运行之间复用——因此基线本身也包含该差异。
+     缓存大小默认为 RAM 的 10%（columns_cache_size_to_ram_ratio）。
+     本地验证（基于 ClickBench hits.parquet 的 File(Parquet) 表，26.11.1.2934，32 线程，负载较高的机器）：
+       43 条查询热运行：关闭缓存为 6.86 秒，开启 use_columns_cache = 1 后为 4.59 秒。
+       Q22 0.337 -> 0.088 s, Q28 1.141 -> 0.290 s, Q30 0.329 -> 0.065 s, Q33 1.071 -> 0.188 s, Q35 0.481 -> 0.037 s;
+       低开销查询（Q1、Q7、Q10）在本次运行中未见提速。
+     摘自 Changelog：“在 ClickBench 上缓存命中的扫描最高提速 10 倍，填充缓存的运行提速 1.8 倍”；同时支持 Projection 读取与
+     MergeTree 的紧凑数据片段；涉及全部查询列的条件会下推至 PREWHERE（“最高提速 5 倍”）。 -->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Alexey Milovidov, Raúl Marín。</p>
+</section>
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/cb_columns_cache.png) center / contain no-repeat; background-color: #04293a;">
+<a href="https://pastila.nl/?005fb6bd/040ce28eaff58bc4ab48b2ff046fe9bd.html.gz#system=-&amp;type=-&amp;machine=+ae-&amp;cluster_size=-&amp;opensource=-&amp;hardware=-&amp;tuned=-&amp;storage=+ru&amp;category=-&amp;metric=hot&amp;best=no&amp;queries=-" target="_blank" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%;"></a>
+</section>
+<!-- ClickBench，“Comparison with the previous results”（与此前结果的对比），来自 https://github.com/ClickHouse/ClickBench/pull/2914 （默认启用列缓存），
+     存储类型为 Parquet，机型 c7a.metal-48xl，Hot Run，深色主题，截图于 2026-11-24。该页面为 HTML 粘贴内容：pastila 在渲染前会请求确认。
+     https://pastila.nl/?005fb6bd/040ce28eaff58bc4ab48b2ff046fe9bd.html.gz#system=-&type=-&machine=+ae-&cluster_size=-&opensource=-&hardware=-&tuned=-&storage=+ru&category=-&metric=hot&best=no&queries=-
+     “(new)” = 该 PR 中 2026-11-24 启用 use_columns_cache 的结果；“(old)” = main 分支 2026-11-23 未启用该缓存的结果。
+     根据结果文件，c7a.metal-48xl 上 43 条查询的热运行耗时总和与并发 QPS：
+       ClickHouse (Parquet, single):       4.14 s -> 2.33 s,   24.8 -> 34.5 QPS      （图表中的相对耗时：x1.60 -> x1.05）
+       ClickHouse (Parquet, partitioned):  4.02 s -> 2.37 s,   23.5 -> 34.2 QPS      (x1.55 -> x1.08)
+     同一条 PR 评论还附带了包含最新结果的完整基准测试页面：https://pastila.nl/?005fb6bd/21a59909f72294921dbe61dfeb1d7196.html.gz
+     在 c7a.metal-48xl 上所有 Parquet 参测项中（热运行）：ClickHouse x1.20 / x1.23，Opteryx x1.60，Hardcharger x2.30，Polars x2.39，
+     DataFusion x2.95，CedarDB x3.25，DuckDB x3.45，chDB x3.47。 -->
+
+<section class="slide">
+<h2 style="font-size: 30pt;">Parquet 与 Iceberg：更早筛选，更少读取</h2>
+
+<p style="margin-top: -0.3em;"><b>PREWHERE</b>：字典编码列按每个字典值仅筛选一次；
+<br/>各列就地完成筛选。</p>
+
+<p style="margin-top: -0.5em;"><code style="font-size: 12pt; line-height: 1.3;">SELECT count() FROM hits_parquet WHERE URL LIKE '%google%';
+</code></p>
+<p style="margin-top: 0.3em;"><b>26.10：<span style="color: red;">0.84</span> 秒。</b> &nbsp; <b>26.11：<span style="color: green;">0.21</span> 秒。</b></p>
+
+<p><b>Top-K</b>：也支持 String 键；所有线程共享同一阈值。</p>
+
+<p style="margin-top: -0.5em;"><code style="font-size: 12pt; line-height: 1.3;">SELECT Title FROM hits_parquet ORDER BY Title DESC LIMIT 10;
+</code></p>
+<p style="margin-top: 0.3em;"><b>26.10：<span style="color: red;">0.32</span> 秒。</b> &nbsp; <b>26.11：<span style="color: green;">0.12</span> 秒。</b> &nbsp; 226 个行组跳过了 207 个。</p>
+
+<p><b>查询条件缓存</b>：适用于 <b>s3</b>、<b>url</b>、<b>file</b>、<b>Iceberg</b>、<b>Delta Lake</b>。</p>
+
+<!-- 演示（两台服务器，26.10.11.12 对比 26.11.1.2934，基于 14 GB ClickBench 文件（226 个行组）创建表 `hits` ENGINE = File(Parquet, 'hits.parquet')，
+     同 ClickBench 的 clickhouse-parquet/create.sql；页缓存已预热，32 线程，取 3 次最小值；机器共享且负载较高——需重测）：
+
+全部 43 条 ClickBench 查询：26.10：11.84 s    26.11：6.86 s    （比值几何平均 x1.59）
+Q20  SELECT COUNT(*) FROM hits WHERE URL LIKE '%google%'                0.837 s -> 0.213 s
+Q22  SELECT SearchPhrase, MIN(URL), MIN(Title), COUNT(*), COUNT(DISTINCT UserID) ... WHERE Title LIKE '%Google%' AND URL NOT LIKE '%.google.%' ...   1.040 -> 0.337
+Q27  SELECT CounterID, AVG(length(URL)), COUNT(*) ... WHERE URL <> ''   0.621 s -> 0.230 s
+Q1   SELECT COUNT(*) FROM hits WHERE AdvEngineID <> 0                   0.051 s -> 0.012 s
+Q10  SELECT MobilePhoneModel, COUNT(DISTINCT UserID) ... WHERE MobilePhoneModel <> ''   0.111 s -> 0.032 s
+Q11  MobilePhone 同理                                                   0.117 s -> 0.032 s
+SELECT Title FROM hits ORDER BY Title DESC LIMIT 10                     0.323 s -> 0.123 s    （file() 函数：0.297 -> 0.153；4 线程：0.313 -> 0.136）
+  26.11 上的 query_log：read_rows 6.83M / 100M，ProfileEvents ParquetTopKSkippedRowGroups = 207（共 226 个）
+SELECT WatchID, URL FROM hits ORDER BY WatchID LIMIT 10                 0.027 s -> 0.013 s
+SELECT URL, EventTime FROM hits ORDER BY EventTime DESC LIMIT 10        0.025 s -> 0.016 s
+
+相关变更（Performance Improvement 条目）：PREWHERE 每个字典值仅筛选一次 #124131、#126397；PREWHERE 后读取提速 1.4 倍 #124186；就地筛选 #129188；
+字典索引不再重新编号 #128342；离散行读取 #128287、#131935；低基数字符串最高提速约 10 倍 #130986；多条件 PREWHERE #128582。
+Top-K：按 min/max 筛选 String 键 #124560；所有排序流共享同一阈值；基于字典跳过 #128290；惰性列并行读取 #129443；
+从列缓存读取 #131143；将 INT64 读取为 DateTime 时利用统计信息 #124863。
+查询条件缓存：数据湖表上的 ORDER BY ... LIMIT #124808；S3 与 AzureBlobStorage #124813；URL 引擎及 file、s3、icebergS3 表函数 #124874。
+元数据：仅读取请求列并在查询间共享（clickhouse-local 中 count() 提速 2.4 倍）#124364；无偏移量索引时预取
+（20 ms 延迟下提速 2.4 倍）#126368；复用文件尾 #129389；预取下一个文件的文件尾 #128607。
+开发者：Groene AI（大部分 PREWHERE 与 top-K 改动）、Alexey Milovidov、Murphy、Konstantin Vedernikov。 -->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Groene AI, Alexey Milovidov, Murphy, Konstantin Vedernikov。</p>
+</section>
+
+<section class="slide">
+<h2>原生 ORC 读取器与写入器</h2>
+
+<p style="margin-top: -0.3em;">用自研实现替代 Apache ORC C++ 库，
+<br/>正如此前对 Parquet 和 Arrow 所做的那样。</p>
+
+<p>示例：ClickBench <b>hits</b> 2,000 万行，105 列，2 GB：</p>
+
+<p style="margin-top: -0.5em;">&mdash; 全表扫描：<b><span style="color: red;">23.2</span> 秒</b> &rarr; <b><span style="color: green;">11.9</span> 秒</b>；
+<br/>&mdash; 4 个数值列：<b><span style="color: red;">0.68</span> 秒</b> &rarr; <b><span style="color: green;">0.33</span> 秒</b>；
+<br/>&mdash; 3 个 String 列：<b><span style="color: red;">3.81</span> 秒</b> &rarr; <b><span style="color: green;">2.87</span> 秒</b>。</p>
+
+<p><b>安全性</b>：原库在处理畸形文件时存在漏洞。
+<br/>新读取器经过模糊测试与安全加固 &mdash;
+<br/>并已向后移植到 26.3、26.8、26.9、26.10。</p>
+
+<!-- 演示（clickhouse-local，taskset 绑定 32 核，max_threads 32，运行 3 次，展示后两次；文件由 ClickHouse 写出：
+     INSERT INTO FUNCTION file('hits20m.orc') SELECT * FROM hits WHERE CounterID < 3000000 LIMIT 20000000   -- 2.03 GB）：
+
+                                                                                         26.9.23.15 (Apache ORC)    26.11.1.2934（原生）
+SELECT count() FROM file('hits20m.orc') WHERE NOT ignore(*)                              23.6 / 23.2 s              11.87 / 11.87 s
+SELECT sum(length(URL)), sum(length(Title)), sum(length(Referer)) FROM file(...)         3.805 / 3.806 s            2.869 / 2.872 s
+SELECT sum(UserID), sum(WatchID), sum(CounterID), avg(ResolutionWidth) FROM file(...)    0.682 / 0.683 s            0.335 / 0.334 s
+SELECT count() FROM file(...) WHERE URL LIKE '%google%'                                  1.452 / 1.451 s            1.129 / 1.145 s
+SELECT RegionID, uniq(UserID) FROM file(...) GROUP BY RegionID ORDER BY 2 DESC LIMIT 10  0.428 / 0.431 s            0.253 / 0.252 s
+基准版本 26.9.23.15 为向后移植前的构建：26.10.11.12 已包含原生读取器（耗时完全一致）。
+#127690 的向后移植：#129797 (26.3)、#129779 (26.8)、#129781 (26.9)、#129782 (26.10)。
+26.10.11.12 与 26.11 写出的文件双方读取结果完全一致（已通过 sum(cityHash64(*)) 校验）。
+摘自 PR：“读取速度提升 1.4–2.3 倍，写入速度提升约 25%”；“在随机损坏文件上运行读取器 400 次：无崩溃或
+逻辑错误”；元数据通过手写的轻量级 Protocol Buffers 实现解析，因此构建 ORC 不再需要 protoc；
+编解码器：none、zlib、snappy、LZ4、zstd（读取还支持 LZO）。加固后续 PR：#129345（Raúl Marín）。同时修复：2059-09-18 之后的 Date 值。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Alexey Milovidov, Raúl Marín。</p>
+</section>
+
+
+<section class="slide">
+<h2>全新的 JOIN 顺序优化器</h2>
+
+<p style="margin-top: -0.3em;"><b>DPsub</b>：遍历所有连接树的穷举式动态规划算法，
+<br/>现已默认启用。<b>冲突检测器</b>使其还能重排
+<br/><b>LEFT</b>、<b>RIGHT</b>、<b>FULL</b>、<b>SEMI</b> 和 <b>ANTI</b> 连接 &mdash; 不再受阻隔。</p>
+
+<p><code style="font-size: 13pt; line-height: 1.3;">SELECT sum(big.v + mid.v) FROM big
+INNER JOIN mid ON big.k = mid.k
+LEFT SEMI JOIN tiny ON big.k = tiny.k;
+
+<span style="color: gray;">before:  (big &bowtie; mid) &#8905; tiny    504 million intermediate rows
+26.11:   mid &bowtie; (big &#8905; tiny)      1 million</span>
+</code></p>
+
+<p style="margin-top: 0.3em;">示例：<b>greedy：<span style="color: red;">0.26</span> 秒。</b> &nbsp; <b>DPsub：<span style="color: green;">0.008</span> 秒。</b></p>
+
+<p style="margin-top: 0.3em;">&mdash; 最多支持 10 张表；规模更大的查询回退到贪心算法。</p>
+
+<!-- 演示（服务器，26.11.1.2934；示例来自博客文章《支持非内连接重排的新型基于代价的连接优化器》）：
+
+CREATE TABLE big (k UInt32, v UInt32) ENGINE = MergeTree ORDER BY tuple();   INSERT INTO big SELECT number % 17857, number FROM numbers(3000000);
+CREATE TABLE mid (k UInt32, v UInt32) ENGINE = MergeTree ORDER BY tuple();   INSERT INTO mid SELECT number % 17857, number FROM numbers(3000000);
+CREATE TABLE tiny (k UInt32) ENGINE = MergeTree ORDER BY tuple();            INSERT INTO tiny SELECT number * 178 FROM numbers(100);
+SELECT count() FROM big INNER JOIN mid ON big.k = mid.k;     -- 504004056
+Q = SELECT sum(big.v + mid.v) FROM big INNER JOIN mid ON big.k = mid.k LEFT SEMI JOIN tiny ON big.k = tiny.k
+EXPLAIN Q (default):   Join inner (mid, Join left semi (big, tiny))
+EXPLAIN Q SETTINGS query_plan_optimize_join_order_algorithm = 'greedy', query_plan_optimize_join_order_conflict_detector = '':
+                       Join left semi (Join inner (big, mid), tiny)
+耗时，max_threads = 16，enable_join_runtime_filters = 0：  greedy 0.263..0.325 s    DPsub 0.008..0.009 s
+启用运行时过滤器（默认）时两者都很快：0.009 对比 0.007 s——运行时过滤器在此查询上已弥补了糟糕的连接顺序。
+设置：query_plan_optimize_join_order_algorithm = 'dpsub,greedy'，query_plan_optimize_join_order_conflict_detector = 'c'，
+query_plan_optimize_join_order_limit = 10（DPsub 本身最多可处理 12 张表）。
+注：#120110（2026-10-22 合并）及后续修复已向后移植到 26.10：26.10.11.12 已采用这些默认值，因此此处的“before”指
+通过设置选择的贪心算法，而非 26.10 二进制文件。
+冲突检测器遵循论文《On the Correct and Complete Enumeration of the Core Search Space》（SIGMOD 2013）。
+摘自博客：已在 90,000+ 棵连接树与 280 万条执行计划上验证；相比贪心算法：TPC-H Q2 -55%、TPC-DS Q73 -45%、TPC-H Q5 -44%。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Fisnik Kastrati。</p>
+</section>
+
+<section class="slide">
+<h2>更快的 JOIN</h2>
+
+<p style="margin-top: -0.3em;">&mdash; <b>基于代价选择归并连接</b>：对于按连接键排序的表，
+<br/>&emsp; 代价更低时优化器会选择归并连接。</p>
+
+<p style="margin-top: -0.5em;"><code style="font-size: 12pt; line-height: 1.3;">SELECT u.country, sum(o.amount) FROM orders AS o
+JOIN users AS u ON o.user_id = u.user_id GROUP BY u.country;
+</code></p>
+<p style="margin-top: 0.3em;"><b>哈希连接：0.44 秒，<span style="color: red;">2.6 GB</span>。</b> &nbsp; <b>26.11：0.52 秒，<span style="color: green;">136 MB</span>。</b></p>
+
+<p>&mdash; <b>hash</b> 与 <b>parallel_hash</b> 现已合二为一：
+<br/>&emsp; 根据右表的估算大小自动选择布局。
+<br/>&mdash; 短字符串保留在行存中：提速 1.4&ndash;2.4 倍。
+<br/>&mdash; String 键打包进 16 字节。
+<br/>&mdash; 为 <b>JOIN &hellip; LIMIT</b> 启用延迟物化。</p>
+
+<!-- 演示（服务器，26.11.1.2934，max_threads = 32，取 3 次最小值）：
+
+CREATE TABLE orders (user_id UInt64, order_id UInt64, amount UInt32) ENGINE = MergeTree ORDER BY user_id;
+CREATE TABLE users (user_id UInt64, name String, country LowCardinality(String)) ENGINE = MergeTree ORDER BY user_id;
+INSERT INTO orders SELECT intHash64(number) % 50000000, number, number % 1000 FROM numbers(200000000);
+INSERT INTO users SELECT number, 'user_' || toString(number), ['US','DE','FR','JP','BR'][number % 5 + 1] FROM numbers(50000000);
+Q = SELECT u.country, sum(o.amount) FROM orders AS o JOIN users AS u ON o.user_id = u.user_id GROUP BY u.country
+default:                                                   Algorithm: FullSortingMergeJoin, Sharding: [(user_id = user_id)]    0.516 s, 136 MiB
+SETTINGS query_plan_join_order_use_interesting_orders = 0: Algorithm: SpillingHashJoin(HashJoin)                               0.441 s, 2588 MiB
+（#128519、#132507；同时已向后移植到 26.10.x：26.10.11.12 也会选择归并连接，因此通过设置进行对比。）
+hash + parallel_hash：#115605（向后不兼容变更条目）：join_algorithm 默认值从 'direct,parallel_hash,hash,ie_join' 改为 'direct,hash,ie_join'；
+  布局根据 parallel_hash_join_threshold 与估算大小自动选择；设置项 hash_join_layout = auto | serial | parallel。
+字符串行存：#125979 “从大型右表输出多个此类列的连接可提速 1.4x 到 2.4x……内存增加约 9% 到 15%”
+  （平均取值长度不超过 15 字节，来自 `basic` 统计信息）。Tuple 列：#127273（最高提速 1.5x）。
+  本地尝试（2 亿行连接带有 4 个短 String 列的 2,000 万行表）未见差异（均为 0.19 s）——两张表均按连接键排序，
+  触发了归并连接；未进一步排查。幻灯片上的数字来自 Changelog。
+打包 String 键：#128972（“哈希表中每个键占 16 字节。长度不超过 15 字节的键直接原样存储；更长的键存储其 128 位 SipHash 值”）。
+JOIN 上 LIMIT 的延迟物化：#122682、#128218、#130913，设置项 query_plan_lazy_materialization_for_join。
+此外：ASOF JOIN 运行时过滤器（#113667）及用于裁剪 Iceberg 文件（#128145）；ie_join 不再呈平方级复杂度（#131335：3.6 s -> 0.1 s）；
+大型哈希连接不再默认使用 Robin Hood 哈希（#128012：最高提速 1.8x，内存用量更高）。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Fisnik Kastrati, Harikrishnan Prabakaran, Hechem Selmi, Nikolai Kochetov。</p>
+</section>
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/versions_joins.png) center / contain no-repeat; background-color: #04293a;">
+<a href="https://benchmark.clickhouse.com/versions/#version=+s|2023|6..25|6..31|6..36|68.7|664|6..54|6..02|6..1.4|6..12|52.4|51.3|5.06|5.56|5..36&amp;dataset=+ph|ps&amp;metric=hot&amp;queries=-" target="_blank" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%;"></a>
+</section>
+<!-- ClickHouse 版本基准测试（https://benchmark.clickhouse.com/versions/ ），数据集 tpch（SF 40）与 tpcds（SF 32），热运行，版本 25.8 .. 26.10 与 master，
+     c7a.4xlarge；深色主题，滚动至图表处；截图于 2026-11-24。
+     根据结果文件（热运行耗时总和）：TPC-DS 100 条查询：26.10：79.6 s -> master：49.1 s（49 条查询提速超过 1.2x，2 条变慢；
+     q91 4.82 -> 0.78，q76 2.71 -> 0.44，q41 4.71 -> 0.77，q99 14.3 -> 3.6）；TPC-H 22 条查询：11.2 s -> 9.6 s（q2 0.33 -> 0.18，q18 1.47 -> 0.86）；
+     Join Order Benchmark，113 条查询：9.15 s -> 8.98 s。此处的“master”为 2026-11-24 的 26.12.1.339；尚无 26.11 单独列。 -->
+
+<section class="slide">
+<h2>更快的窗口函数</h2>
+
+<p style="margin-top: -0.3em;">&mdash; 在滑动数据块上批量处理行：提速 <b>1.2&ndash;1.3 倍</b>。</p>
+
+<p>&mdash; 当窗口顺序与表的排序一致时，
+<br/>&emsp; 无需排序即可并行计算：</p>
+
+<p style="margin-top: -0.5em;"><code style="font-size: 12pt; line-height: 1.3;">SELECT sum(ResolutionWidth) OVER (PARTITION BY CounterID ORDER BY EventDate, UserID)
+FROM hits;   <span style="color: gray;">-- ORDER BY (CounterID, EventDate, UserID, ...)</span>
+</code></p>
+<p style="margin-top: 0.3em;"><b>26.10：<span style="color: red;">1.55</span> 秒，<span style="color: red;">1.8</span> GB。</b> &nbsp; <b>26.11：<span style="color: green;">0.41</span> 秒，<span style="color: green;">90</span> MB。</b></p>
+
+<p>&mdash; <b>row_number()</b> 流式输出行，不再缓存整个分区。
+<br/>&mdash; 多次使用的同一窗口函数只计算一次。</p>
+
+<!-- 演示（hits，26.10.11.12 对比 26.11.1.2934，32 线程，取 3 次最小值，FORMAT Null）：
+
+SELECT max(s) FROM (SELECT sum(ResolutionWidth) OVER (PARTITION BY CounterID ORDER BY EventDate, UserID) AS s FROM hits)       1.554 s, 1813 MiB -> 0.408 s, 90 MiB
+  （#131135：query_plan_reuse_storage_ordering_for_window_functions 再次默认启用；读取按主键 PARTITION BY 前缀切分为多个范围，每个范围由各自的窗口变换处理）
+  26.11 上的 EXPLAIN：ReadFromMergeTree，Read type: InOrder；Sorting 步骤的“Prefix sort description”等于结果排序描述（无需再排序）；
+    EXPLAIN PIPELINE：WindowTransform × 29 位于 FilterSortedStreamByRange / MergeTreeSelect(pool: ReadPoolInOrder) 之上——无排序变换。
+  26.10 上的 EXPLAIN PIPELINE：WindowTransform × 54 位于 MergeSortingTransform × 54 / PartialSortingTransform × 54 之上（全量排序）。
+SELECT sum(rn) FROM (SELECT row_number() OVER (PARTITION BY UserID ORDER BY EventTime) AS rn FROM hits)                       0.702 s -> 0.558 s   (x1.26)
+SELECT max(d) FROM (SELECT EventTime - lagInFrame(EventTime) OVER (PARTITION BY UserID ORDER BY EventTime ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS d FROM hits)   0.614 -> 0.499 (x1.23)
+SELECT count() FROM (SELECT rank() OVER (PARTITION BY RegionID ORDER BY ResolutionWidth) AS r FROM hits) WHERE r = 1           1.214 s -> 0.995 s   (x1.22)
+SELECT max(a) FROM (SELECT avg(ResolutionWidth) OVER (ORDER BY EventTime ROWS BETWEEN 100 PRECEDING AND CURRENT ROW) AS a FROM hits)   6.097 s -> 4.930 s (x1.24)
+SELECT max(s) FROM (SELECT sum(ResolutionWidth) OVER (PARTITION BY UserID ORDER BY EventTime ROWS BETWEEN 10 PRECEDING AND CURRENT ROW) AS s FROM hits)   0.706 -> 0.659 (x1.07)
+批量执行：#125749、#127389（Mikhail Artemenko）。row_number 流式执行：#120264（Ilya Yatsishin）。仅计算一次：#126209（Yakov Olkhovskiy）。
+参数准备：#128726；不需要时跳过对等组：#130139；聚合状态对齐至完整缓存行：#129432。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Mikhail Artemenko, Nikita Fomichev, Ilya Yatsishin, Yakov Olkhovskiy。</p>
+</section>
+
+<section class="slide">
+<h2 style="font-size: 30pt;">plain_rewritable 磁盘的元数据快照</h2>
+
+<p style="margin-top: -0.3em;"><b>plain_rewritable</b>：对象存储上的 MergeTree，支持单个写入节点
+<br/>与任意数量只读服务器 &mdash; 无需元数据服务。</p>
+
+<p>此前只读磁盘必须列举存储并读取每个目录的小对象。
+<br/>现在写入节点会发布一个紧凑的<b>快照</b>：</p>
+
+<p>&mdash; 读取节点在启动时加载单个对象，并按 ETag 刷新；
+<br/>&mdash; 默认启用：<b>metadata_snapshot_enabled</b>。</p>
+
+<p>示例：只读服务器附加包含 1,000 个数据片段的表：</p>
+<p style="margin-top: -0.5em;"><b>此前：<span style="color: red;">1012</span> 次 LIST + <span style="color: red;">1001</span> 次 GET 请求。</b> &nbsp; <b>26.11：<span style="color: green;">1</span> 次 HEAD + <span style="color: green;">1</span> 次 GET。</b></p>
+
+<!-- 演示（26.11.1.2934，以本地 MinIO 作为对象存储）：
+
+CREATE TABLE pr_w (p UInt16, k UInt64, a String, b String, c Float64, d DateTime, e UInt32, f String) ENGINE = MergeTree PARTITION BY p ORDER BY k
+SETTINGS disk = disk(name = 'pr_w_disk', type = s3_plain_rewritable, endpoint = 'http://127.0.0.1:19000/warehouse/pr2611/', access_key_id = '...', secret_access_key = '...'),
+         min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0;
+SYSTEM STOP MERGES pr_w;   向 500 个分区各执行两次 100000 行 INSERT -> 1000 个数据片段
+读取端：clickhouse local，ATTACH TABLE pr_r UUID '<the same uuid>' (...) ENGINE = MergeTree ... SETTINGS disk = disk(name = '...', readonly = 1,
+        metadata_snapshot_enabled = 1 / 0, type = s3_plain_rewritable, endpoint = <the same>);  SELECT count() FROM pr_r;  随后查看 system.events：
+  metadata_snapshot_enabled = 1:   S3ListObjects 2,     S3HeadObject 2,   S3GetObject 10002    1.38 秒
+  metadata_snapshot_enabled = 0:   S3ListObjects 1012,  S3HeadObject 0,   S3GetObject 11003    5.51 秒
+两种情况下约 10000 次 GET 请求都用于加载 1000 个数据片段本身（columns.txt、checksums、primary index 等），而非磁盘
+元数据；二者之差——1010 次 LIST 与 1001 次 GET 对比 1 次 HEAD 与 1 次 GET——即为磁盘初始化的开销。幻灯片上的数字正是这一差值。
+摘自 PR（#121431）：“plain_rewritable 磁盘初始化时会列举 __meta 目录、读取每个 prefix.path 并列举每个目录：即使
+磁盘上只有一张表也会产生数万次请求”；快照文件为 __meta/snapshot.bin，经 ZSTD 压缩，在后台重写，重写间隔不短于
+metadata_snapshot_write_delay_ms（默认 1000）；写入端从不读取该快照；旧版本会忽略它。
+实时演示（只读 plain_rewritable 磁盘上的公开 arXiv 数据集）见下一页，完整语句位于其注释中。
+本版本相关改动：plain_rewritable 现默认启用 enable_hard_links（支持 ALTER 与 mutation）；CREATE TABLE 只写 1 个对象而非 9 个（#130224）。
+
+-->
+
+<p style="float: right;">演示。</p>
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Alexey Milovidov。</p>
+</section>
+
+<section class="slide">
+<h2 style="font-size: 30pt;">演示：两秒内附加全部 arXiv 数据集</h2>
+
+<p style="margin-top: -0.3em;"><code style="font-size: 11pt; line-height: 1.3;">ATTACH TABLE arxiv_text UUID 'c6489c73-a61d-5f66-8160-3236546ff919'
+(
+    id String, version String, ..., source String CODEC(ZSTD(6)), ...,
+    INDEX source_text(source) TYPE text(tokenizer = 'splitByNonAlpha', ...)
+)
+ENGINE = ReplacingMergeTree(retrieved_at) ORDER BY (id, version)
+SETTINGS disk = disk(type = '<b style="color: green;">s3_plain_rewritable</b>', <b style="color: green;">readonly = true</b>,
+    endpoint = 'https://data.clickhouse.com/public-datasets/data/arxiv/',
+    no_sign_request = true);
+<span style="color: gray;">-- 2.2 sec.  3.2 million papers, 760 GiB of LaTeX sources. Nothing is downloaded.</span>
+
+SELECT count() FROM arxiv_text WHERE <b style="color: green;">hasToken(source, 'ClickHouse')</b>;
+<span style="color: gray;">-- 254 papers.  0.55 sec.</span>
+</code></p>
+
+<p style="margin-top: 0.3em;">&mdash; 对象存储上的公开只读表：无需凭据，无需导入；
+<br/>&mdash; 磁盘布局直接来自快照：仅 2 次 LIST 请求，而非 25 次；
+<br/>&mdash; 检索直接由文本索引回答。</p>
+
+<!-- 演示（26.11.1.2934；位于 AWS eu-central-1 的测试服务器，存储桶位于北美的 Cloudflare R2；clickhouse-local 同样适用）。
+数据集：来自公开数据集集合（仓库 ClickHouse/datasets）的 arXiv：收录 1991 年以来的全部论文——arxiv_papers（元数据与
+摘要，333 万行，1.95 GiB）与 arxiv_text（作者的 LaTeX 源码，3,235,026 行，未压缩 760 GiB，磁盘占用 162 GiB，14 个数据片段）。
+“只需 ClickHouse 26.11 或更新版本，别无其他——无需凭据、无需账号、也无需配置文件。”
+
+-- 1. 附加两张表（完整语句；可直接粘贴）：
+
+ATTACH TABLE arxiv_text UUID 'c6489c73-a61d-5f66-8160-3236546ff919'
+(
+    id String,
+    version String,
+    format LowCardinality(String),
+    files Array(String),
+    source String CODEC(ZSTD(6)),
+    source_bytes UInt64,
+    submission_bytes UInt64,
+    tarball String,
+    retrieved_at DateTime DEFAULT now(),
+    INDEX source_text(source) TYPE text(tokenizer = 'splitByNonAlpha', preprocessor = lowerUTF8(source)) GRANULARITY 1
+)
+ENGINE = ReplacingMergeTree(retrieved_at)
+ORDER BY (id, version)
+SETTINGS disk = disk(type = 's3_plain_rewritable', endpoint = 'https://data.clickhouse.com/public-datasets/data/arxiv/', no_sign_request = true, readonly = true, use_adaptive_timeouts = false, request_timeout_ms = 10000), refresh_parts_interval = 3600;
+
+ATTACH TABLE arxiv_papers UUID 'e1038682-a272-5120-b55a-aed4e02f96e3'
+(
+    id String,
+    title String,
+    abstract String,
+    authors String,
+    submitter String,
+    categories Array(LowCardinality(String)),
+    primary_category LowCardinality(String),
+    comments String,
+    journal_ref String,
+    doi String,
+    report_no String,
+    license String,
+    acm_class String,
+    msc_class String,
+    versions Nested(version String, date DateTime, size String),
+    created Date,
+    updated Date,
+    datestamp Date,
+    retrieved_at DateTime DEFAULT now(),
+    INDEX abstract_text(abstract) TYPE text(tokenizer = 'splitByNonAlpha', preprocessor = lowerUTF8(abstract)) GRANULARITY 1
+)
+ENGINE = ReplacingMergeTree(retrieved_at)
+ORDER BY id
+SETTINGS disk = disk(type = 's3_plain_rewritable', endpoint = 'https://data.clickhouse.com/public-datasets/data/arxiv/', no_sign_request = true, readonly = true, use_adaptive_timeouts = false, request_timeout_ms = 10000), refresh_parts_interval = 3600;
+
+  ATTACH arxiv_text：2.1–2.2 秒（2 次 ListObjects、2 次 HeadObject、118 次 GetObject——这些 GET 请求加载 14 个数据片段）；
+  在 disk(...) 中设置 metadata_snapshot_enabled = false：3.6–4.2 秒（25 次 ListObjects、151 次 GetObject）。这里收益不大是因为该数据集
+  数据片段很少；在包含大量数据片段的数据集上差距更大（数据集 README：`cve` 附加 + count 在 26.11 上为 0.46 s，此前为 5.7 s）。
+  ATTACH arxiv_papers：某次运行耗时 5.1 秒（网络波动）。
+
+-- 2. 全文搜索：
+
+SELECT count() FROM arxiv_text;                                              -- 3235026, 0.04 秒
+SELECT count() FROM arxiv_text WHERE hasToken(source, 'ClickHouse');         -- 254；首次 0.55 秒，重复执行 0.003 秒
+EXPLAIN indexes = 1 SELECT count() FROM arxiv_text WHERE hasToken(source, 'ClickHouse');
+  -- ReadFromTextIndexCount (Trivial count from text index (source_text, token = "clickhouse"))
+  -- 该索引不区分大小写（preprocessor = lowerUTF8）。hasToken / hasAllTokens / hasAnyTokens 会使用该索引；LIKE 与 position() 会扫描 150 GiB——演示时不要使用。
+
+SELECT id, title, created FROM arxiv_papers
+WHERE id IN (SELECT id FROM arxiv_text WHERE hasToken(source, 'ClickHouse'))
+ORDER BY created DESC LIMIT 10;                                              -- 首次 1.1 秒，重复执行 0.4–0.5 秒
+  -- 2610.36822  Taming Multi-Dimensional Skew in Sparse Matrix Multiplication with Contention-Aware Scheduling [Technical Report]
+  -- 2610.32695  Tile-Based Decompression in Compiled GPU Engines
+  -- 2610.28611  Semantic Observability for Autonomous Systems Diagnostics
+  -- 2610.22442  Efficient Dialect-Agnostic SQL Equivalence Refutation
+  -- 2610.22673  The Case for TPU-Accelerated Analytical Query Processing
+  -- 2610.15793  The Case for Single-Version Concurrency Control in the Cloud
+  -- 2610.14483  TurboProm: Low Cost and High Performance Metrics Observability at Scale   ...
+
+SELECT toYear(created) AS year, count() AS papers FROM arxiv_papers
+WHERE id IN (SELECT id FROM arxiv_text WHERE hasToken(source, 'ClickHouse')) GROUP BY year ORDER BY year;
+  -- 2019: 2, 2020: 6, 2021: 7, 2022: 9, 2023: 19, 2024: 31, 2025: 59, 2026: 132
+
+-- 备选方案：将整个数据集集合（784 张表）作为数据库附加；各表在首次使用时按需加载：
+
+ATTACH DATABASE datasets UUID 'e053c139-f7b8-4c82-acb7-6b259c5b19e8' ENGINE = Atomic
+SETTINGS disk = disk(type = 's3_plain_rewritable', endpoint = 'https://data.clickhouse.com/public-datasets/db/', no_sign_request = true, readonly = true),
+         lazy_load_tables = true;                                            -- 4.6 秒
+SELECT count() FROM system.tables WHERE database = 'datasets';              -- 784
+SELECT count() FROM datasets.arxiv_text WHERE hasToken(source, 'ClickHouse');   -- 254；首次访问该表耗时 1.5 秒 + 0.55 秒
+
+耗时测自单一位置且机器负载较高；不同演示者网络下会有所不同——请预先演练一次
+（每条查询第二次运行会快得多：因为命中缓存）。
+
+-->
+</section>
+
+<section class="slide">
+<h2>还有 350 多项改进</h2>
+
+<p style="margin-top: -0.3em; line-height: 1.5;">&mdash; MergeTree 中的 <b>ORDER BY String LIMIT n</b>：top-K 筛选。
+<br/>&emsp; ClickBench Q25：<b><span style="color: red;">0.068</span> 秒</b> &rarr; <b><span style="color: green;">0.005</span> 秒</b>。
+<br/>&mdash; 无过滤条件的 <b>sum</b>、<b>avg</b>、<b>count(col)</b>：直接取自列统计信息。
+<br/>&mdash; <b>IN (subquery)</b> 集合可溢写到磁盘，不再耗尽内存。
+<br/>&mdash; <b>Memory</b> 表支持延迟物化与查询条件缓存。
+<br/>&mdash; <b>ORDER BY &hellip; COLLATE</b>：最高提速 3 倍。
+<br/>&mdash; 文本格式：输出提速 5&ndash;40%。
+<br/>&mdash; ARM：更快的 <b>memcpy</b>、<b>memchr</b>、子串搜索，以及基于 SVE 的 <b>min</b>/<b>max</b>。
+<br/>&mdash; Keeper：批量提交 Raft 日志条目，写入吞吐最高提升 40%。
+<br/>&mdash; 服务器启动更快：<b>quick_startup</b>，冷盘上从 5.5 &rarr; 2.3 秒。</p>
+
+<!-- “Performance Improvement”章节共有 364 条记录。来源：
+MergeTree 单个 String 排序列的 Top-K：#125122（Groene AI），设置项 use_top_k_dynamic_filtering_for_single_string_sort_column；排序列上的 WHERE
+  下推至 PREWHERE 以便查询条件缓存生效：#129882。
+  本地：Q25  SELECT SearchPhrase FROM hits WHERE SearchPhrase <> '' ORDER BY SearchPhrase LIMIT 10   26.10.11.12：0.068 s，111 MiB   26.11：0.005 s（重复执行，32 线程）
+从统计信息计算 sum/avg/count：#123950（Samuel Krempaský），设置项 use_statistics_for_sum_avg_aggregation；需要数据片段中包含 `basic` 统计信息
+  （旧版本写入的数据片段会在下次合并时补齐 sum）。未在本地核对。
+IN 集合溢写到磁盘：max_bytes_ratio_before_external_set 默认为 0.5；“构建和探测基于磁盘的集合速度提升数倍”。
+Memory 表：#123798（查询条件缓存）、#123788（延迟物化）——Alexey Milovidov。
+COLLATE：#126829（Groene AI）。文本格式：#124508（Manuel）。浮点数格式化提速 1.25–2 倍：#126007。
+ARM：#118916（ARM 优化例程）、#124136（StringZilla SVE）、#122860（基于 SVE 的 min/max）、#129204（sipHash128，一次处理 8 个值）。
+Keeper：#117436（Michael Kolupaev），use_batched_log_entries——须在所有服务器升级完成后再启用。
+启动速度：#131257 quick_startup（“在配备网络盘的云虚机上从约 5.5 s 降至 2.3 s”）、#131344（-0.25 s）、#131454（-0.3 s）。
+其余未列入的候选改进：统计信息缓存（#120758、#126389）；有序执行 uniqExact（#129508）；大批量写入直接使用 ZSTD(3)（#127652）；组提交 fsync（#126251）；
+更快的 ZSTD 与 LZ4（#122854、#127206、#131460）；hasAny/hasAll；coalesce/ifNull 短路求值（#121457）；更少行数的有序读取（#129198）；
+FINAL 改进；文本索引（默认启用 pfor、短语搜索）；并行副本与分布式查询计划。 -->
+</section>
+
+
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/back5.jpg); background-size: cover;">
+<h2 style="color: white; -webkit-text-stroke: 1.5px black; paint-order: stroke fill;">有趣的新功能</h2>
+</section>
+
+<section class="slide">
+<h2>Vortex 文件格式</h2>
+
+<p style="margin-top: -0.3em;"><a href="https://github.com/vortex-data/vortex">Vortex</a> 是一种采用轻量级级联编码的新型开放列式文件格式。
+<br/>ClickHouse 现已支持读取和写入该格式：</p>
+
+<p><code style="font-size: 13pt; line-height: 1.3;">SELECT count() FROM file('hits.<b style="color: green;">vortex</b>') WHERE URL LIKE '%google%';
+
+INSERT INTO FUNCTION s3('s3://bucket/hits.<b style="color: green;">vortex</b>')
+SELECT * FROM hits;
+</code></p>
+
+<p style="margin-top: 0.3em;">&mdash; 仅读取被查询的列；支持过滤条件下推；
+<br/>&mdash; 在 ClickHouse 自有线程池上并行读取；
+<br/>&mdash; 直接从文件元数据获取 <b>count()</b> 与推断表结构；
+<br/>&mdash; 适用于所有支持文件格式的场景：<b>file</b>、<b>s3</b>、<b>url</b>、&hellip;</p>
+
+<!-- 演示（服务器，26.11.1.2934）：
+
+INSERT INTO FUNCTION file('hits20m.vortex') SELECT * FROM hits WHERE CounterID < 3000000 LIMIT 20000000;    -- 113 秒（写入器为单线程），3.58 GB
+INSERT INTO FUNCTION file('hits20m.parquet') SELECT ...                                                      -- 33 秒，2.23 GB       （ORC：1.96 GB）
+DESCRIBE file('hits20m.vortex')  -- WatchID Int64, JavaEnable Int16, Title String, ..., EventTime DateTime64(0, 'Etc/UTC')
+SELECT count() FROM file('hits20m.vortex')                                    -- 20000000，来自元数据
+读取耗时，32 线程，热数据（同一批数据的 Vortex / Parquet 对比）：
+  SELECT count() FROM file(...) WHERE URL LIKE '%google%'                     0.100 / 0.088 s
+  SELECT sum(UserID), avg(ResolutionWidth) FROM file(...)                     0.020 / 0.012 s
+  SELECT SearchPhrase, count() ... GROUP BY SearchPhrase ORDER BY c DESC LIMIT 10    0.044 / 0.038 s
+  SELECT count() FROM file(...) WHERE UserID = 435090932899640449             0.018 / 0.004 s
+  SELECT count() FROM file(...) WHERE notEmpty(SearchPhrase)                  0.023 / 0.019 s
+  SELECT count() FROM file(...) WHERE NOT ignore(*)   （全部 105 列）         1.89 / 0.41 s
+可见目前在 ClickHouse 中 Parquet 依然更快更小；支持 Vortex 旨在读写其他工具生成的文件。
+设置：input_format_vortex_filter_push_down (1)、input_format_vortex_preserve_order (0)、output_format_vortex_string_as_string（1：将 String 写为 Utf8，
+“ClickBench 的 hits_0.parquet 中 URL 列仅占 24.9 MB 而非 47.0 MB”）。
+实现方式：通过 C FFI crate 封装 Rust `vortex` crate；数据经由 Arrow C Data Interface 跨边界传输；IO 交回
+ClickHouse 的读取缓冲区；库本身不创建线程。不支持写入的类型：Map、Int128/UInt128/Int256/UInt256、IPv6、Interval。
+并行读取由 Maksim Dergousov 通过 #115096 合入。
+下一页：ClickBench，存储类型为“Vortex”，热运行——ClickHouse、DataFusion 与 DuckDB 读取 Vortex 文件的对比。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Alexey Milovidov, Maksim Dergousov。</p>
+</section>
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/cb_vortex.png) center / contain no-repeat; background-color: #04293a;">
+<a href="https://benchmark.clickhouse.com/#storage=+vortex&amp;metric=hot" target="_blank" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%;"></a>
+</section>
+<!-- ClickBench，存储类型为“Vortex”，Hot Run，深色主题，截图于 2026-11-24。https://benchmark.clickhouse.com/#storage=+vortex&metric=hot
+     根据结果文件（热运行耗时总和）：c8g.metal-48xl：ClickHouse (Vortex, partitioned) 4.69 s、DataFusion (Vortex, partitioned) 5.89 s、DuckDB (Vortex) 16.02 s；
+     c6a.4xlarge：22.1 / 37.2 / 28.3 s。对比 ClickHouse 读取 Parquet：分别为 3.11 s 与 15.7 s。读取单个 Vortex 文件时 ClickHouse 较慢（9.03 s；34.0 s）。 -->
+
+
+<section class="slide">
+<h2>INSERT ... RETURNING</h2>
+
+<p style="margin-top: -0.3em;">对正在插入的数据执行 <b>SELECT</b> 并返回其结果：</p>
+
+<p style="margin-top: -0.5em;"><code style="font-size: 11pt; line-height: 1.25;">CREATE TABLE orders (id UUID DEFAULT generateUUIDv7(),
+    created DateTime64(3) DEFAULT now64(), customer String, amount Decimal(10, 2)) ...
+
+INSERT INTO orders (customer, amount)
+<b style="color: green;">RETURNING (SELECT id, created, customer)</b>
+VALUES ('alice', 100), ('bob', 250.50);
+
+<span style="color: gray;">01a20b50-55e7-7cfc-a746-c7cbaf5d8d84   2026-11-24 02:09:03.967   alice
+01a20b50-55e7-7cfc-a746-c7cca34cd1be   2026-11-24 02:09:03.967   bob</span>
+
+INSERT INTO orders (customer, amount)
+<b style="color: green;">RETURNING (SELECT count(), sum(amount) FROM orders)</b>
+SELECT ...
+</code></p>
+
+<p style="margin-top: 0.3em;">&mdash; 包含插入时生成的值：<b>DEFAULT</b>、<b>MATERIALIZED</b>；
+<br/>&mdash; 插入数据的同时流式返回结果。</p>
+
+<!-- 演示：
+
+CREATE TABLE orders_r (id UUID DEFAULT generateUUIDv7(), created DateTime64(3) DEFAULT now64(), customer String, amount Decimal(10, 2),
+    amount_with_tax Decimal(10, 2) MATERIALIZED amount * 1.21) ENGINE = MergeTree ORDER BY id;
+INSERT INTO orders_r (customer, amount) RETURNING (SELECT id, created, customer, amount_with_tax) VALUES ('alice', 100), ('bob', 250.50);
+  01a20b50-55e7-7cfc-a746-c7cbaf5d8d84   2026-11-24 02:09:03.967   alice   121
+  01a20b50-55e7-7cfc-a746-c7cca34cd1be   2026-11-24 02:09:03.967   bob     303.1
+INSERT INTO orders_r (customer, amount) RETURNING (SELECT count(), sum(amount), min(created), max(created) FROM orders_r) SELECT 'c' || number, number FROM numbers(1000000);
+  1000000   499999500000   2026-11-24 02:09:04.102   2026-11-24 02:09:04.102       （其中的表名指代本次插入的数据，而非整张表）
+INSERT INTO orders_r (customer, amount) RETURNING (SELECT *) VALUES ('carol', 7);          -- 省略 FROM 时指代本次插入的数据
+INSERT INTO FUNCTION file('ret_test.parquet') RETURNING (SELECT count(), sum(number)) SELECT number FROM numbers(1000000);   -- 1000000  499999500000
+HTTP：curl 'http://127.0.0.1:8123/' -d "INSERT INTO orders_r (customer, amount) RETURNING (SELECT id, customer) FORMAT CSV
+eve,5
+frank,6"                                                                                    -- 返回包含生成 ID 的两行
+curl 'http://127.0.0.1:8123/?default_format=JSONEachRow' -d "INSERT INTO orders_r (customer, amount) RETURNING (SELECT id, customer, amount_with_tax) VALUES ('gina', 9)"
+  {"id":"01a20b50-5877-7706-b1a0-846600dd8f1f","customer":"gina","amount_with_tax":10.89}
+该子句必须紧跟在列列表之后、VALUES / FORMAT / SELECT 之前（VALUES 之后的所有内容均视为数据）：
+  INSERT INTO t (x) VALUES (1) RETURNING (...)  ->  CANNOT_PARSE_INPUT_ASSERTION_FAILED。
+非原子性：不计入表引擎内部的去重及其他转换；此类查询会忽略 async_insert。
+早期规模更大的实现：Tyler Hannan 的 #105714（已关闭）；#126476 是其“大幅简化的替代实现”。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Tyler Hannan, Alexey Milovidov。</p>
+</section>
+
+<section class="slide">
+<h2>通过 HTTP PUT 上传文件</h2>
+
+<p style="margin-top: -0.3em;">表即文件。<b>GET</b> 可下载表数据，现在 <b>PUT</b> 可向表中上传数据：</p>
+
+<p><code style="font-size: 13pt; line-height: 1.4;">$ curl <b style="color: green;">-T data.csv</b> 'http://localhost:8123/<b style="color: green;">default/uploads.CSV</b>'
+
+$ curl 'http://localhost:8123/default/uploads.JSONEachRow'
+<span style="color: gray;">{"id":1,"name":"alice","score":9.5}
+{"id":2,"name":"bob","score":7.25}</span>
+</code></p>
+
+<p style="margin-top: 0.3em;">&mdash; 路径格式为 <b>/database/table.Format</b>；
+<br/>&mdash; 支持任意输入格式：CSV、Parquet、JSONEachRow、&hellip;
+<br/>&mdash; 表必须预先存在；沿用常规的身份认证与权限校验。</p>
+
+<!-- 演示：
+
+CREATE TABLE uploads (id UInt32, name String, score Float32) ENGINE = MergeTree ORDER BY id;
+printf '1,alice,9.5\n2,bob,7.25\n' > u.csv
+curl -T u.csv 'http://127.0.0.1:8123/default/uploads.CSV'                                                              -- HTTP 200
+echo '{"id":3,"name":"carol","score":8}' | curl -X PUT --data-binary @- 'http://127.0.0.1:8123/default/uploads.JSONEachRow'    -- HTTP 200
+curl 'http://127.0.0.1:8123/default/uploads.JSONEachRow'      -- 3 行数据
+服务器设置 http_allow_path_requests（默认启用）与用户级设置 http_allow_database_as_path、http_allow_table_as_file、
+http_allow_filters_as_path（默认均为 1）控制路径风格请求；按路径下载功能已于今年早些时候推出。
+“支持与 SQL 关键字重名的表名”（#128581）。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Minh Vu, Lazizbek Ergashev。</p>
+</section>
+
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/back6.jpg); background-size: cover;">
+<h2 style="color: black; -webkit-text-stroke: 1.5px white; paint-order: stroke fill;">安全性</h2>
+</section>
+
+<section class="slide">
+<h2>完全静态链接的二进制文件</h2>
+
+<p style="margin-top: -0.3em;"><code style="font-size: 11pt; line-height: 1.3;"><span style="color: gray;">$ ldd clickhouse    # 26.10</span>
+    linux-vdso.so.1
+    librt.so.1 => /usr/lib/aarch64-linux-gnu/librt.so.1
+    libpthread.so.0 => /usr/lib/aarch64-linux-gnu/libpthread.so.0
+    libc.so.6 => /usr/lib/aarch64-linux-gnu/libc.so.6
+    /lib/ld-linux-aarch64.so.1
+    libm.so.6 => /usr/lib/aarch64-linux-gnu/libm.so.6
+    libdl.so.2 => /usr/lib/aarch64-linux-gnu/libdl.so.2
+
+<span style="color: gray;">$ ldd clickhouse    # 26.11</span>
+    <b style="color: green;">statically linked</b>
+</code></p>
+
+<p style="margin-top: 0.3em;">&mdash; 基于 <b>musl</b> libc 构建为静态 PIE：依然启用 ASLR；
+<br/>&mdash; 无动态加载器，无共享库：
+<br/>&emsp; 无法预加载，也无可替换目标；
+<br/>&mdash; 不依赖宿主机系统的 libc。</p>
+
+<!-- 演示（aarch64；26.10.11.12 取自 GitHub Release tgz，26.11.1.2934 取自 https://builds.clickhouse.com/26.11/aarch64/clickhouse ）：
+
+$ ldd clickhouse-common-static-26.10.11.12/usr/bin/clickhouse
+	linux-vdso.so.1 (0x0000ed9ba06bc000)
+	librt.so.1 => /usr/lib/aarch64-linux-gnu/librt.so.1 (0x0000ed9b79ed0000)
+	libpthread.so.0 => /usr/lib/aarch64-linux-gnu/libpthread.so.0 (0x0000ed9b79ea0000)
+	libc.so.6 => /usr/lib/aarch64-linux-gnu/libc.so.6 (0x0000ed9b79cd0000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ed9ba0670000)
+	libm.so.6 => /usr/lib/aarch64-linux-gnu/libm.so.6 (0x0000ed9b79c00000)
+	libdl.so.2 => /usr/lib/aarch64-linux-gnu/libdl.so.2 (0x0000ed9b79bd0000)
+$ ldd clickhouse-2611
+	statically linked
+（幻灯片中省略了加载地址。）
+$ file:   26.10: "ELF 64-bit LSB pie executable, ARM aarch64, dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 3.7.0"
+          26.11: "ELF 64-bit LSB pie executable, ARM aarch64, static-pie linked"
+readelf：26.11 不含 INTERP 段且无 NEEDED 条目；FLAGS_1：NOW NOOPEN PIE。system.build_options：USE_MUSL = ON（26.10 为 USE_GLIBC_COMPATIBILITY = ON）。
+amd64 同理（https://builds.clickhouse.com/26.11/amd64/clickhouse ，26.11.1.2942：“static-pie linked”）。
+在空根目录（sudo chroot）中，26.10 二进制根本无法启动（“No such file or directory”：缺少动态加载器）；
+26.11 二进制可以启动，仅需要 /dev/urandom（测试在此时停止：该设备节点位于 nodev 文件系统上）。
+PR：“Statically linked binary”（#109239，Konstantin Bogdanov，2026-11-18 合并，“included in 26.11 and later”），关闭 #75847；静态 PIE：#125669；
+紧凑相对重定位（体积减小 34 MB）：#127256；配合静态 musl 的 sanitizer：#127217。26.11 分支的 ci/jobs/build_clickhouse.py 会断言
+发布构建类型必须完全静态链接。未检查：26.11 的 deb/rpm/tgz 安装包（尚未发布；它们基于同一批发布构建打包）。
+26.11 之前该二进制与 glibc 动态链接（并附带兼容层以运行于旧版 glibc）。
+体积（aarch64，执行 `strip --strip-all` 后）：26.10.11.12：596.9 MiB；26.11.1.2934：603.6 MiB——静态链接并未使二进制体积变小。
+  `size`：text 610.3 -> 616.1 MB，data 15.6 -> 16.8 MB。.rela.dyn 段（26.10 中占 31.3 MiB）已消失（采用紧凑相对重定位），
+  但 .text 从 407.5 增至 435.0 MiB（现已内置 libc，外加一个月的新增代码），.eh_frame 从 25.4 增至 30.4 MiB。
+  未 strip 前：788.9 对比 808.6 MiB。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Konstantin Bogdanov。</p>
+</section>
+
+<section class="slide">
+<h2>文件系统隔离</h2>
+
+<p style="margin-top: -0.3em;">启动时，服务器将自身限制在私有的文件系统视图中，
+<br/>如同容器一般 &mdash; 但无需容器：</p>
+
+<p style="margin-top: -0.5em;"><code style="font-size: 12pt; line-height: 1.3;"><span style="color: gray;">$ cat config.d/isolation.yaml</span>
+
+<b style="color: green;">filesystem_isolation</b>: enforce    <span style="color: gray;"># disabled | best_effort | enforce</span>
+
+<span style="color: gray;">$ sudo ls /proc/$(pidof clickhouse)/root/</span>
+dev  etc  home  proc  run  sys  tmp  usr  var
+</code></p>
+
+<p style="margin-top: 0.3em;">&mdash; 新的挂载命名空间：空的只读根目录，仅挂载配置中的路径：
+<br/>&emsp; 数据、日志、证书和少量系统文件；
+<br/>&mdash; <b>没有 shell</b>，没有其他可执行程序；可写目录均为 <b>noexec</b>；
+<br/>&mdash; 结合 <b>seccomp</b>（26.10）：即使发生远程代码执行也无程序可运行。</p>
+
+<!-- 演示（以 root 身份且设置 filesystem_isolation = enforce 启动第三台服务器，26.11.1.2934）：
+
+SELECT name, value FROM system.server_settings WHERE name IN ('filesystem_isolation', 'seccomp');    -- enforce, log
+sudo ls /proc/<pid>/root/            -- dev etc home proc run sys tmp usr var      （无 /bin、无 /usr/bin、无 /lib）
+sudo ls /proc/<pid>/root/home/ubuntu -- rel2611        （仅包含服务器自身目录；home 目录的其余部分不可见）
+grep -E 'CapEff|NoNewPrivs|Seccomp' /proc/<pid>/status   -- CapEff: 000000383180fc3b（已丢弃 CAP_SYS_ADMIN 等权限），NoNewPrivs: 1, Seccomp: 2
+服务器日志："Isolated the filesystem of this process in a new mount namespace. Only these paths are visible: /proc (...), /tmp (read-write, a private
+empty tmpfs), /dev/null, /dev/zero, /dev/full, /dev/random, /dev/urandom, /dev/pts (a private devpts), /sys (read-only), /etc/ca-certificates, /etc/hosts,
+/etc/passwd, /etc/ssl, ..., <binary> (read-only, mapped into the process), <server dir> (read-write), .../user_scripts (read-only, user_scripts_path),
+/usr/share/zoneinfo (read-only, system)"
+脚本 user_scripts/ls.sh（“#!/bin/sh; ls /”）：
+  常规服务器：SELECT * FROM executable('ls.sh', TabSeparated, 'x String')   -- bin boot dev etc home lib ...（宿主机根目录）
+  隔离服务器：同一查询无任何返回：其中没有 /bin/sh 可运行该脚本。
+若要允许可执行 UDF 使用解释器：filesystem_isolation_paths: { read_only: [/bin, /usr/bin, /lib, /usr/lib] }
+代码中的默认值为 `disabled`（升级不会改变现有行为）；安装包随附的 config.xml 默认设为 `best_effort`
+（同时 seccomp: trap）。作为非特权用户运行时需要用户命名空间：在 Ubuntu 24.04+（kernel.apparmor_restrict_unprivileged_userns = 1）上，
+best_effort 会记录一条告警并在无隔离模式下运行；具备 CAP_SYS_ADMIN 时（root 或 systemd unit）仅创建挂载命名空间。
+已知限制：宿主机的 /proc 依然可见。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Alexey Milovidov。</p>
+</section>
+
+<section class="slide">
+<h2>任何位置均不输出内存地址</h2>
+
+<p style="margin-top: -0.3em;"><b>ASLR</b> 会随机化代码与数据在内存中的位置。
+<br/>攻击者只需一个泄漏的指针即可绕过它。</p>
+
+<p>ClickHouse 26.11 不再输出运行时内存地址：</p>
+
+<p>&mdash; 调用栈与崩溃报告：仅输出二进制文件内的偏移量；
+<br/>&mdash; 系统表：<b>trace_log</b>、<b>crash_log</b>、<b>stack_trace</b>、
+<br/>&emsp; <b>processors_profile_log</b>、jemalloc 堆分析文件；
+<br/>&mdash; Kafka、HDFS、NATS、Keeper、HTTP 日志及流水线转储；
+<br/>&mdash; <b>addressToSymbol</b>、<b>addressToLine</b> 仅接受偏移量。</p>
+
+<p>性能分析器、<b>addr2line</b> 与火焰图仍可正常使用。</p>
+
+<!-- 摘自 Changelog（Improvement 章节），均由 Raúl Marín 提交：
+#126039、#126741、#126748：“致命错误报告不再包含运行时内存地址：栈帧与故障地址以可执行文件或库内的偏移量形式打印，
+  可传递给 addr2line，其余地址均被隐藏。system.crash_log.fault_address 现记录可执行文件内的偏移量，地址位于其他位置时为 NULL。
+  NATS、io_uring、HDFS 等异常与日志消息中也省略了对象地址。”
+#126760：“系统表不再包含运行时内存地址：主二进制文件之外的栈帧存为 0，system.trace_log.ptr 改为标识符而非地址，
+  system.processors_profile_log 中的 id 改为查询内的索引。”
+#127596：jemalloc 堆分析文件（system.jemalloc_profile_text、system.jemalloc_sampled_allocations、Keeper /jemalloc/profile）：仅含偏移量，不含内存映射；jeprof 仍可正常工作。
+#126029 流水线诊断、#126031 EXPLAIN AST graph = 1（顺序编号）、#129556 Kafka 日志（[HIDDEN]）、#129559 HTTP 调试日志、
+#129607 发送给 NameNode 的 HDFS 客户端名称、#129739 Keeper Raft 日志、#129735 macOS 上的相同改动。
+“内省函数与 system.symbols 仅处理主二进制文件内的偏移量：addressToSymbol 不再接受绝对地址，
+ system.symbols 不再列出共享库符号，且 flameGraph 需要 INTROSPECTION 权限。”
+已在 26.11.1.2934 上验证：SELECT hex(trace[1]) FROM system.stack_trace -> 095DE6C9（为偏移量而非 0xAAAA...）；异常堆栈打印为“@ 0x0000000012f26fe8”。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Raúl Marín。</p>
+</section>
+
+<section class="slide">
+<h2>更多安全加固</h2>
+
+<p style="margin-top: -0.3em; line-height: 1.5;">&mdash; ARM：对返回地址进行指针认证签名（<b>PAC</b>）。
+<br/>&mdash; 核心转储中排除密钥等敏感信息。
+<br/>&mdash; 发生重复释放或释放尺寸错误时，分配器立即中止进程。
+<br/>&mdash; 出站 TLS 默认校验主机名。
+<br/>&mdash; 密码与 TOTP 验证码采用恒定时间比对。
+<br/>&mdash; 使用原生读取器替代第三方库：<b>ORC</b> 以及不依赖 Arrow 的 <b>Parquet</b>。
+<br/>&mdash; <b>HANDLER ADMIN</b>、<b>AI FUNCTIONS</b> 与工作负载拆分为独立权限，
+<br/>&emsp; 不再随 <b>CREATE</b>、<b>ALTER</b>、<b>DROP</b> 一并授予。</p>
+
+<!-- 来源（26.11 Changelog）：
+静态二进制：“Build statically linked binaries with musl libc for amd64 and aarch64”（#109239，Konstantin Bogdanov）。已验证：来自
+  https://builds.clickhouse.com/26.11/aarch64/clickhouse 的二进制文件为“static-pie linked”，无 INTERP 且无 NEEDED 条目，FLAGS_1：NOW NOOPEN PIE，
+  system.build_options：USE_MUSL = ON，编译器 Clang 23.1.7；26.10.11.12 二进制则动态链接 glibc（USE_GLIBC_COMPATIBILITY = ON）。
+  在作者提出疑问（“iirc, the fully-static binary is not in 26.11”）后于 2026-11-24 15:05 UTC 复核：
+  PR“Statically linked binary”（#109239）于 2026-11-18 合并，版本信息为“Merged into 26.11.1.2779-master (included in 26.11 and later)”；
+  当天构建的 26.11 分支产物 https://builds.clickhouse.com/26.11/{aarch64,amd64}/clickhouse （26.11.1.2942，VERSION_DESCRIBE v26.11.1.2942-stable）
+  均为“static-pie linked”，无 INTERP 且无 NEEDED 条目；26.11 分支的 ci/jobs/build_clickhouse.py 会对发布构建类型强制断言
+  （AMD_RELEASE、ARM_RELEASE、AMD_COMPAT、ARM_V80COMPAT：“Published binaries must be fully static”）。未发现回退提交。
+  未检查：26.11 的 deb/rpm/tgz 安装包——尚未发布（它们基于同一批发布构建生成）。
+ld.so.preload（未上幻灯片；静态二进制已有单独一页）：#129501（Alexey Milovidov），向后不兼容变更：“如果通过
+  /etc/ld.so.preload、ld.so preload 或审计库向进程注入共享对象，ClickHouse 将拒绝启动。此前仅处理 LD_PRELOAD 及类似环境变量”。
+链接标志：#127981 “-z noexecstack and -z nodlopen”；#128007 “-fstrict-flex-arrays=3”（Groene AI）。
+PAC：#131784、#131996“构建启用返回地址签名（-mbranch-protection=pac-ret）的 ARM 二进制……同时保持与不支持
+  指针认证的处理器（如 Graviton2）的兼容”（Alexey Milovidov、Raúl Marín）。
+核心转储：#119331“使用 MADV_DONTDUMP 分配敏感数据内存，从而将凭据、密码、密钥和令牌等机密信息排除在核心转储之外”（Michael Stetsyuk）。
+分配器：#130612“启用 jemalloc 安全检查：大小不匹配的释放、大内存分配的重复释放以及不一致的分配器元数据现将中止进程”（Nikita Taranov）。
+TLS：#116724、#126138“出站 TLS 连接现会验证服务器证书是否包含所连接的主机名”（向后不兼容变更）；
+  #127318 拒绝已泄露的 eMudhra CA 证书。
+恒定时间比对：#125785（Vladimir Cherkasov）；集群内 TOTP 验证码最多允许使用一次：totp_track_used_codes_in_keeper；SCRAM 对 TOTP 用户按失败关闭处理（#117408）。
+原生 ORC：#127690；#129345 中进一步加固。不依赖 Arrow C++ 库的 Parquet：参见构建章节（ENABLE_ARROW_LIBRARY）。
+权限：#129033 HANDLER ADMIN、#127057 AI FUNCTIONS、#129772 CREATE/DROP WORKLOAD 与 RESOURCE、#131711 现校验 SHOW FILESYSTEM CACHES、
+  #117448 system.tables 的 DDL 列需要 SHOW COLUMNS 权限。
+此外：clickhouse-client 会在 `ps` 中隐藏 --jwt、--ssh-key-passphrase、--one-time-password；Web UI 强制启用 Trusted Types 且不从任何 CDN 加载资源。
+
+-->
+</section>
+
+<section class="slide">
+<h2>谁连接到了我的服务器？</h2>
+
+<p style="margin-top: -0.3em;"><b>system.connections</b>：活跃与空闲的客户端连接。</p>
+
+<p><code style="font-size: 10.5pt; line-height: 1.3;">SELECT protocol, client_address, user, status, client_name, connected_time
+FROM <b style="color: green;">system.connections</b>;
+
+┌─protocol─┬─client_address───┬─user────┬─status─┬─client_name───────┬──────connected_time─┐
+│ TCP      │ ::ffff:127.0.0.1 │ analyst │ active │ ClickHouse client │ 2026-11-24 02:09:45 │
+│ TCP      │ ::ffff:127.0.0.1 │ analyst │ idle   │ ClickHouse client │ 2026-11-24 02:09:45 │
+│ HTTP     │ ::ffff:127.0.0.1 │ analyst │ active │ grafana/11.3      │ 2026-11-24 02:09:45 │
+│ TCP      │ ::ffff:127.0.0.1 │ default │ active │ ClickHouse client │ 2026-11-24 02:09:46 │
+└──────────┴──────────────────┴─────────┴────────┴───────────────────┴─────────────────────┘
+</code></p>
+
+<p style="margin-top: 0.3em;">&mdash; 涵盖原生 TCP 与 HTTP 连接，包括空闲的 keep-alive 连接；
+<br/>&mdash; 可记录代理背后的真实客户端地址；
+<br/>&mdash; 通过 <b>collect_connection_metrics</b> 启用；权限为 <b>SHOW CONNECTIONS</b>。</p>
+
+<!-- 演示：
+
+$ cat config.d/connections.yaml
+collect_connection_metrics: true          # 默认关闭：“每条连接与每条查询都有轻微的同步开销”；可在线热修改，无需重启
+
+用户 `analyst` 的三个客户端（一个正在执行查询的原生客户端、一个空闲原生客户端、一个带 -H 'User-Agent: grafana/11.3' 执行查询的 curl）：
+SELECT protocol, client_address, server_port, user, status, client_name, connected_time, last_query_time FROM system.connections ORDER BY connected_time;
+  -> 幻灯片上的四行结果（幻灯片省略了 server_port 9200 / 8323 与 last_query_time 列）
+未启用该设置时表为空。其他列：connection_id (UUID)、client_port、query_id、client_version_*、last_query_time。
+没有 SHOW CONNECTIONS 权限的用户只能看到自己的连接（且需要 system.connections 上的 SELECT 权限）。
+不列出 MySQL、PostgreSQL、gRPC 连接。PR 动机（#99702）：“用户经常疑惑为何自己的实例没有进入空闲状态”。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Kaviraj Kanagaraj。</p>
+</section>
+
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/back7.jpg); background-size: cover;">
+<h2 style="color: black; -webkit-text-stroke: 1.5px white; paint-order: stroke fill;">数据湖</h2>
+</section>
+
+<section class="slide">
+<h2>Iceberg 中的 Variant</h2>
+
+<p style="margin-top: -0.3em;">Iceberg v3 为半结构化数据提供了 <b>variant</b> 类型。
+<br/>26.10 已支持读取，26.11 现在还支持<b>写入</b>：</p>
+
+<p><code style="font-size: 12pt; line-height: 1.3;">SET allow_insert_into_iceberg = 1;
+
+CREATE TABLE events (id Int64,
+    value <b style="color: green;">Variant(Int64, String, Array(Int64))</b>, payload <b style="color: green;">Dynamic</b>)
+ENGINE = IcebergS3(...) SETTINGS iceberg_format_version = 3;
+
+INSERT INTO events VALUES
+    (1, 42, '{"user": "alice", "geo": {"city": "Amsterdam"}}'::JSON),
+    (2, 'hello', [1.5, 2.5]);
+</code></p>
+
+<p style="margin-top: 0.3em;">&mdash; <b>Variant</b> 和 <b>Dynamic</b> 列在 Iceberg Schema 中会转换为 <b>variant</b> 类型；
+<br/>&mdash; 采用 Parquet <b>VARIANT</b> 二进制编码存储；也可从 Avro 读取。</p>
+
+<!-- 演示（服务器，26.11.1.2934，使用 IcebergLocal 替代 IcebergS3）：
+
+SET allow_insert_into_iceberg = 1;
+CREATE TABLE ice_events (id Int64, value Variant(Int64, String, Array(Int64)), payload Dynamic)
+ENGINE = IcebergLocal('/.../user_files/lake/events/') SETTINGS iceberg_format_version = 3;
+INSERT INTO ice_events VALUES (1, 42, '{"user": "alice", "geo": {"city": "Amsterdam"}}'::JSON), (2, 'hello', [1.5, 2.5]), (3, [1, 2, 3], NULL);
+SELECT id, value, dynamicType(value), payload, dynamicType(payload) FROM ice_events ORDER BY id;
+  1   42        Int64            {"geo":{"city":"Amsterdam"},"user":"alice"}   JSON
+  2   hello     String           [1.5,2.5]                                     Array(Dynamic)
+  3   [1,2,3]   Array(Dynamic)   NULL                                          None
+metadata/v2.metadata.json："format-version": 3，Schema 字段：id long、value variant、payload variant。
+数据文件：列 value.metadata、value.value、payload.metadata、payload.value（BYTE_ARRAY）——即 Parquet variant 编码。
+回读时，这两列的类型均为 Dynamic（不适用 variantType(value)）。
+在 CREATE 中使用 JSON 类型的列会被拒绝（“Unsupported type for iceberg JSON”）：请将其声明为 Dynamic 并插入 JSON 值。
+在 26.10.11.12 上相同的 CREATE 会失败：“Unsupported type for iceberg Variant(Int64, String)”。
+26.11 中还包含：支持读取 Avro 数据文件中的 Iceberg variant（#130078）；Puffin 输出格式（#121982）；iceberg_timezone_for_timestamptz（#130772）；
+Iceberg 表中的 Bool、Int8..UInt16 列；支持写入浮点数的下界/上界统计信息（#129812）。
+
+-->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Konstantin Vedernikov。</p>
+</section>
+
+<section class="slide">
+<h2 style="font-size: 30pt;">Iceberg：更少请求，更多线程</h2>
+
+<p style="margin-top: -0.3em;">一次实验：<a href="https://adsb.exposed/">adsb.exposed</a>，共 3370 亿行，由 ClickHouse
+<br/>写入 Iceberg。此前查询每次都会重新下载表元数据：</p>
+
+<p style="margin-top: -0.3em; line-height: 1.5;">&mdash; 对每个文件发起一次 <b>HEAD</b> 请求：每次查询 <b><span style="color: red;">1678</span></b> 次 &rarr; <b><span style="color: green;">2</span></b> 次；
+<br/>&mdash; 列举元数据目录：<b><span style="color: red;">34</span></b> 次 LIST 请求 &rarr; <b><span style="color: green;">0</span></b> 次；
+<br/>&mdash; 每个副本还会重复列举：<b><span style="color: red;">3370</span></b> 次 LIST 请求 &rarr; <b><span style="color: green;">6</span></b> 次；
+<br/>&mdash; 预读 manifest 文件，每次最多 64 个，解析速度提升 3 倍；
+<br/>&mdash; 数据湖<b>表</b>（而不仅是表函数）也支持并行副本。</p>
+
+<p style="margin-top: 0.3em;">示例（在 33 亿行上查询地图瓦片）：
+<br/><b>26.10：<span style="color: red;">10</span> 秒。</b> &nbsp; <b>26.11：<span style="color: green;">1.0&ndash;1.9</span> 秒。</b> &nbsp; <span style="color: gray;">MergeTree：0.7&ndash;1.2 秒。</span></p>
+
+<!-- 来源：会话 https://pastila.nl/?cafebabe/b49935a7f1b270aea3605c15033ee804.claude.jsonl （2026-10-16 .. 2026-10-31），此处未重新实测。
+环境设置：三张由 ClickHouse 写入的 adsb.exposed“Planes”数据集 Iceberg 表（INSERT 与 REFRESH ... APPEND INCREMENTAL 物化视图）：
+full（约 3376 亿行）、_sample10（约 334 亿行）、_sample100（约 33.4 亿行）；Parquet，63 列，按 (mercator_morton, time) 排序；
+普通 S3 存储桶，无目录服务，ENGINE = IcebergS3(url, extra_credentials(role_arn = ...))；使用含 50 个副本的 Cloud 预发布服务。
+查询语句：网站在缩放级别 5 / 8 / 12 下的地图瓦片查询，各运行三次，关闭查询缓存。
+  2026-10-20 (26.10.1)：_sample100：Iceberg 在各缩放级别下均为 10–11 秒，MergeTree 为 0.4–0.8 秒；full 表 z12：13 秒 对比 1.2 秒。
+  2026-10-31 (26.11.1.1311)：_sample100：Iceberg 1.9 / 1.3 / 1.0 秒，MergeTree 1.2 / 0.9 / 0.7 秒；
+                             _sample10：4.5 / 4.3 / 3.9 秒 对比 2.0 / 1.7 / 1.5 秒；full：7.9 / 16 / 13 秒（最快几次 6.8 / 5.4 / 2.4 秒）对比 1.8 / 1.7 / 1.3 秒。
+  注意：两次测试之间表的状态也发生了变化（压缩合并、manifest 合并），因此前后对比并非仅由代码改动导致。
+  full 表仍然较慢：它有 3,391 个 manifest，而 manifest 缓存容量为 1,000。
+主要改动：
+  #127099 不再为每个 manifest 或数据文件发送 HEAD 请求——文件大小直接取自表元数据：每次查询 1,678 次 HeadObject（1,007 个数据文件 + 671 个 manifest）-> 2 次。
+  #127094 iceberg_list_only_v_prefixed_metadata_files（默认关闭）：仅列举 metadata/v* 查找最新的 metadata.json；
+          此前每次查询 34 次 ListObjects（约 33,850 个对象名），耗时约 2.6 秒；配合 iceberg_metadata_staleness_ms 大多数查询可降至 0 次。
+  #127085 副本复用发起节点（initiator）的快照：每副本 102 + 68 ≈ 每次查询 3,370 次 ListObjects -> 6 次（50 个副本中仍有 3 个执行了列举）。
+  #127100 在 IO 线程池上预读 manifest，每次最多 64 个（“200 个 manifest、每次读取 400 毫秒时提速 3.2 倍”）。
+  #127782 manifest 解析速度提升约 3 倍。  #126267 获取 metadata.json 从 3 次 GET 和 2 次 LIST 降为 1 次 GET 和 1 次 LIST。
+  #127138 为对象存储与数据湖表引擎提供并行副本支持（parallel_replicas_for_object_storage_tables）。
+  #128433 空闲副本不再抢占其他副本的文件（保持稳定缓存命中）。  #128401 进度条所需总行数直接取自元数据。
+  #131326 发起节点不再串行执行文件列举。
+26.11 中还包含：向 S3 上的 Iceberg 表执行 INSERT 提速约 3 倍（后台上传，#129428）；每次 INSERT 仅生成一个 manifest（#128880）；JOIN 运行时过滤器可裁剪文件、
+行组和数据页（#128145）；仅在位置删除（position delete）需要时保留行顺序——ORDER BY ... LIMIT 最高提速 2.7 倍（#131203）；
+基于 Iceberg 统计信息进行 JOIN 重排序（use_datalake_metadata_statistics）；新增 system.iceberg_metadata_log_entries。
+开发者：Groene AI（大部分请求数优化）、Alexey Milovidov、Konstantin Vedernikov、Melvyn Peignon。 -->
+
+<p style="color: gray; font-size: 14pt; margin-top: 0.3em;">开发者：Groene AI、Alexey Milovidov、Konstantin Vedernikov。</p>
+</section>
+
+<section class="slide">
+<h2>ClickBench 上的 Iceberg</h2>
+
+<p style="margin-top: -0.3em;"><a href="https://benchmark.clickhouse.com/#storage=+iceberg&amp;metric=combined">ClickBench</a> 新增一类评测条目：<b>Iceberg</b>。</p>
+
+<p>&mdash; 每个系统都使用默认设置，通过 REST 目录
+<br/>&emsp; 自行将数据集<b>写入</b> Iceberg 表；
+<br/>&mdash; 随后在自己写入的表上执行查询；
+<br/>&mdash; 加载后不进行任何调优、压缩合并（compaction）或排序。</p>
+
+<p>这同时检验了系统作为写入方和读取方的真实实力。</p>
+
+<p>ClickHouse、DuckDB、StarRocks、Doris、Trino、Presto、Spark、
+<br/>DataFusion、Databend、Opteryx。</p>
+
+<p>示例（c8g.metal-48xl）：ClickHouse 加载耗时 <b>64 秒</b>，热运行 <b>4.95 秒</b>；
+<br/>DuckDB：69 秒与 10.8 秒；StarRocks：183 秒与 9.1 秒。</p>
+
+<!-- 摘自 https://github.com/ClickHouse/ClickBench/blob/main/lib/iceberg/README.md ：“每个系统自行创建 Iceberg 表、将数据集写入其中，
+并在自己写入的表上执行查询。结果同时体现了系统作为 Iceberg 写入方与读取方的表现：系统默认选择的数据文件布局、
+文件大小、编码方式、压缩算法与统计信息都会影响查询性能。”
+规则：通过 Iceberg REST 目录建表，不分区、不排序、使用默认表属性；使用默认设置通过单条 INSERT ... SELECT 从 Parquet 文件导入；
+不做显式优化或维护；加载时间包含提交（commit）耗时；冷运行前会重启系统。
+存储为本机（localhost）上的 SeaweedFS（S3 API + 内置 Iceberg REST 目录）。
+2026-11-24 仓库中的最新结果（加载耗时、数据大小、冷运行总耗时、热运行总耗时）：
+  c8g.metal-48xl：
+    ClickHouse   64 s   11.32 GB   cold 114.6   hot  4.95        DuckDB      69 s   14.21 GB   cold 170.3   hot 10.78
+    StarRocks   183 s   38.70 GB   cold 693.1   hot  9.11        Doris       78 s   11.51 GB   cold 331.3   hot 13.76
+    Databend    124 s   28.89 GB   cold 434.0   hot 25.94        Trino      158 s   10.61 GB   cold 263.6   hot 62.45
+    Presto     1691 s   11.45 GB   cold 317.2   hot 73.10        DataFusion  49 s    9.88 GB   cold 397.3   hot 349.75
+  c6a.4xlarge：ClickHouse 86 s、11.20 GB、cold 92.3、hot 23.56；Opteryx 228 s、cold 111.8、hot 21.61；DuckDB 85 s、cold 229.6、hot 44.20；Spark 326 s、hot 379.8。
+  （在 c6a.4xlarge 上 Opteryx 的热运行总耗时略胜一筹；而在综合指标 combined 上 ClickHouse 在全部三种机型上均排名第一。） -->
+</section>
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/cb_iceberg.png) center / contain no-repeat; background-color: #04293a;">
+<a href="https://benchmark.clickhouse.com/#storage=+iceberg&amp;metric=combined" target="_blank" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%;"></a>
+</section>
+<!-- ClickBench，存储类型“Iceberg”，Combined 指标（相对时间与数据大小），深色主题，截取于 2026-11-24。
+     https://benchmark.clickhouse.com/#storage=+iceberg&metric=combined -->
+
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/back8.jpg); background-size: cover;">
+<h2 style="color: black; -webkit-text-stroke: 1.5px white; paint-order: stroke fill;">附加内容</h2>
+</section>
+
+<section class="slide">
+<h2>Loom：面向编程 Agent 的记忆系统</h2>
+
+<a href="https://clickhouse.com/blog/introducing-loom-agent-memory-that-keeps-up-with-your-code"><img style="float: right; width: 42%; margin: 0 -2em 0.5em 1em;" src="https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/loom.jpg" alt="介绍 Loom：随代码演进的 Agent 记忆"/></a>
+
+<p style="margin-top: -0.3em;"><a href="https://loom.clickhouse.com/"><b>Loom 官网</b></a>
+&middot; <a href="https://loom.clickhouse.com/docs">文档</a>
+&middot; <a href="https://github.com/ClickHouse/loom">GitHub</a>
+<br/>开源项目，基于 ClickHouse 构建。</p>
+
+<p>&mdash; 共享记忆与代码索引位于
+<br/>&emsp; 同一个数据库中；
+<br/>&mdash; 事实记录具备版本管理，
+<br/>&emsp; 并随代码变更持续校验；
+<br/>&mdash; 支持 MCP、HTTP、SDK，
+<br/>&emsp; 提供 Claude Code 与 Codex 插件。</p>
+
+<p>为 GroeneAI 打造。在 <a href="https://loom.clickhouse.com/docs/use-cases/agent-memory#coding-tasks-with-and-without-loom">ClickHouse 代码问答基准</a>上：
+<br/>回答质量从 <b>0.78 &rarr; 0.84</b>，单次提问成本从 <b>$0.21 &rarr; $0.17</b>。</p>
+
+<!-- 摘自文章《Introducing Loom: agent memory that keeps up with your code》（2026-11-13，James Cunningham、Lareb Zafar）：
+“Loom 是一个基于 ClickHouse 构建的开源工具。它为编程 Agent 提供共享代码索引和存放所获知识的场所，使下次会话不必从零开始。”
+“引入 Loom 将 ClickHouse 代码问答的平均回答质量评分从 0.78 提升至 0.84”；单次提问成本从 $0.212 降至 $0.17；
+文件定位准确率从 91.4% 提升至 96.4%；LongMemEval-S：94%（对比使用全量历史的 90%），同时 Token 用量减少约 90%。Apache-2.0 协议。需要 ClickHouse 26.5+。
+“Loom 将记忆与代码索引保存在同一个 ClickHouse 数据库中，共用同一套权限控制。”一次记忆检索会依次执行向量检索、BM25 关键词检索、
+原文分块扫描以及实体图一跳遍历，全部在 ClickHouse 内完成。 -->
+</section>
+
+<section class="slide">
+<h2>JSONBench 回归</h2>
+
+<a href="https://clickhouse.com/blog/jsonbench-is-back-clickhouse-still-leads"><img style="float: right; width: 42%; margin: 0 -2em 0.5em 1em;" src="https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/jsonbench.jpg" alt="JSONBench 回归，ClickHouse 依然领先"/></a>
+
+<p style="margin-top: -0.3em;"><a href="https://benchmark.clickhouse.com/json/"><b>benchmark.clickhouse.com/json</b></a></p>
+
+<p>&mdash; 10 亿条 Bluesky 事件，
+<br/>&emsp; 5 条分析型查询；
+<br/>&mdash; 2025 年 1 月参测系统为 5 个，
+<br/>&emsp; 如今达到 <b>27</b> 个；
+<br/>&mdash; ClickHouse 依然保持领先。</p>
+
+<p>示例（10 亿条文档的聚合查询，冷运行）：
+<br/><b>MongoDB：<span style="color: red;">32 分 26 秒。</span></b> &nbsp; <b>ClickHouse：<span style="color: green;">661 毫秒。</span></b></p>
+
+<p>自首版 JSONBench 以来，JSON 数据类型已有 178 项改进。
+<br/>现已纳入 <a href="https://benchmark.clickhouse.com/versions/#version=-&amp;dataset=+jsonbench&amp;metric=hot&amp;queries=-">ClickHouse 版本基准测试</a>。</p>
+
+<!-- 摘自文章《JSONBench is back, and ClickHouse still leads》（2026-11-16，Tom Schreiber、Mark Needham）：
+“JSONBench 已从 5 个引擎扩展到 27 个。首次发布近两年后，ClickHouse 在相同硬件上的 10 亿文档对比中依然领先。”
+“冷运行下 ClickHouse 在 661 毫秒内返回结果，MongoDB 耗时 32 分 26 秒，两者均运行在相同机型上。”
+“自最初的 JSONBench 以来，我们已为 ClickHouse 原生 JSON 类型交付了 178 项改动。”最初的 5 个系统为：ClickHouse、MongoDB、Elasticsearch、DuckDB、PostgreSQL。
+版本基准测试中的 jsonbench（热运行，5 条查询，c7a.4xlarge，来自结果文件）：26.10 为 1.06 秒；master 为 0.49 秒。 -->
+</section>
+
+<section class="slide">
+<h2>天空变空的那一天</h2>
+
+<p style="margin-top: -0.3em;">2026 年 11 月 13 日（星期五）：美国联邦航空局（FAA）系统故障导致全美空中交通停飞。</p>
+
+<p>将全天变化渲染为动画，数据来自 <a href="https://adsb.exposed/">adsb.exposed</a>：
+<br/>&mdash; ClickHouse 中的 3800 亿行 ADS-B 数据；
+<br/>&mdash; 共 288 帧，每 5 分钟一帧；
+<br/>&mdash; 通过一条带 <b>FORMAT PNG</b> 的 SQL 查询直接渲染：
+<br/>&emsp; 地图、时钟、时间轴乃至字体本身都来自查询结果行；
+<br/>&mdash; 全部帧在 31 秒内写出完成。</p>
+
+<p>每小时在空飞机数：美东时间 14:00 为 <b>14,957</b> 架 &rarr; 20:00 降至 <b>2,131</b> 架。</p>
+
+<p><a href="https://clickhouse.com/blog/faa-outage-clickhouse-format-png">clickhouse.com/blog/faa-outage-clickhouse-format-png</a></p>
+
+<!-- 摘自文章《The day the sky emptied: rendering the FAA outage with ClickHouse FORMAT PNG》（2026-11-18，Alexey Milovidov）：
+仅使用 SQL 和 FORMAT PNG（包含一套 3x5 点阵字体），基于 3800 亿行的 adsb.exposed 表 planes_mercator 渲染 2026-11-13 全美空中交通动画（288 帧，每 5 分钟一帧）。
+每小时在空飞机数（该帧内唯一 ICAO 地址数）：美东时间 14:00 为 14,957 架，20:00 为 2,131 架；FL180 高度以上：5,995 -> 559。
+4250 万个位置点转为 900 万个像素行；渲染过程输出约 1.3 亿行并在 31 秒内写出全部帧。基于 ClickHouse 26.10 制作。 -->
+</section>
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/faa_outage.png) center / contain no-repeat; background-color: #000;">
+<a href="https://clickhouse.com/blog/faa-outage-clickhouse-format-png" target="_blank" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%;"></a>
+</section>
+<!-- pictures/faa_outage.png 是该文章中由 ClickHouse 渲染的动态 PNG（1456x930，288 帧，每帧 80 毫秒 = 23 秒，24.7 MB）：
+     https://raw.githubusercontent.com/ClickHouse/adsb.exposed/faa-outage-2026-11-13/faa-outage-2026-11-13/faa-outage-2026-11-13.png
+     循环播放。同一动画的 MP4 版本：https://clickhouse.com/uploads/faa_outage_2026_11_13_57ddad198a.mp4 （27.5 MB）。 -->
+
+<section class="slide">
+<h2>ClickHouse Observability</h2>
+
+<a href="https://clickhouse.com/blog/announcing-clickhouse-observability"><img style="float: right; width: 42%; margin: 0 -2em 0.5em 1em;" src="https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/launch_observability.jpg" alt="发布 ClickHouse Observability"/></a>
+
+<p style="margin-top: -0.3em;">11 月 9 日发布，进入公开测试（Public Beta）。</p>
+
+<p>ClickHouse Cloud 上的全托管可观测性服务，
+<br/>底层由开源项目 <b>ClickStack</b> 驱动。</p>
+
+<p>&mdash; 面向 SRE 及其 Agent；
+<br/>&mdash; 日志与 Trace 每 GB <b>$0.20</b>；
+<br/>&mdash; 指标每百万个数据点 <b>$0.10</b>。</p>
+
+<!-- 摘自《Announcing ClickHouse Observability - fully managed observability on ClickHouse Cloud》（2026-11-09，Mike Shi）：public beta；
+“面向 SRE 及其 Agent 的全托管可观测性解决方案，由 ClickHouse Cloud 与开源 ClickStack 提供支持”；
+定价：日志和 Trace 每 GB $0.20，指标每百万个数据点 $0.10。属于总览公告“The largest expansion of ClickHouse yet”的一部分
+（https://clickhouse.com/blog/announcing-clickhouse-platform-largest-expansion ，超过 5,000 家客户）。 -->
+</section>
+
+<section class="slide">
+<h2>ClickHouse Security</h2>
+
+<a href="https://clickhouse.com/blog/introducing-clickhouse-security-agentic-siem"><img style="float: right; width: 42%; margin: 0 -2em 0.5em 1em;" src="https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/launch_security.jpg" alt="ClickHouse Security 开启私有预览"/></a>
+
+<p style="margin-top: -0.3em;">11 月 9 日发布，进入私有预览（Private Preview）。</p>
+
+<p>基于 RunReveal 构建的
+<br/>Agentic <b>SIEM</b> 平台。</p>
+
+<p>&mdash; 运行在你自己的 ClickHouse Cloud 服务上；
+<br/>&mdash; 支持 100+ 日志源集成；
+<br/>&mdash; 预览期间免费使用。</p>
+
+<!-- 摘自《Introducing ClickHouse Security in private preview, built on RunReveal》（2026-11-09，Evan Johnson）：运行在你自己的 ClickHouse Cloud 服务上的“Agentic SIEM”；
+支持 100+ 集成；预览期间免费。 -->
+</section>
+
+<section class="slide">
+<h2>Langfuse 中的 AI Gateway</h2>
+
+<a href="https://clickhouse.com/blog/langfuse-ai-gateway"><img style="float: right; width: 42%; margin: 0 -2em 0.5em 1em;" src="https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/launch_gateway.jpg" alt="介绍 Langfuse AI Gateway"/></a>
+
+<p style="margin-top: -0.3em;">11 月 9 日发布，进入公开测试（Public Beta）。</p>
+
+<p>“一个开源入口，统一管理
+<br/>公司内部的全部 AI 使用”。</p>
+
+<p>&mdash; MIT 许可证；
+<br/>&mdash; 仅 22 MB 的 Docker 镜像；
+<br/>&mdash; Langfuse 将其 Trace 数据存储在 ClickHouse 中。</p>
+
+<!-- 摘自《Langfuse launches AI Gateway》（2026-11-09；原文地址 https://langfuse.com/blog/introducing-gateway ；Marc Klingen、Tobias Wochinger、
+Hassieb Pakzad、Leonard Wolters）：public beta；“一个开源入口，统一管理公司内部的全部 AI 使用”；MIT 许可证，22MB Docker 镜像。
+Langfuse 基于 ClickHouse 运行（并于今年早些时候加入了 ClickHouse）。 -->
+</section>
+
+<section class="slide">
+<h2>Managed Postgres 正式可用（GA）</h2>
+
+<a href="https://clickhouse.com/blog/managed-postgres-ga-xata-acquisition"><img style="float: right; width: 42%; margin: 0 -2em 0.5em 1em;" src="https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/launch_postgres.jpg" alt="ClickHouse Managed Postgres 正式可用与收购 Xata"/></a>
+
+<p style="margin-top: -0.3em;">11 月 9 日：在 AWS 上正式可用（GA）。</p>
+
+<p>&mdash; 基于本地 NVMe 的 Postgres：
+<br/>&emsp; OLTP 工作负载性能提升 2&ndash;10 倍；
+<br/>&mdash; 原生连接至 ClickHouse；
+<br/>&mdash; 已服务数百家生产客户。</p>
+
+<p><b>Xata</b> 加入 ClickHouse：支持瞬时分支与克隆、
+<br/>自动休眠与缩容至零 &mdash; 面向 Agent 的 Postgres。</p>
+
+<!-- 摘自《ClickHouse Managed Postgres goes GA and Xata acquisition brings agentic capabilities to the service》（2026-11-09，Sai Srirampur）：
+“我们基于本地 NVMe 的 Postgres 服务带来了最高 10 倍的性能提升……目前已支持数百家生产客户”；
+“本地 NVMe 存储为 OLTP 工作负载带来 2–10 倍性能提升”；AWS 已正式可用（GA），GCP 处于私有预览；
+“借助 Xata……基于 Xatastor 写时复制存储实现瞬时分支与克隆、自动休眠与缩容至零”。 -->
+</section>
+
+<section class="slide">
+<h2>可观测性 UI 迎来新生</h2>
+
+<a href="https://clickhouse.com/blog/observability-ui-is-dead-whats-next"><img style="float: right; width: 42%; margin: 0 -2em 0.5em 1em;" src="https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/obs_ui.jpg" alt="我们熟知的可观测性 UI 已死，接下来会是什么？"/></a>
+
+<p style="margin-top: -0.3em;">满意度最高的可观测性用户，
+<br/>往往会自己构建 UI。</p>
+
+<p><b>Observability Apps</b>，私有预览：</p>
+
+<p>&mdash; 用提示词描述你想要的应用；
+<br/>&mdash; 由 Agent 基于你的实时数据，通过 SQL
+<br/>&emsp; 构建交互式应用；
+<br/>&mdash; 应用运行在沙箱中，以当前查看者的权限
+<br/>&emsp; 执行只读查询。</p>
+
+<!-- 摘自《The observability UI as we know it is dead. So what comes next?》（2026-11-09，Alex Fedotyev）：指出满意度最高的可观测性用户
+会自己构建 UI（如 Anthropic、DoorDash、Tesla、Netflix）；发布 ClickHouse Observability Apps（私有预览）：用提示词描述应用，
+由 Agent 通过 SQL 基于实时数据构建交互式应用；应用运行在沙箱化的 iframe 中，并以查看者的权限执行只读查询。 -->
+</section>
+
+<section class="slide" style="background: #000 url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/obs_apps.jpg) center / contain no-repeat; padding: 0;">
+<a href="https://clickhouse.com/blog/observability-ui-is-dead-whats-next" target="_blank" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%;"></a>
+</section>
+<!-- ClickHouse Observability Apps，四张截图：提示词输入框（“What should we build?”：“Build me an app that lists and visualizes our infrastructure maps
+     around critical user journeys ...”）、生成的“Critical Journey Infra Map”应用、功能开关发布应用，以及“Payment success by card type”。
+     截取自文章 https://clickhouse.com/blog/observability-ui-is-dead-whats-next 中的示例视频
+     （YouTube：nccDU730ud4、0qqL6UONWZU、y36V30U_sTo；概览视频：tS0uNbeAtBU），每张 1280x720 —— 在测试机无法播放或下载 YouTube 视频的条件下已是最清晰版本。
+     以 2x2 拼图呈现，使每张截图以约一半尺寸展示。
+     作者不希望直接在幻灯片中嵌入 YouTube 视频（有声音、UI 模糊）。如有原始高清截图可替换。 -->
+
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/wing.jpg); background-size: cover;">
+<h2>线下交流会</h2>
+<p style="line-height: 1.3; margin-top: -2.2em; font-size: 18pt;">
+<br/><span class="hilite">&mdash; 🇦🇪 迪拜：Langfuse 工作坊，11 月 25 日 &nbsp;·&nbsp; 🇰🇷 首尔，11 月 25 日</span>
+<br/><span class="hilite">&mdash; 🇨🇾 利马索尔：使用 ClickHouse 扩展数据系统，11 月 26 日</span>
+<br/><span class="hilite">&mdash; 🇨🇦 蒙特利尔，11 月 26 日 &nbsp;·&nbsp; 🇮🇳 班加罗尔，11 月 26 日 &nbsp;·&nbsp; 🇸🇬 新加坡，11 月 26 日</span>
+<br/><span class="hilite">&mdash; 🇺🇸 拉斯维加斯：AWS re:Invent 派对之夜（House Party），12 月 1 日</span>
+<br/><span class="hilite">&mdash; 🇩🇪 柏林：Langfuse 黑客松，12 月 1 日 &nbsp;·&nbsp; 🇩🇪 慕尼黑：AI 构建者，12 月 3 日</span>
+<br/><span class="hilite">&mdash; 🇫🇷 巴黎：Mistral 与 ClickHouse 联合黑客松，12 月 5 日</span>
+<br/><span class="hilite">&mdash; 🇦🇺 墨尔本，12 月 8 日 &nbsp;·&nbsp; 🇦🇺 悉尼，12 月 9 日 &nbsp;·&nbsp; 🇮🇳 班加罗尔，12 月 10 日</span>
+<br/><span class="hilite">&mdash; 🇺🇸 达拉斯，12 月 9 日 &nbsp;·&nbsp; 🇺🇸 纽约，12 月 10 日：Holiday House</span>
+<br/><span class="hilite">&mdash; 🇨🇴 波哥大：ClickStack 培训与交流会，12 月 15 日</span>
+<br/><span class="hilite">&mdash; 🇦🇺 墨尔本：数据之夜，12 月 15 日</span>
+<br/><span class="hilite">&mdash; 🇬🇧 伦敦：Craven Cottage 的 kickoff() 交流活动，12 月 17 日</span>
+<br/><span class="hilite">&mdash; 🇺🇸 盐湖城：Holiday House，12 月 17 日</span>
+</p>
+</section>
+<!-- 来自 2026-11-24 的 https://clickhouse.com/company/events 与 Luma 日历“ClickHouse Events”：发布会（11 月 24 日）之后的线下活动。
+     利马索尔，11 月 26 日：在 Luma 上为“Scaling Data Systems with ClickHouse Cyprus Meetup”，18:30，The Warehouse by IT Quarter（events 页面称之为
+     “AI Builders and Databases Cyprus”）。蒙特利尔：Maxa x ClickHouse Data Developer Meetup（events 页面标为多伦多；Luma 标为蒙特利尔）。
+     首尔：ClickHouse x OliveYoung x NxtCloud。新加坡：“See What Your Agent Did: Trace it. Debug it. Ship it.”。班加罗尔 11 月 26 日：The Agentic Data Stack。
+     re:Invent：唯一列出的活动是 House Party（12 月 1 日晚 9 点，Intrigue Nightclub，仅限受邀）。三城系列活动为“Logs, metrics and traces at scale,
+     without the bill shock”（墨尔本 12 月 8 日、悉尼 12 月 9 日、班加罗尔 12 月 10 日）。达拉斯 = Grapevine（Gaylord Texan）。2027 年 1–2 月暂未列出活动。
+     未列出即将举行的“Open House”活动，因此没有 Open House 幻灯片（openhouse_tour.jpg 已复制但未使用）。 -->
+
+<section class="slide">
+<h2>阅读角 📖</h2>
+
+<a href="https://clickhouse.com/blog/meet-groeneai-our-autonomous-contributor-to-clickhouse"><img style="float: right; width: 20%; margin-right: -3em; image-rendering: pixelated; margin-top: -1em;" src="https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/qr_groeneai.png" alt="二维码：clickhouse.com/blog/meet-groeneai-our-autonomous-contributor-to-clickhouse"/></a>
+
+<p><a href="https://clickhouse.com/blog/">https://clickhouse.com/blog/</a></p>
+
+<p style="line-height: 1.5; margin-right: -5em;">
+&mdash; 认识 GroeneAI：ClickHouse 的自主贡献者
+<br/>&mdash; 介绍 Loom：随代码演进的 Agent 记忆
+<br/>&mdash; 我们熟知的可观测性 UI 已死
+<br/>&mdash; Agentic Analytics 基准测试：第二轮与 Jev
+<br/>&mdash; 全新的基于代价的 JOIN 优化器
+<br/>&mdash; JSONBench 回归，ClickHouse 依然领先
+<br/>&mdash; 天空变空的那一天：用 FORMAT PNG 呈现 FAA 停飞事件
+<br/>&mdash; 使用时间序列基础模型进行预测
+<br/>&mdash; 三大云平台上的节点可靠性对比
+</p>
+</section>
+<!-- 前五篇为作者清单，其余为 2026-10-22 .. 2026-11-23 来自 https://clickhouse.com/blog 的文章——挑选必读内容。
+     其他候选文章：“More load is faster: Tuning Postgres read replicas”（11 月 17 日）、“Why Front migrated from Elasticsearch to ClickHouse”（11 月 18 日）、
+     “How OpenRouter observes 740 million LLM requests a day”（11 月 2 日）、“ClickHouse and Amazon S3 Tables”（11 月 11 日）、“Power BI Arrow Flight connector”（11 月 19 日）、
+     “Fencing a Postgres primary that might still be alive”（11 月 4 日）、“The largest expansion of ClickHouse yet”（11 月 9 日）、“$1.5 billion-plus agreement with AWS”（11 月 23 日）。
+     URL 列表（于 2026-11-24 全部返回 200）：
+     https://clickhouse.com/blog/meet-groeneai-our-autonomous-contributor-to-clickhouse （10 月 29 日；提交 4,400+ PR，合入 3,100+，合入率 86.5%）
+     https://clickhouse.com/blog/introducing-loom-agent-memory-that-keeps-up-with-your-code （11 月 13 日）
+     https://clickhouse.com/blog/observability-ui-is-dead-whats-next （11 月 9 日）
+     https://clickhouse.com/blog/agentic-analytics-benchmark-round-two （10 月 20 日）、https://clickhouse.com/blog/agentic-analytics-benchmark-jev （10 月 27 日）
+     https://clickhouse.com/blog/the-new-cost-based-join-optimizer-with-reordering-support-for-non-inner-joins （10 月 28 日）
+     https://clickhouse.com/blog/jsonbench-is-back-clickhouse-still-leads （11 月 16 日）、https://clickhouse.com/blog/faa-outage-clickhouse-format-png （11 月 18 日）
+     https://clickhouse.com/blog/clickhouse-time-series-foundation-models （11 月 17 日）、https://clickhouse.com/blog/node-reliability-across-three-clouds （11 月 19 日）
+     二维码 -> https://clickhouse.com/blog/meet-groeneai-our-autonomous-contributor-to-clickhouse -->
+
+
+<section class="slide" style="background: url(https://raw.githubusercontent.com/ClickHouse/ClickHouse-presentations/master/2026-release-26.11/pictures/back10.jpg); background-size: cover; background-position: right; text-shadow: black 0 0 5px;">
+<h2 style="color: white; margin-left: 0em;">问答</h2>
+</section>
+
+<section class="slide" style="background: black; padding: 0;">
+<iframe style="width: 100%; height: 100%; position: absolute; top: 0; left: 0;" src="https://www.youtube.com/embed/h8EXa4HcSfw" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</section>
+
+    <div class="progress"></div>
+    <script src="https://presentations.clickhouse.com/shower/shower.js"></script>
+
+    <!--Video plugin-->
+    <link rel="stylesheet" href="https://presentations.clickhouse.com/shower/shower-video.css">
+    <script src="https://presentations.clickhouse.com/shower/shower-video.js"></script>
+    <!--/Video plugin-->
+<footer class="badge">
+    <a href="https://presentations.clickhouse.com/">ClickHouse Theater</a>
+</footer>
+</body>
+</html>

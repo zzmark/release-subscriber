@@ -28,10 +28,10 @@ features:
 | --- | --- | --- |
 | Vaultwarden | 1.37.5 | [查看](./vaultwarden/) |
 | Logto | 1.47.0 | [查看](./logto/) |
-| Paseo | 0.20.2 | [查看](./paseo/) |
-| HyperDX | 2.47.0 | [查看](./hyperdx/) |
-| ClickHouse | 26.10 | [查看](./clickhouse/) |
+| Paseo | 0.21.1 | [查看](./paseo/) |
+| HyperDX | 2.48.0 | [查看](./hyperdx/) |
+| ClickHouse | 26.11 | [查看](./clickhouse/) |
 | Gitea | 28.4.0 | [查看](./gitea/) |
-| Metabase | 65.8 | [查看](./metabase/) |
+| Metabase | 65.9 | [查看](./metabase/) |
 | Gitea Runner | 6.2.0 | [查看](./gitea-runner/) |
-| Chrome | 159 | [查看](./chrome/) |
+| Chrome | 160 | [查看](./chrome/) |

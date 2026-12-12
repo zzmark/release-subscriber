@@ -10,6 +10,7 @@ Metabase 是用于查询、分析和展示数据的商业智能平台。从主�
 
 | 版本 | 发布时间（UTC） | EOL 时间 | 更新总结 | 原始 Changelog | 中文 Changelog | 官网 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 65.9 | 2026-12-08 | 2027-01-01 | [查看](./65.9/) | [English](./65.9/changelog.md) | [简体中文](./65.9/changelog.zh.md) | [65.9](https://www.metabase.com/changelog/65#metabase-659) |
 | 65.8 | 2026-12-04 | 2027-01-01 | [查看](./65.8/) | [English](./65.8/changelog.md) | [简体中文](./65.8/changelog.zh.md) | [65.8](https://www.metabase.com/changelog/65#metabase-658) |
 | 65.7 | 2026-11-29 | 2027-01-01 | [查看](./65.7/) | [English](./65.7/changelog.md) | [简体中文](./65.7/changelog.zh.md) | [65.7](https://www.metabase.com/changelog/65#metabase-657) |
 | 65.6 | 2026-11-18 | 2027-01-01 | [查看](./65.6/) | [English](./65.6/changelog.md) | [简体中文](./65.6/changelog.zh.md) | [65.6](https://www.metabase.com/changelog/65#metabase-656) |
@@ -17,6 +18,7 @@ Metabase 是用于查询、分析和展示数据的商业智能平台。从主�
 | 65.3 | 2026-11-06 | 2027-01-01 | [查看](./65.3/) | [English](./65.3/changelog.md) | [简体中文](./65.3/changelog.zh.md) | [65.3](https://www.metabase.com/changelog/65#metabase-653) |
 | 65.2 | 2026-10-30 | 2027-01-01 | [查看](./65.2/) | [English](./65.2/changelog.md) | [简体中文](./65.2/changelog.zh.md) | [65.1-65.2](https://www.metabase.com/changelog/65#metabase-651-652) |
 | 65.1 | 2026-10-30 | 2027-01-01 | [查看](./65.1/) | [English](./65.1/changelog.md) | [简体中文](./65.1/changelog.zh.md) | [65.1-65.2](https://www.metabase.com/changelog/65#metabase-651-652) |
+| 64.11 (LTS) | 2026-12-08 | 2027-12-01 | [查看](./64.11/) | [English](./64.11/changelog.md) | [简体中文](./64.11/changelog.zh.md) | [64.11](https://www.metabase.com/changelog/64#metabase-6411) |
 | 64.10 (LTS) | 2026-12-04 | 2027-12-01 | [查看](./64.10/) | [English](./64.10/changelog.md) | [简体中文](./64.10/changelog.zh.md) | [64.10](https://www.metabase.com/changelog/64#metabase-6410) |
 | 64.9 (LTS) | 2026-11-29 | 2027-12-01 | [查看](./64.9/) | [English](./64.9/changelog.md) | [简体中文](./64.9/changelog.zh.md) | [64.9](https://www.metabase.com/changelog/64#metabase-649) |
 | 64.8 (LTS) | 2026-11-18 | 2027-12-01 | [查看](./64.8/) | [English](./64.8/changelog.md) | [简体中文](./64.8/changelog.zh.md) | [64.8](https://www.metabase.com/changelog/64#metabase-648) |
@@ -30,7 +32,7 @@ Metabase 是用于查询、分析和展示数据的商业智能平台。从主�
 | 61.x | 2026-09-01 | 2026-09-01 | [查看](./61.x/) | [English](./61.x/changelog.md) | [简体中文](./61.x/changelog.zh.md) | [61](https://www.metabase.com/changelog/61) |
 | 60.x | 2026-09-01 | 2026-09-01 | [查看](./60.x/) | [English](./60.x/changelog.md) | [简体中文](./60.x/changelog.zh.md) | [60](https://www.metabase.com/changelog/60) |
 | 59.x | 2026-09-01 | 2026-09-01 | [查看](./59.x/) | [English](./59.x/changelog.md) | [简体中文](./59.x/changelog.zh.md) | [59](https://www.metabase.com/changelog/59) |
-| 58.x (LTS) | 2026-12-04 | 2027-02-17 | [查看](./58.x/) | [English](./58.x/changelog.md) | [简体中文](./58.x/changelog.zh.md) | [58](https://www.metabase.com/changelog/58) |
+| 58.x (LTS) | 2026-12-08 | 2027-02-17 | [查看](./58.x/) | [English](./58.x/changelog.md) | [简体中文](./58.x/changelog.zh.md) | [58](https://www.metabase.com/changelog/58) |
 | 57.x | 2026-06-08 | 2026-05-31 | [查看](./57.x/) | [English](./57.x/changelog.md) | [简体中文](./57.x/changelog.zh.md) | [57](https://www.metabase.com/changelog/57) |
 | 56.x | 2026-05-07 | 2026-05-31 | [查看](./56.x/) | [English](./56.x/changelog.md) | [简体中文](./56.x/changelog.zh.md) | [56](https://www.metabase.com/changelog/56) |
 | 55.x | 2026-05-07 | 2026-05-31 | [查看](./55.x/) | [English](./55.x/changelog.md) | [简体中文](./55.x/changelog.zh.md) | [55](https://www.metabase.com/changelog/55) |

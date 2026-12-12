@@ -3,7 +3,36 @@
 - [Official changelog](https://www.metabase.com/changelog/58)
 - [Version support](https://www.metabase.com/version-support)
 - Release date: `2025-12-17` | Support status: Active Long-Term Support (LTS) | End of life (EOL): `2027-02-17`
-- Consolidated releases (34 public releases + 1 private security range `58.23–58.30`, newest first): `58.44`, `58.43`, `58.42`, `58.41`, `58.40`, `58.39`, `58.38`, `58.37`, `58.35`, `58.34`, `58.33`, `58.32`, `58.31`, `58.23–58.30`, `58.22`, `58.21`, `58.20`, `58.19`, `58.18`, `58.17`, `58.16`, `58.15`, `58.13`, `58.12`, `58.11`, `58.10`, `58.9`, `58.8`, `58.7`, `58.6`, `58.5`, `58.4`, `58.3`, `58.2`, `58.1`
+- Consolidated releases (35 public releases + 1 private security range `58.23–58.30`, newest first): `58.45`, `58.44`, `58.43`, `58.42`, `58.41`, `58.40`, `58.39`, `58.38`, `58.37`, `58.35`, `58.34`, `58.33`, `58.32`, `58.31`, `58.23–58.30`, `58.22`, `58.21`, `58.20`, `58.19`, `58.18`, `58.17`, `58.16`, `58.15`, `58.13`, `58.12`, `58.11`, `58.10`, `58.9`, `58.8`, `58.7`, `58.6`, `58.5`, `58.4`, `58.3`, `58.2`, `58.1`
+
+## Metabase 58.45
+
+[Official changelog](https://www.metabase.com/changelog/58#metabase-5845)
+
+### Upgrading | 58.45
+
+#### Metabase Open Source | 58.45
+
+- Docker image: [`metabase/metabase:v0.58.45.x`](https://hub.docker.com/r/metabase/metabase/tags)
+- [JAR download](https://downloads.metabase.com/v0.58.45.x/metabase.jar)
+
+#### Metabase Enterprise | 58.45
+
+- Docker image: [`metabase/metabase-enterprise:v1.58.45.x`](https://hub.docker.com/r/metabase/metabase-enterprise/tags)
+- [JAR download](https://downloads.metabase.com/enterprise/v1.58.45.x/metabase.jar)
+
+### Enhancements | 58.45
+
+#### Other
+
+- Refine subscription unsubscribe behavior [#88864](https://github.com/metabase/metabase/pull/88864)
+
+### Bug fixes | 58.45
+
+#### Administration
+
+- Security Center tells admins to “Update to X or later” right after they upgrade to X [#85765](https://github.com/metabase/metabase/issues/85765)
+- Un-hiding a table breaks serialization imports [#77628](https://github.com/metabase/metabase/issues/77628)
 
 ## Metabase 58.44
 
