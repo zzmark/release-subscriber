@@ -3,7 +3,70 @@
 - [官方更新日志](https://www.metabase.com/changelog/58)
 - [版本支持周期](https://www.metabase.com/version-support)
 - 首发日期：`2025-12-17`｜支持状态：长期支持版（LTS，仍在官方支持期内）｜停止支持（EOL）：`2027-02-17`
-- 整合版本（共 35 个公开版本，另含 1 个私有安全修复区间 `58.23–58.30`，按版本号降序排列）：`58.45`、`58.44`、`58.43`、`58.42`、`58.41`、`58.40`、`58.39`、`58.38`、`58.37`、`58.35`、`58.34`、`58.33`、`58.32`、`58.31`、`58.23–58.30`、`58.22`、`58.21`、`58.20`、`58.19`、`58.18`、`58.17`、`58.16`、`58.15`、`58.13`、`58.12`、`58.11`、`58.10`、`58.9`、`58.8`、`58.7`、`58.6`、`58.5`、`58.4`、`58.3`、`58.2`、`58.1`
+- 整合版本（共 37 个公开版本，另含 1 个私有安全修复区间 `58.23–58.30`，按版本号降序排列）：`58.47`、`58.46`、`58.45`、`58.44`、`58.43`、`58.42`、`58.41`、`58.40`、`58.39`、`58.38`、`58.37`、`58.35`、`58.34`、`58.33`、`58.32`、`58.31`、`58.23–58.30`、`58.22`、`58.21`、`58.20`、`58.19`、`58.18`、`58.17`、`58.16`、`58.15`、`58.13`、`58.12`、`58.11`、`58.10`、`58.9`、`58.8`、`58.7`、`58.6`、`58.5`、`58.4`、`58.3`、`58.2`、`58.1`
+
+## Metabase 58.47
+
+[官方更新日志](https://www.metabase.com/changelog/58#metabase-5847)
+
+### 升级 | 58.47
+
+#### Metabase 开源版 | 58.47
+
+- Docker 镜像： [`metabase/metabase:v0.58.47.x`](https://hub.docker.com/r/metabase/metabase/tags)
+- [下载 JAR](https://downloads.metabase.com/v0.58.47.x/metabase.jar)
+
+#### Metabase 商业版 | 58.47
+
+- Docker 镜像： [`metabase/metabase-enterprise:v1.58.47.x`](https://hub.docker.com/r/metabase/metabase-enterprise/tags)
+- [下载 JAR](https://downloads.metabase.com/enterprise/v1.58.47.x/metabase.jar)
+
+### 改进 | 58.47
+
+#### 管理
+
+- 仅当主机、端口、安全模式和用户名均未更改时，才会复用已保存的 SMTP 密码 [#90660](https://github.com/metabase/metabase/pull/90660)
+- 新增 admin-write-public-read 设置可见性，并在更早阶段拒绝已禁用的密码登录 [#89661](https://github.com/metabase/metabase/pull/89661)
+- 安全中心现已向试用订阅开放 [#90322](https://github.com/metabase/metabase/pull/90322)
+
+### 错误修复 | 58.47
+
+#### 管理
+
+- 修复包含字母数字混合段的环境变量被错误转换，导致显示为未设置或读取错误值的问题 [#83713](https://github.com/metabase/metabase/issues/83713)
+
+## Metabase 58.46
+
+[官方更新日志](https://www.metabase.com/changelog/58#metabase-5846)
+
+### 升级 | 58.46
+
+#### Metabase 开源版 | 58.46
+
+- Docker 镜像： [`metabase/metabase:v0.58.46.x`](https://hub.docker.com/r/metabase/metabase/tags)
+- [下载 JAR](https://downloads.metabase.com/v0.58.46.x/metabase.jar)
+
+#### Metabase 商业版 | 58.46
+
+- Docker 镜像： [`metabase/metabase-enterprise:v1.58.46.x`](https://hub.docker.com/r/metabase/metabase-enterprise/tags)
+- [下载 JAR](https://downloads.metabase.com/enterprise/v1.58.46.x/metabase.jar)
+
+### 改进 | 58.46
+
+#### 管理
+
+- 管理员现可通过环境变量 MB_ALLOW_CONNECTION_PARAMETERS 或系统属性 mb.allow.connection.parameters 重新允许使用受限数据库连接参数（例如 Athena 的 ConnectionProvider） [#89449](https://github.com/metabase/metabase/pull/89449)
+
+#### 查询
+
+- 修复较早查询阶段使用与显式关联相同的外键时隐式关联列的检测问题 [#89771](https://github.com/metabase/metabase/pull/89771)
+
+### 错误修复 | 58.46
+
+#### 管理
+
+- 修复取消 Cloud 迁移后调度器停止且不再重启的问题 [#84138](https://github.com/metabase/metabase/issues/84138)
+- 修复在启用连接模拟的数据库上执行自定义数据操作（Action）失败并报错“Must be a single select statement”的问题 [#73396](https://github.com/metabase/metabase/pull/73396)
 
 ## Metabase 58.45
 

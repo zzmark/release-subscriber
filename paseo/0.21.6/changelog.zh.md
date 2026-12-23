@@ -1,0 +1,28 @@
+## 0.21.6 - 2026-12-17
+
+### 修复
+
+- 修复在 iOS 上沿底部主屏幕指示条上滑切换应用或拖拽抽屉被中断时，侧栏遮罩卡在半开状态直至强制关闭应用的问题 ([#13626](https://github.com/getpaseo/paseo/pull/13626))
+- 修复已保存的工作区标签包含不受支持的颜色时导致 Paseo 启动失败的问题，现会回退为默认紫罗兰色并保留标签名称与关联分配 ([#13573](https://github.com/getpaseo/paseo/pull/13573))
+- 修复在 Android 正式构建版中块级数学公式（`$$ ... $$`）渲染为空白区域的问题 ([#13479](https://github.com/getpaseo/paseo/pull/13479))
+- 修复在 Android 端无法选中或复制 Markdown 表格单元格内文字的问题 ([#13466](https://github.com/getpaseo/paseo/pull/13466)，由 @LiebeLee 贡献)
+- 修复 Android 内联消息输入框在增减行数时发生跳动或短暂闪现空白帧的问题 ([#13430](https://github.com/getpaseo/paseo/pull/13430))
+- 修复在文件编辑器中使用 `Cmd+/`（或 `Ctrl+/`）无法为 TypeScript、JavaScript、JSX/TSX、Python、Go、Rust、CSS、HTML、Markdown、YAML 等语言切换注释的问题 ([#6076](https://github.com/getpaseo/paseo/pull/6076)，由 @3ae3ae 贡献)
+- 修复在 Web 端与桌面端宽窗口中打开或关闭“资源管理器”侧栏移动消息输入框位置时，斜杠命令选择器停留在原位未跟随移动的问题 ([#13482](https://github.com/getpaseo/paseo/pull/13482))
+- 修复 Web 端与桌面端终端将调色板颜色查询响应泄漏到 Pi 等 CLI 程序标准输入中的问题 ([#13421](https://github.com/getpaseo/paseo/pull/13421))
+- 修复在用户说话期间到达或空转写轮次之后到达的语音回复被语音模式丢弃的问题 ([#13393](https://github.com/getpaseo/paseo/pull/13393))
+- 修复启用终端 Agent hook 的 Claude Code 终端在等待权限确认或问题对话框时仍被标记为运行中的问题 ([#13177](https://github.com/getpaseo/paseo/pull/13177))
+- 修复时间线中的 Codex 网页搜索条目遗漏返回结果标题与链接的问题 ([#12246](https://github.com/getpaseo/paseo/pull/12246)，由 @luoph、@RRD-dev 贡献)
+- 修复当提供方回显省略客户端消息 ID 时，Codex 引导追问消息在时间线中重复显示两次的问题 ([#13571](https://github.com/getpaseo/paseo/pull/13571)，由 @iqshen 贡献)
+- 修复当模型请求停止产生事件或收到不支持的扩展对话框请求时，Oh My Pi（OMP）轮次持续卡在运行中状态的问题 ([#13163](https://github.com/getpaseo/paseo/pull/13163)，由 @r-moiseev 贡献)
+- 修复 OpenCode 在响应被过滤或模型目录限制查询失败时丢失步骤上下文 Token 更新的问题 ([#13230](https://github.com/getpaseo/paseo/pull/13230)，由 @chanhopk 贡献)
+- 修复 Claude Code 后台任务通知在**导入会话**预览中替换用户提示词的问题 ([#13425](https://github.com/getpaseo/paseo/pull/13425)，由 @wzh4464 贡献)
+- 修复包含大型系统提示词的 Pi 会话在**导入会话**中显示为无标题的问题 ([#13577](https://github.com/getpaseo/paseo/pull/13577))
+- 修复在 Linux 上通过 Flatpak 安装的 Zed 未出现在**在编辑器中打开**列表中的问题 ([#5718](https://github.com/getpaseo/paseo/pull/5718))
+- 修复 Paseo worktrees 根目录下残留的已归档 worktree 文件夹作为独立条目出现在**项目**建议列表中的问题 ([#13330](https://github.com/getpaseo/paseo/pull/13330)，由 @tic-top 贡献)
+- 修复 GitLab 与 Gitea MR 刷新失败时仅报告通用 CLI 命令失败而未指出异常响应字段名称的问题 ([#13593](https://github.com/getpaseo/paseo/pull/13593))
+- 修复 `paseo run --output-schema` 在未声明原生结构化输出支持的插件提供方（如 Muse）上执行失败的问题 ([#13494](https://github.com/getpaseo/paseo/pull/13494))
+- 修复 Web 端和桌面端插件时间线卡片中的长连续无断行文本溢出卡片边界的问题 ([#13275](https://github.com/getpaseo/paseo/pull/13275)，由 @alfred0zhu 贡献)
+- 修复当仅存在基础语言翻译时，区域语言环境的本地化插件概览错误回退为英文的问题 ([#13343](https://github.com/getpaseo/paseo/pull/13343)，由 @sobamemil 贡献)
+- 修复在悬停侧栏行之后，已被驱逐的桌面端和 Web 端工作区仍滞留在内存中的问题 ([#13412](https://github.com/getpaseo/paseo/pull/13412))
+- 修复在超过十个常驻工作区之间切换时，Paseo Desktop 为浏览器新建标签页请求记录 `MaxListenersExceededWarning` 警告的问题 ([#13499](https://github.com/getpaseo/paseo/pull/13499)，由 @feltrindavide 贡献)

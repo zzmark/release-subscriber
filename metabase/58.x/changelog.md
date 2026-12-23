@@ -3,7 +3,70 @@
 - [Official changelog](https://www.metabase.com/changelog/58)
 - [Version support](https://www.metabase.com/version-support)
 - Release date: `2025-12-17` | Support status: Active Long-Term Support (LTS) | End of life (EOL): `2027-02-17`
-- Consolidated releases (35 public releases + 1 private security range `58.23–58.30`, newest first): `58.45`, `58.44`, `58.43`, `58.42`, `58.41`, `58.40`, `58.39`, `58.38`, `58.37`, `58.35`, `58.34`, `58.33`, `58.32`, `58.31`, `58.23–58.30`, `58.22`, `58.21`, `58.20`, `58.19`, `58.18`, `58.17`, `58.16`, `58.15`, `58.13`, `58.12`, `58.11`, `58.10`, `58.9`, `58.8`, `58.7`, `58.6`, `58.5`, `58.4`, `58.3`, `58.2`, `58.1`
+- Consolidated releases (37 public releases + 1 private security range `58.23–58.30`, newest first): `58.47`, `58.46`, `58.45`, `58.44`, `58.43`, `58.42`, `58.41`, `58.40`, `58.39`, `58.38`, `58.37`, `58.35`, `58.34`, `58.33`, `58.32`, `58.31`, `58.23–58.30`, `58.22`, `58.21`, `58.20`, `58.19`, `58.18`, `58.17`, `58.16`, `58.15`, `58.13`, `58.12`, `58.11`, `58.10`, `58.9`, `58.8`, `58.7`, `58.6`, `58.5`, `58.4`, `58.3`, `58.2`, `58.1`
+
+## Metabase 58.47
+
+[Official changelog](https://www.metabase.com/changelog/58#metabase-5847)
+
+### Upgrading | 58.47
+
+#### Metabase Open Source | 58.47
+
+- Docker image: [`metabase/metabase:v0.58.47.x`](https://hub.docker.com/r/metabase/metabase/tags)
+- [JAR download](https://downloads.metabase.com/v0.58.47.x/metabase.jar)
+
+#### Metabase Enterprise | 58.47
+
+- Docker image: [`metabase/metabase-enterprise:v1.58.47.x`](https://hub.docker.com/r/metabase/metabase-enterprise/tags)
+- [JAR download](https://downloads.metabase.com/enterprise/v1.58.47.x/metabase.jar)
+
+### Enhancements | 58.47
+
+#### Administration
+
+- Saved SMTP passwords are reused only when the host, port, security mode and username are unchanged. [#90660](https://github.com/metabase/metabase/pull/90660)
+- Add admin-write-public-read setting visibility and refuse disabled password login earlier [#89661](https://github.com/metabase/metabase/pull/89661)
+- Security Center is now available on trial subscriptions. [#90322](https://github.com/metabase/metabase/pull/90322)
+
+### Bug fixes | 58.47
+
+#### Administration
+
+- Env var with alphanumeric segment gets mistranslated and shows as unset or reads wrong value [#83713](https://github.com/metabase/metabase/issues/83713)
+
+## Metabase 58.46
+
+[Official changelog](https://www.metabase.com/changelog/58#metabase-5846)
+
+### Upgrading | 58.46
+
+#### Metabase Open Source | 58.46
+
+- Docker image: [`metabase/metabase:v0.58.46.x`](https://hub.docker.com/r/metabase/metabase/tags)
+- [JAR download](https://downloads.metabase.com/v0.58.46.x/metabase.jar)
+
+#### Metabase Enterprise | 58.46
+
+- Docker image: [`metabase/metabase-enterprise:v1.58.46.x`](https://hub.docker.com/r/metabase/metabase-enterprise/tags)
+- [JAR download](https://downloads.metabase.com/enterprise/v1.58.46.x/metabase.jar)
+
+### Enhancements | 58.46
+
+#### Administration
+
+- Admins can re-allow restricted database connection parameters, such as Athena’s ConnectionProvider, via the MB_ALLOW_CONNECTION_PARAMETERS environment variable or mb.allow.connection.parameters system property. [#89449](https://github.com/metabase/metabase/pull/89449)
+
+#### Querying
+
+- Fix detection of columns from implicit joins when an earlier stage uses the same foreign key as an explicit join. [#89771](https://github.com/metabase/metabase/pull/89771)
+
+### Bug fixes | 58.46
+
+#### Administration
+
+- Cancelling a Cloud migration stops the scheduler and never restarts it [#84138](https://github.com/metabase/metabase/issues/84138)
+- Custom actions on impersonated databases fail with “Must be a single select statement” [#73396](https://github.com/metabase/metabase/pull/73396)
 
 ## Metabase 58.45
 

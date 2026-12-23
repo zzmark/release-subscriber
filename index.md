@@ -26,12 +26,12 @@ features:
 
 | 软件 | 最新收录版本 | 版本资料 |
 | --- | --- | --- |
-| Vaultwarden | 1.37.5 | [查看](./vaultwarden/) |
+| Vaultwarden | 1.38.0 | [查看](./vaultwarden/) |
 | Logto | 1.47.0 | [查看](./logto/) |
-| Paseo | 0.21.1 | [查看](./paseo/) |
-| HyperDX | 2.48.0 | [查看](./hyperdx/) |
+| Paseo | 0.22.4 | [查看](./paseo/) |
+| HyperDX | 2.49.0 | [查看](./hyperdx/) |
 | ClickHouse | 26.11 | [查看](./clickhouse/) |
-| Gitea | 28.4.0 | [查看](./gitea/) |
-| Metabase | 65.9 | [查看](./metabase/) |
-| Gitea Runner | 6.2.0 | [查看](./gitea-runner/) |
+| Gitea | 28.5.0 | [查看](./gitea/) |
+| Metabase | 66.3 | [查看](./metabase/) |
+| Gitea Runner | 6.2.1 | [查看](./gitea-runner/) |
 | Chrome | 160 | [查看](./chrome/) |

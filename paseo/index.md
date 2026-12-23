@@ -6,6 +6,16 @@
 
 | 版本 | 发布时间 | 更新总结 | 原始 Changelog | 中文 Changelog |
 | --- | --- | --- | --- | --- |
+| 0.22.4 | 2026-12-23 | [查看](./0.22.4/) | [English](./0.22.4/changelog.md) | [简体中文](./0.22.4/changelog.zh.md) |
+| 0.22.3 | 2026-12-22 | [查看](./0.22.3/) | [English](./0.22.3/changelog.md) | [简体中文](./0.22.3/changelog.zh.md) |
+| 0.22.2 | 2026-12-21 | [查看](./0.22.2/) | [English](./0.22.2/changelog.md) | [简体中文](./0.22.2/changelog.zh.md) |
+| 0.22.1 | 2026-12-19 | [查看](./0.22.1/) | [English](./0.22.1/changelog.md) | [简体中文](./0.22.1/changelog.zh.md) |
+| 0.22.0 | 2026-12-19 | [查看](./0.22.0/) | [English](./0.22.0/changelog.md) | [简体中文](./0.22.0/changelog.zh.md) |
+| 0.21.6 | 2026-12-17 | [查看](./0.21.6/) | [English](./0.21.6/changelog.md) | [简体中文](./0.21.6/changelog.zh.md) |
+| 0.21.5 | 2026-12-15 | [查看](./0.21.5/) | [English](./0.21.5/changelog.md) | [简体中文](./0.21.5/changelog.zh.md) |
+| 0.21.4 | 2026-12-15 | [查看](./0.21.4/) | [English](./0.21.4/changelog.md) | [简体中文](./0.21.4/changelog.zh.md) |
+| 0.21.3 | 2026-12-13 | [查看](./0.21.3/) | [English](./0.21.3/changelog.md) | [简体中文](./0.21.3/changelog.zh.md) |
+| 0.21.2 | 2026-12-13 | [查看](./0.21.2/) | [English](./0.21.2/changelog.md) | [简体中文](./0.21.2/changelog.zh.md) |
 | 0.21.1 | 2026-12-11 | [查看](./0.21.1/) | [English](./0.21.1/changelog.md) | [简体中文](./0.21.1/changelog.zh.md) |
 | 0.21.0 | 2026-12-11 | [查看](./0.21.0/) | [English](./0.21.0/changelog.md) | [简体中文](./0.21.0/changelog.zh.md) |
 | 0.20.3 | 2026-12-09 | [查看](./0.20.3/) | [English](./0.20.3/changelog.md) | [简体中文](./0.20.3/changelog.zh.md) |
